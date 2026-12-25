@@ -54,7 +54,7 @@
     "default": true
   },
   {
-    "builder": {"condition":"AND","rules":[{"id":"devices.last_ping_timetaken","field":"devices.last_ping_timetaken","type":"string","input":"text","operator":"greater","value":"10"}],"valid":true},
+    "builder": {"condition":"AND","rules":[{"id":"device_stats.ping_rtt_last","field":"device_stats.ping_rtt_last","type":"string","input":"text","operator":"greater","value":"10"}],"valid":true},
     "name": "Ping Latency",
     "default": true
   },
@@ -1102,5 +1102,45 @@
     "name": "Zebra Printer Trap: Critical",
     "severity": "critical",
     "builder": {"condition":"AND","rules":[{"id":"eventlog.type","field":"eventlog.type","type":"string","input":"text","operator":"equal","value":"trap"},{"id":"eventlog.severity","field":"eventlog.severity","type":"string","input":"text","operator":"equal","value":"5"},{"id":"devices.os","field":"devices.os","type":"string","input":"text","operator":"equal","value":"zebra"},{"id":"eventlog.datetime","field":"eventlog.datetime","type":"datetime","input":"text","operator":"greater_or_equal","value":"`DATE_SUB(NOW(),INTERVAL 5 MINUTE)`"},{"id":"macros.device_up","field":"macros.device_up","type":"integer","input":"radio","operator":"equal","value":"1"}],"valid":true}
+  },
+  {
+    "name": "Critical and high vulnerabilities found",
+    "severity": "critical",
+    "builder": {"condition":"AND","rules":[{"condition":"OR","rules":[{"id":"cves.severity","field":"cves.severity","type":"string","input":"text","operator":"equal","value":"critical"},{"id":"cves.severity","field":"cves.severity","type":"string","input":"text","operator":"equal","value":"high"}]},{"id":"macros.device","field":"macros.device","type":"integer","input":"radio","operator":"equal","value":"1"}],"valid":true}
+  },
+  {
+    "name": "Ahuva NMS: Network loop detected",
+    "severity": "critical",
+    "builder": {"condition":"AND","rules":[{"id":"ahuva_network_issues.type","field":"ahuva_network_issues.type","type":"string","input":"text","operator":"regex","value":"^(loop_self|loop_redundant|mac_flap|syslog_loop)$"},{"id":"ahuva_network_issues.resolved_at","field":"ahuva_network_issues.resolved_at","type":"datetime","input":"text","operator":"is_null","value":null},{"id":"ahuva_network_issues.acknowledged_at","field":"ahuva_network_issues.acknowledged_at","type":"datetime","input":"text","operator":"is_null","value":null}],"valid":true}
+  },
+  {
+    "name": "Ahuva NMS: Broadcast or multicast storm",
+    "severity": "critical",
+    "builder": {"condition":"AND","rules":[{"id":"ahuva_network_issues.type","field":"ahuva_network_issues.type","type":"string","input":"text","operator":"regex","value":"^(broadcast_storm|multicast_storm)$"},{"id":"ahuva_network_issues.resolved_at","field":"ahuva_network_issues.resolved_at","type":"datetime","input":"text","operator":"is_null","value":null},{"id":"ahuva_network_issues.acknowledged_at","field":"ahuva_network_issues.acknowledged_at","type":"datetime","input":"text","operator":"is_null","value":null}],"valid":true}
+  },
+  {
+    "name": "Ahuva NMS: Spanning tree keeps changing",
+    "severity": "warning",
+    "builder": {"condition":"AND","rules":[{"id":"ahuva_network_issues.type","field":"ahuva_network_issues.type","type":"string","input":"text","operator":"regex","value":"^(stp_changes)$"},{"id":"ahuva_network_issues.resolved_at","field":"ahuva_network_issues.resolved_at","type":"datetime","input":"text","operator":"is_null","value":null},{"id":"ahuva_network_issues.acknowledged_at","field":"ahuva_network_issues.acknowledged_at","type":"datetime","input":"text","operator":"is_null","value":null}],"valid":true}
+  },
+  {
+    "name": "Ahuva NMS: Link between switches lost",
+    "severity": "warning",
+    "builder": {"condition":"AND","rules":[{"id":"ahuva_network_issues.type","field":"ahuva_network_issues.type","type":"string","input":"text","operator":"regex","value":"^(link_lost)$"},{"id":"ahuva_network_issues.resolved_at","field":"ahuva_network_issues.resolved_at","type":"datetime","input":"text","operator":"is_null","value":null},{"id":"ahuva_network_issues.acknowledged_at","field":"ahuva_network_issues.acknowledged_at","type":"datetime","input":"text","operator":"is_null","value":null}],"valid":true}
+  },
+  {
+    "name": "Ahuva NMS: Possible unmanaged switch or hub",
+    "severity": "warning",
+    "builder": {"condition":"AND","rules":[{"id":"ahuva_network_issues.type","field":"ahuva_network_issues.type","type":"string","input":"text","operator":"regex","value":"^(unmanaged_switch)$"},{"id":"ahuva_network_issues.resolved_at","field":"ahuva_network_issues.resolved_at","type":"datetime","input":"text","operator":"is_null","value":null},{"id":"ahuva_network_issues.acknowledged_at","field":"ahuva_network_issues.acknowledged_at","type":"datetime","input":"text","operator":"is_null","value":null}],"valid":true}
+  },
+  {
+    "name": "Ahuva NMS: New spanning tree root bridge",
+    "severity": "warning",
+    "builder": {"condition":"AND","rules":[{"id":"eventlog.type","field":"eventlog.type","type":"string","input":"text","operator":"equal","value":"ahuva-stp"},{"id":"eventlog.message","field":"eventlog.message","type":"string","input":"text","operator":"regex","value":"^Ahuva NMS: New spanning tree root"},{"id":"eventlog.datetime","field":"eventlog.datetime","type":"datetime","input":"text","operator":"greater_or_equal","value":"`macros.past_15m`"}],"valid":true}
+  },
+  {
+    "name": "Ahuva NMS: New device on the network",
+    "severity": "ok",
+    "builder": {"condition":"AND","rules":[{"id":"eventlog.type","field":"eventlog.type","type":"string","input":"text","operator":"equal","value":"ahuva-endpoint"},{"id":"eventlog.message","field":"eventlog.message","type":"string","input":"text","operator":"regex","value":"^Ahuva NMS: New device on the network"},{"id":"eventlog.datetime","field":"eventlog.datetime","type":"datetime","input":"text","operator":"greater_or_equal","value":"`macros.past_5m`"}],"valid":true}
   }
 ]

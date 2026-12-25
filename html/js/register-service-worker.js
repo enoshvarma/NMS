@@ -1,6 +1,9 @@
 if ('serviceWorker' in navigator) {
-    // Register a Service Worker.
-    navigator.serviceWorker.register('/service-worker.js');
+    // Register a Service Worker. Browsers refuse it while the server uses an untrusted (self-signed)
+    // certificate; everything but browser push notifications works without it.
+    navigator.serviceWorker.register('/service-worker.js').catch(function (error) {
+        console.info('Browser push notifications are not available: ' + error.message);
+    });
 
     navigator.serviceWorker.ready
         .then(function (registration) {
@@ -12,7 +15,7 @@ if ('serviceWorker' in navigator) {
 
                     if (Notification.permission === "granted") {
                         // Get the server's public key
-                        const response = await fetch('./push/key');
+                        const response = await fetch(route('push.key'));
                         const vapidPublicKey = await response.text();
                         const convertedVapidKey = urlBase64ToUint8Array(vapidPublicKey);
 
@@ -32,7 +35,7 @@ if ('serviceWorker' in navigator) {
 
             if (localStorage.getItem('notifications') === 'disabled' || Notification.permission === "denied") {
                 // disabled by user remove the subscription
-                fetch('./push/unregister', {
+                fetch(route('push.unregister'), {
                     method: 'post',
                     headers: {
                         'Accept': 'application/json',
@@ -46,7 +49,7 @@ if ('serviceWorker' in navigator) {
 
             } else {
                 // Send the subscription details to the server
-                fetch('./push/register', {
+                fetch(route('push.register'), {
                     method: 'post',
                     headers: {
                         'Accept': 'application/json',

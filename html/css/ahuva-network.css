@@ -1,0 +1,384 @@
+/* Ahuva NMS network intelligence pages: topology, discovery, end devices, network health */
+.ahuva-page {
+    --an-bg: #ffffff;
+    --an-surface: #f6f8fa;
+    --an-border: #d8dee4;
+    --an-text: #1f2328;
+    --an-muted: #57606a;
+    --an-accent: var(--ahuva-accent, #0e9fbf);
+    --an-ok: #1f9d55;
+    --an-warn: #d68a00;
+    --an-crit: #d1242f;
+    --an-info: #2f81f7;
+    color: var(--an-text);
+}
+
+.dark .ahuva-page {
+    --an-bg: #0f1115;
+    --an-surface: #161a21;
+    --an-border: #2a313c;
+    --an-text: #e6edf3;
+    --an-muted: #9aa5b1;
+    --an-ok: #3fb950;
+    --an-warn: #e3b341;
+    --an-crit: #f85149;
+    --an-info: #58a6ff;
+}
+
+.ahuva-page h2 {
+    margin: 6px 0 4px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.ahuva-page .an-intro {
+    color: var(--an-muted);
+    margin: 0 0 12px;
+    max-width: 1100px;
+}
+
+.ahuva-page .an-card {
+    background: var(--an-surface);
+    border: 1px solid var(--an-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+}
+
+.ahuva-page .an-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.ahuva-page .an-toolbar .an-spacer { flex: 1 1 auto; }
+
+.ahuva-page .an-toolbar .form-control {
+    width: auto;
+    display: inline-block;
+}
+
+.ahuva-page .an-muted { color: var(--an-muted); }
+.ahuva-page .an-small { font-size: 12px; }
+
+.ahuva-page .an-badge {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 18px;
+    border: 1px solid var(--an-border);
+    background: var(--an-bg);
+    color: var(--an-text);
+    margin: 0 3px 3px 0;
+    white-space: nowrap;
+}
+
+.ahuva-page .an-badge.ok { border-color: var(--an-ok); color: var(--an-ok); }
+.ahuva-page .an-badge.warn { border-color: var(--an-warn); color: var(--an-warn); }
+.ahuva-page .an-badge.crit { border-color: var(--an-crit); color: var(--an-crit); }
+.ahuva-page .an-badge.info { border-color: var(--an-info); color: var(--an-info); }
+.ahuva-page .an-badge.accent { border-color: var(--an-accent); color: var(--an-accent); }
+
+.ahuva-page .an-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.ahuva-page .an-type i {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--an-bg);
+    border: 1px solid var(--an-border);
+    color: var(--an-accent);
+    font-size: 13px;
+}
+
+.ahuva-page .an-confidence {
+    display: inline-block;
+    width: 46px;
+    height: 5px;
+    border-radius: 3px;
+    background: var(--an-border);
+    vertical-align: middle;
+    overflow: hidden;
+}
+
+.ahuva-page .an-confidence span {
+    display: block;
+    height: 100%;
+    background: var(--an-accent);
+}
+
+.ahuva-page table.an-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ahuva-page table.an-table th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--an-muted);
+    border-bottom: 1px solid var(--an-border);
+    padding: 7px 8px;
+    white-space: nowrap;
+}
+
+.ahuva-page table.an-table th[data-sort] { cursor: pointer; }
+
+.ahuva-page table.an-table td {
+    border-bottom: 1px solid var(--an-border);
+    padding: 7px 8px;
+    vertical-align: top;
+}
+
+.ahuva-page table.an-table tr:hover td { background: rgba(127, 127, 127, 0.06); }
+
+.ahuva-page .an-empty {
+    text-align: center;
+    color: var(--an-muted);
+    padding: 30px 10px;
+}
+
+.ahuva-page .an-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.ahuva-page .an-chip {
+    border: 1px solid var(--an-border);
+    background: var(--an-bg);
+    color: var(--an-text);
+    border-radius: 16px;
+    padding: 3px 11px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.ahuva-page .an-chip.active {
+    border-color: var(--an-accent);
+    color: var(--an-accent);
+    font-weight: 600;
+}
+
+.ahuva-page .an-chip b { margin-left: 4px; }
+
+.ahuva-page .an-progress {
+    height: 8px;
+    border-radius: 4px;
+    background: var(--an-border);
+    overflow: hidden;
+    margin: 6px 0;
+}
+
+.ahuva-page .an-progress span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--an-accent);
+    transition: width 0.4s ease;
+}
+
+.ahuva-page .an-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.ahuva-page .an-stat {
+    background: var(--an-surface);
+    border: 1px solid var(--an-border);
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+.ahuva-page .an-stat .v {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.ahuva-page .an-stat .l {
+    color: var(--an-muted);
+    font-size: 12px;
+}
+
+.ahuva-page .an-stat.crit .v { color: var(--an-crit); }
+.ahuva-page .an-stat.warn .v { color: var(--an-warn); }
+.ahuva-page .an-stat.ok .v { color: var(--an-ok); }
+
+.ahuva-page .an-issue {
+    border: 1px solid var(--an-border);
+    border-left: 4px solid var(--an-info);
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-bottom: 8px;
+    background: var(--an-surface);
+}
+
+.ahuva-page .an-issue.critical { border-left-color: var(--an-crit); }
+.ahuva-page .an-issue.warning { border-left-color: var(--an-warn); }
+.ahuva-page .an-issue.acknowledged { opacity: 0.65; }
+
+.ahuva-page .an-issue .t {
+    font-weight: 600;
+    margin: 2px 0 4px;
+}
+
+.ahuva-page .an-issue .advice {
+    margin-top: 5px;
+    font-size: 12px;
+    color: var(--an-muted);
+}
+
+/* topology */
+.ahuva-topology-wrap {
+    display: flex;
+    gap: 10px;
+    height: calc(100vh - 175px);
+    min-height: 460px;
+}
+
+#ahuva-topology-canvas {
+    flex: 1 1 auto;
+    border: 1px solid var(--an-border);
+    border-radius: 8px;
+    background: var(--an-bg);
+    position: relative;
+    min-width: 0;
+}
+
+.ahuva-topology-side {
+    flex: 0 0 320px;
+    overflow-y: auto;
+    border: 1px solid var(--an-border);
+    border-radius: 8px;
+    background: var(--an-surface);
+    padding: 10px 12px;
+    font-size: 13px;
+}
+
+.ahuva-topology-side h4 {
+    margin: 2px 0 8px;
+    font-size: 15px;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.ahuva-topology-side dl {
+    margin: 0 0 8px;
+    display: grid;
+    grid-template-columns: 95px 1fr;
+    gap: 3px 8px;
+}
+
+.ahuva-topology-side dt {
+    color: var(--an-muted);
+    font-weight: 400;
+}
+
+.ahuva-topology-side dd {
+    margin: 0;
+    word-break: break-word;
+}
+
+.ahuva-topology-side ul.an-reasons {
+    padding-left: 18px;
+    margin: 4px 0 8px;
+    color: var(--an-muted);
+    font-size: 12px;
+}
+
+.ahuva-legend {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    background: var(--an-surface);
+    border: 1px solid var(--an-border);
+    border-radius: 6px;
+    padding: 6px 9px;
+    font-size: 11px;
+    line-height: 1.7;
+    z-index: 5;
+    opacity: 0.94;
+}
+
+.ahuva-legend .sw {
+    display: inline-block;
+    width: 22px;
+    height: 0;
+    border-top: 3px solid;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+.ahuva-legend .sw.dash { border-top-style: dashed; }
+.ahuva-legend .sw.dot { border-top-style: dotted; }
+
+.ahuva-banner {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    max-width: 80%;
+    background: var(--an-surface);
+    border: 1px solid var(--an-border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-size: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.ahuva-live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--an-ok);
+    margin-right: 5px;
+    animation: ahuva-pulse 2s infinite;
+}
+
+.ahuva-live-dot.paused {
+    background: var(--an-muted);
+    animation: none;
+}
+
+@keyframes ahuva-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.6); }
+    70% { box-shadow: 0 0 0 7px rgba(63, 185, 80, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0); }
+}
+
+div.vis-tooltip {
+    white-space: pre-line;
+    font-size: 12px;
+    max-width: 380px;
+}
+
+@media (max-width: 900px) {
+    .ahuva-topology-wrap { flex-direction: column; height: auto; }
+    #ahuva-topology-canvas { height: 70vh; }
+    .ahuva-topology-side { flex: 0 0 auto; }
+}
+
+.ahuva-page .an-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: var(--an-muted);
+    white-space: nowrap;
+}

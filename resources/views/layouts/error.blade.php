@@ -75,10 +75,6 @@
     <p>{{ __("Check your log for more details.") }} ({{ isset($log_file) ? $log_file : 'librenms.log' }})</p>
 
     <p>{{ __("If you need additional help, contact Ahuva NMS support:") }} Enosh Varma &ndash; <a href="mailto:varmaenosh@gmail.com">varmaenosh@gmail.com</a></p>
-
-    @if(! empty(Flare::sentReports()->all()))
-        <p>{{ __("Please include this Error-ID when reporting problems:") }} <b>{{ Flare::sentReports()->latestUuid() }}</b></p>
-    @endif
 </div>
 </body>
 </html>

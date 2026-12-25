@@ -1,0 +1,730 @@
+/*
+ * Ahuva NMS live topology map.
+ * Copyright (C) 2026 Ahuva Enosh Varma. GNU GPL v3 or later.
+ */
+(function () {
+    'use strict';
+
+    const root = document.getElementById('ahuva-topology');
+    if (!root || !window.vis) {
+        return;
+    }
+
+    const A = window.Ahuva;
+    const cfg = JSON.parse(root.dataset.config);
+    const S = cfg.strings;
+    const canvas = document.getElementById('ahuva-topology-canvas');
+    const side = document.getElementById('an-side');
+    const banner = document.getElementById('an-banner');
+    const legend = document.getElementById('an-legend');
+    const isDark = () => document.documentElement.classList.contains('dark');
+
+    const saved = JSON.parse(localStorage.getItem('ahuva-topology') || '{}');
+    const state = {
+        view: saved.view === 'l3' ? 'l3' : 'l2',
+        endpoints: !!saved.endpoints,
+        layout: saved.layout === 'free' ? 'free' : 'tiered',
+        group: '',
+        live: true,
+        data: null,
+        traceMode: 0, // 0 off, 1 waiting for start, 2 waiting for end
+        traceFrom: null,
+        highlight: null, // {nodes:Set, edges:Set}
+        ghosts: [],
+        timer: null,
+        loading: false,
+    };
+
+    const nodes = new vis.DataSet();
+    const edges = new vis.DataSet();
+    let network = null;
+    let byId = {};
+    let edgeById = {};
+
+    function palette() {
+        return isDark() ? {
+            nodeBg: '#1c2230', label: '#e6edf3', labelBg: 'rgba(15,17,21,0.75)', edge: '#6e7b8b', faint: '#3b4452',
+            up: '#3fb950', down: '#f85149', warn: '#e3b341', info: '#58a6ff', grey: '#8b949e', accent: '#22c3e6', dim: 'rgba(110,123,139,0.18)',
+        } : {
+            nodeBg: '#ffffff', label: '#1f2328', labelBg: 'rgba(255,255,255,0.8)', edge: '#8c959f', faint: '#c9d1d9',
+            up: '#1f9d55', down: '#d1242f', warn: '#d68a00', info: '#2f81f7', grey: '#6e7781', accent: '#0e9fbf', dim: 'rgba(140,149,159,0.2)',
+        };
+    }
+
+    const TYPE_COLORS = {
+        router: '#a371f7', switch: '#22c3e6', firewall: '#f0883e', 'wireless-ap': '#3fb950', server: '#58a6ff',
+        'computer-windows': '#79c0ff', 'computer-mac': '#d2a8ff', 'computer-linux': '#e3b341', mobile: '#56d364',
+        printer: '#ff7b72', camera: '#ffa657', nvr: '#ffa657', 'ip-phone': '#7ee787', ups: '#f2cc60', storage: '#a5d6ff',
+        media: '#ff9bce', iot: '#bc8cff', 'virtual-machine': '#8b949e', 'access-control': '#ffa198', unknown: '#8b949e', subnet: '#58a6ff',
+    };
+
+    function statusColor(n, p) {
+        if (n.issue_level === 'critical') {
+            return p.down;
+        }
+        switch (n.status) {
+            case 'down': return p.down;
+            case 'disabled':
+            case 'ignored':
+            case 'stale': return p.grey;
+            case 'group': return p.warn;
+            default: return n.issue_level === 'warning' ? p.warn : p.up;
+        }
+    }
+
+    function truncate(text, max) {
+        text = String(text || '');
+        return text.length > max ? text.slice(0, max - 1) + '…' : text;
+    }
+
+    function radius(n) {
+        if (n.kind === 'device') {
+            return ['router', 'firewall', 'switch'].indexOf(n.type) !== -1 ? 21 : 18;
+        }
+        return n.kind === 'subnet' ? 17 : (n.kind === 'endpoint-group' ? 16 : 13);
+    }
+
+    function renderer(n) {
+        return function (args) {
+            const ctx = args.ctx;
+            const x = args.x;
+            const y = args.y;
+            const p = palette();
+            const r = radius(n);
+            const dimmed = state.highlight && !state.highlight.nodes.has(n.id);
+            return {
+                drawNode() {
+                    ctx.save();
+                    ctx.globalAlpha = dimmed ? 0.25 : 1;
+                    if (args.state.selected || (state.highlight && state.highlight.nodes.has(n.id))) {
+                        ctx.beginPath();
+                        ctx.arc(x, y, r + 7, 0, 2 * Math.PI);
+                        ctx.fillStyle = 'rgba(34,195,230,0.22)';
+                        ctx.fill();
+                    }
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, 2 * Math.PI);
+                    ctx.fillStyle = p.nodeBg;
+                    ctx.fill();
+                    ctx.lineWidth = args.state.hover ? 3.5 : 2.5;
+                    ctx.strokeStyle = statusColor(n, p);
+                    if (n.status === 'stale' || n.indirect) {
+                        ctx.setLineDash([3, 3]);
+                    }
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.fillStyle = TYPE_COLORS[n.type] || p.accent;
+                    ctx.font = '900 ' + Math.round(r * 0.9) + 'px "Font Awesome 6 Free"';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(n.glyph || '\uf059', x, y + 1);
+                    if (n.issues) {
+                        const bx = x + r * 0.72;
+                        const by = y - r * 0.72;
+                        ctx.beginPath();
+                        ctx.arc(bx, by, 8, 0, 2 * Math.PI);
+                        ctx.fillStyle = n.issue_level === 'critical' ? p.down : (n.issue_level === 'warning' ? p.warn : p.info);
+                        ctx.fill();
+                        ctx.fillStyle = '#fff';
+                        ctx.font = 'bold 10px system-ui, sans-serif';
+                        ctx.fillText(n.issues > 9 ? '9+' : String(n.issues), bx, by + 0.5);
+                    }
+                    ctx.restore();
+                },
+                drawExternalLabel() {
+                    const text = truncate(n.label, n.kind === 'device' ? 30 : 24);
+                    if (!text) {
+                        return;
+                    }
+                    ctx.save();
+                    ctx.globalAlpha = dimmed ? 0.3 : 1;
+                    ctx.font = (n.kind === 'device' ? '600 12px' : '11px') + ' system-ui, -apple-system, Segoe UI, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'top';
+                    const w = ctx.measureText(text).width;
+                    ctx.fillStyle = p.labelBg;
+                    ctx.fillRect(x - w / 2 - 3, y + r + 3, w + 6, 16);
+                    ctx.fillStyle = p.label;
+                    ctx.fillText(text, x, y + r + 5);
+                    ctx.restore();
+                },
+                nodeDimensions: {width: r * 2, height: r * 2},
+            };
+        };
+    }
+
+    function utilColor(u, p) {
+        if (u === null || u === undefined) {
+            return p.edge;
+        }
+        return u >= 80 ? p.down : (u >= 50 ? p.warn : p.up);
+    }
+
+    function edgeWidth(e) {
+        if (e.kind === 'endpoint') {
+            return 1;
+        }
+        const s = e.speed || 0;
+        let w = s >= 40e9 ? 5 : s >= 10e9 ? 4 : s >= 1e9 ? 2.6 : s >= 100e6 ? 1.6 : 1.4;
+        return e.lag ? w + 1.5 : w;
+    }
+
+    function nodeTitle(n) {
+        const lines = [n.label, n.type_label];
+        if (n.brand) {
+            lines.push(n.brand);
+        }
+        if (n.ip) {
+            lines.push(n.ip);
+        }
+        if (n.mac) {
+            lines.push(n.mac);
+        }
+        if (n.port) {
+            lines.push(n.port);
+        }
+        if (n.summary) {
+            lines.push.apply(lines, n.summary);
+        }
+        if (n.issues) {
+            lines.push(S.issues + ': ' + n.issues);
+        }
+        return lines.filter(Boolean).join('\n');
+    }
+
+    function edgeTitle(e) {
+        const lines = [e.label];
+        if (e.speed_label) {
+            lines.push(e.speed_label + (e.utilization !== null && e.utilization !== undefined ? ' · ' + e.utilization + '%' : ''));
+        }
+        if (e.protocol) {
+            lines.push(e.protocol);
+        }
+        if (e.status === 'blocking') {
+            lines.push(S.blocked);
+        }
+        if (e.status === 'down') {
+            lines.push(S.down);
+        }
+        return lines.filter(Boolean).join('\n');
+    }
+
+    function toVisNode(n) {
+        const v = {
+            id: n.id,
+            shape: 'custom',
+            ctxRenderer: renderer(n),
+            title: nodeTitle(n),
+            size: radius(n),
+        };
+        if (state.layout === 'tiered' && n.tier !== null && n.tier !== undefined) {
+            v.level = n.tier;
+        }
+        return v;
+    }
+
+    function toVisEdge(e) {
+        const p = palette();
+        const dimmed = state.highlight && !state.highlight.edges.has(e.id);
+        const highlighted = state.highlight && state.highlight.edges.has(e.id);
+        let color = e.kind === 'endpoint' ? p.faint : utilColor(e.utilization, p);
+        let dashes = false;
+        if (e.status === 'down') {
+            color = p.down;
+            dashes = [6, 5];
+        } else if (e.status === 'blocking') {
+            color = p.grey;
+            dashes = [6, 5];
+        } else if (e.kind === 'inferred' || e.indirect) {
+            dashes = [2, 4];
+        }
+        if (e.ghost) {
+            color = p.down;
+            dashes = [8, 6];
+        }
+        if (highlighted) {
+            color = p.accent;
+        }
+        const showLabel = e.kind === 'link' && state.view === 'l2' && e.speed_label && !state.endpoints;
+        return {
+            id: e.id,
+            from: e.from,
+            to: e.to,
+            width: highlighted ? edgeWidth(e) + 2.5 : edgeWidth(e),
+            color: {color: color, highlight: p.accent, hover: p.accent, opacity: dimmed ? 0.15 : 1},
+            dashes: dashes,
+            title: edgeTitle(e),
+            label: showLabel ? e.speed_label + (e.utilization ? ' · ' + e.utilization + '%' : '') : undefined,
+            font: {size: 10, color: p.label, strokeWidth: 3, strokeColor: isDark() ? '#0f1115' : '#ffffff', align: 'middle'},
+            smooth: smoothFor(e),
+        };
+    }
+
+    function smoothFor(e) {
+        if (e._parCount > 1) {
+            // spread parallel cables: 0 straight-ish, then alternate sides with growing curves
+            const step = Math.ceil(e._par / 2) * 0.22 + 0.08;
+            const clockwise = (e._par % 2 === 0) === (e.from < e.to);
+            return {enabled: true, type: clockwise ? 'curvedCW' : 'curvedCCW', roundness: e._parCount === 2 ? 0.18 : step};
+        }
+        return state.layout === 'tiered' ? {enabled: true, type: 'cubicBezier', forceDirection: 'vertical', roundness: 0.35} : {enabled: true, type: 'continuous'};
+    }
+
+    function options() {
+        const tiered = state.layout === 'tiered';
+        return {
+            autoResize: true,
+            interaction: {hover: true, tooltipDelay: 180, hideEdgesOnDrag: true, navigationButtons: false, keyboard: {enabled: true, bindToWindow: false}, multiselect: false},
+            layout: tiered ? {
+                hierarchical: {
+                    enabled: true,
+                    direction: 'UD',
+                    levelSeparation: state.endpoints ? 170 : 150,
+                    nodeSpacing: state.endpoints ? 70 : 140,
+                    treeSpacing: 180,
+                    blockShifting: true,
+                    edgeMinimization: true,
+                    parentCentralization: true,
+                    sortMethod: 'directed',
+                    shakeTowards: 'roots',
+                },
+            } : {improvedLayout: true, randomSeed: 7},
+            physics: tiered ? {enabled: false} : {
+                enabled: true,
+                solver: 'forceAtlas2Based',
+                forceAtlas2Based: {gravitationalConstant: -60, centralGravity: 0.008, springLength: 110, springConstant: 0.06, avoidOverlap: 0.6},
+                stabilization: {enabled: true, iterations: 400, fit: true},
+            },
+            edges: {selectionWidth: 1.5, hoverWidth: 0.8},
+        };
+    }
+
+    function createNetwork() {
+        if (network) {
+            network.destroy();
+        }
+        network = new vis.Network(canvas, {nodes: nodes, edges: edges}, options());
+        network.on('click', onClick);
+        network.on('stabilizationIterationsDone', function () {
+            network.setOptions({physics: {enabled: false}});
+        });
+        // keep the overlays above the canvas
+        if (legend) {
+            canvas.appendChild(legend);
+        }
+        if (banner) {
+            canvas.appendChild(banner);
+        }
+    }
+
+    function applyData(data, refit) {
+        state.data = data;
+        byId = {};
+        edgeById = {};
+        data.nodes.forEach(n => byId[n.id] = n);
+        data.edges.forEach(e => edgeById[e.id] = e);
+        // several cables between the same two devices are drawn as separate curves
+        const pairs = {};
+        data.edges.concat(state.ghosts).forEach(function (e) {
+            const key = [e.from, e.to].sort().join('|');
+            e._par = pairs[key] = (pairs[key] === undefined ? 0 : pairs[key] + 1);
+        });
+        data.edges.concat(state.ghosts).forEach(function (e) {
+            e._parCount = pairs[[e.from, e.to].sort().join('|')] + 1;
+        });
+        state.ghosts.forEach(e => edgeById[e.id] = e);
+
+        const visNodes = data.nodes.map(toVisNode);
+        const visEdges = data.edges.concat(state.ghosts.filter(g => byId[g.from] && byId[g.to])).map(toVisEdge);
+
+        const nodeIds = new Set(visNodes.map(n => n.id));
+        const edgeIds = new Set(visEdges.map(e => e.id));
+        nodes.remove(nodes.getIds().filter(id => !nodeIds.has(id)));
+        edges.remove(edges.getIds().filter(id => !edgeIds.has(id)));
+        nodes.update(visNodes);
+        edges.update(visEdges);
+
+        if (refit) {
+            setTimeout(() => network && network.fit({animation: {duration: 400}}), 150);
+        }
+
+        // banner for empty states
+        const links = data.edges.filter(e => e.kind !== 'endpoint').length;
+        if (!data.nodes.length) {
+            showBanner(S.empty);
+        } else if (state.view === 'l2' && !links && data.nodes.filter(n => n.kind === 'device').length > 1) {
+            showBanner(S.no_links);
+        } else {
+            showBanner('');
+        }
+        document.getElementById('an-updated').textContent = S.updated.replace(':time', new Date().toLocaleTimeString());
+    }
+
+    function showBanner(text) {
+        banner.textContent = text;
+        banner.style.display = text ? 'block' : 'none';
+    }
+
+    async function load(refit) {
+        if (state.loading) {
+            return;
+        }
+        state.loading = true;
+        try {
+            const data = await A.fetchJson(A.withQuery(cfg.urls.data, {view: state.view, endpoints: state.endpoints && state.view === 'l2', group: state.group}));
+            applyData(data, refit);
+        } catch (error) {
+            showBanner(error.message);
+        } finally {
+            state.loading = false;
+        }
+    }
+
+    function persist() {
+        localStorage.setItem('ahuva-topology', JSON.stringify({view: state.view, endpoints: state.endpoints, layout: state.layout}));
+    }
+
+    function rebuild() {
+        persist();
+        clearHighlight(false);
+        nodes.clear();
+        edges.clear();
+        createNetwork();
+        load(true);
+    }
+
+    // ---- details panel ----
+
+    function dl(rows) {
+        return '<dl>' + rows.filter(r => r[1] !== null && r[1] !== undefined && r[1] !== '').map(r => '<dt>' + A.esc(r[0]) + '</dt><dd>' + (r[2] ? r[1] : A.esc(r[1])) + '</dd>').join('') + '</dl>';
+    }
+
+    function showNode(n) {
+        let html = '<h4>' + A.typeIcon(n.glyph, '') + ' ' + A.esc(n.label) + '</h4>';
+        if (n.kind === 'device') {
+            html += dl([
+                ['Type', n.type_label],
+                ['Status', n.status],
+                ['IP', n.ip],
+                ['OS', n.os],
+                ['Hardware', n.hardware],
+                ['Location', n.location],
+                [S.issues, n.issues ? '<span class="an-badge ' + (n.issue_level === 'critical' ? 'crit' : 'warn') + '">' + A.esc(n.issues) + '</span>' : null, true],
+            ]);
+            html += '<a class="btn btn-primary btn-xs" href="' + A.esc(n.url) + '">' + A.esc(S.open_device) + '</a> ';
+            html += '<a class="btn btn-default btn-xs" href="' + A.esc(A.withQuery(cfg.urls.endpoints, {device_id: n.device_id})) + '">' + A.esc(S.show_endpoints_here) + '</a>';
+        } else if (n.kind === 'endpoint') {
+            html += dl([
+                ['Type', A.esc(n.type_label) + ' ' + A.confidence(n.confidence), true],
+                ['Brand', n.brand],
+                ['Vendor', n.vendor],
+                ['IP', n.ip],
+                ['MAC', n.mac],
+                ['Port', n.port + (n.indirect ? ' (uplink)' : '')],
+                ['VLAN', n.vlan],
+            ]);
+            if (n.reasons && n.reasons.length) {
+                html += '<ul class="an-reasons">' + n.reasons.map(r => '<li>' + A.esc(r) + '</li>').join('') + '</ul>';
+            }
+        } else if (n.kind === 'endpoint-group') {
+            html += '<p>' + A.esc(n.type_label) + '</p><ul class="an-reasons">' + (n.summary || []).map(s => '<li>' + A.esc(s) + '</li>').join('') + '</ul>';
+            html += '<a class="btn btn-default btn-xs" href="' + A.esc(A.withQuery(cfg.urls.endpoints, {port_id: n.port_id})) + '">' + A.esc(S.end_devices) + '</a>';
+        } else {
+            html += dl([['Type', n.type_label]]);
+        }
+        side.innerHTML = html;
+    }
+
+    function showEdge(e) {
+        const a = byId[e.from];
+        const b = byId[e.to];
+        let html = '<h4><i class="fa fa-link"></i> ' + A.esc((a ? a.label : e.from) + ' ↔ ' + (b ? b.label : e.to)) + '</h4>';
+        html += dl([
+            [a ? a.label : 'A', e.from_port],
+            [b ? b.label : 'B', e.to_port],
+            ['Speed', e.speed_label],
+            [S.utilization, e.utilization !== null && e.utilization !== undefined ? e.utilization + '%' : null],
+            ['Status', e.status === 'blocking' ? S.blocked : e.status],
+            ['Protocol', e.protocol],
+            ['LAG', e.lag ? 'yes' : null],
+        ]);
+        side.innerHTML = html;
+    }
+
+    // ---- path trace ----
+
+    function clearHighlight(redraw) {
+        state.highlight = null;
+        state.ghosts = [];
+        if (redraw !== false && state.data) {
+            applyData(state.data, false);
+        }
+    }
+
+    async function tracePath(from, to) {
+        try {
+            const result = await A.fetchJson(A.withQuery(cfg.urls.path, {from: from, to: to, endpoints: state.endpoints}));
+            if (!result.found) {
+                A.notify(S.trace_none, 'warning');
+                clearHighlight();
+                return;
+            }
+            state.highlight = {nodes: new Set(result.nodes), edges: new Set(result.edges)};
+            applyData(state.data, false);
+            network.fit({nodes: result.nodes, animation: {duration: 400}});
+            let html = '<h4><i class="fa fa-route"></i> ' + A.esc(S.trace_found.replace(':hops', result.edges.length)) + '</h4><ol class="an-reasons">';
+            result.nodes.forEach(function (id, i) {
+                const n = byId[id];
+                html += '<li>' + A.esc(n ? n.label : id);
+                const e = edgeById[result.edges[i]];
+                if (e && e.label) {
+                    html += ' <span class="an-muted">— ' + A.esc(e.label) + (e.speed_label ? ', ' + A.esc(e.speed_label) : '') + '</span>';
+                }
+                html += '</li>';
+            });
+            side.innerHTML = html + '</ol>';
+        } catch (error) {
+            A.notify(error.message, 'error');
+        }
+    }
+
+    function onClick(params) {
+        const nodeId = params.nodes[0];
+        if (state.traceMode && nodeId) {
+            if (state.traceMode === 1) {
+                state.traceFrom = nodeId;
+                state.traceMode = 2;
+                side.innerHTML = '<p>' + A.esc(S.trace_pick_end) + '</p>';
+            } else {
+                state.traceMode = 0;
+                document.getElementById('an-trace').classList.remove('active');
+                tracePath(state.traceFrom, nodeId);
+            }
+            return;
+        }
+        if (nodeId && byId[nodeId]) {
+            showNode(byId[nodeId]);
+        } else if (params.edges[0] && edgeById[params.edges[0]]) {
+            showEdge(edgeById[params.edges[0]]);
+        } else if (state.highlight) {
+            clearHighlight();
+        }
+    }
+
+    // ---- history ----
+
+    async function loadHistory() {
+        const menu = document.getElementById('an-history');
+        if (!menu) {
+            return;
+        }
+        menu.innerHTML = '<li class="dropdown-header">…</li>';
+        try {
+            const list = await A.fetchJson(cfg.urls.snapshots);
+            if (!list.length) {
+                menu.innerHTML = '<li class="dropdown-header">' + A.esc(S.history_none) + '</li>';
+                return;
+            }
+            menu.innerHTML = list.map(s => '<li><a href="#" data-snapshot="' + A.esc(s.id) + '">' + A.esc(new Date(s.taken_at).toLocaleString()) + ' <span class="an-muted">(' + A.esc(s.node_count) + ' / ' + A.esc(s.edge_count) + ')</span></a></li>').join('');
+        } catch (error) {
+            menu.innerHTML = '<li class="dropdown-header">' + A.esc(error.message) + '</li>';
+        }
+    }
+
+    async function showDiff(id) {
+        try {
+            const diff = await A.fetchJson(cfg.urls.diff.replace('__ID__', id));
+            const list = (obj, render) => Object.keys(obj).length ? '<ul class="an-reasons">' + Object.keys(obj).map(k => '<li>' + render(k, obj[k]) + '</li>').join('') + '</ul>' : '<p class="an-muted">—</p>';
+            const nodeName = (k, v) => A.esc(v);
+            const edgeName = (k, e) => A.esc(((byId[e.from] || {}).label || e.from) + ' ↔ ' + ((byId[e.to] || {}).label || e.to) + (e.label ? ' (' + e.label + ')' : ''));
+            side.innerHTML = '<h4><i class="fa fa-clock-rotate-left"></i> ' + A.esc(S.history_since.replace(':time', new Date(diff.snapshot.taken_at).toLocaleString())) + '</h4>'
+                + '<b>+ devices</b>' + list(diff.added_nodes, nodeName)
+                + '<b>− devices</b>' + list(diff.removed_nodes, nodeName)
+                + '<b>+ links</b>' + list(diff.added_edges, edgeName)
+                + '<b>− links</b>' + list(diff.removed_edges, edgeName);
+            // draw lost links as red ghosts and highlight new ones
+            state.ghosts = Object.keys(diff.removed_edges).map(k => Object.assign({id: 'ghost-' + k, kind: 'link', ghost: true, status: 'down'}, diff.removed_edges[k]));
+            const added = new Set(Object.keys(diff.added_edges).map(k => 'l' + k));
+            const addedNodes = new Set(Object.keys(diff.added_nodes));
+            state.highlight = added.size || addedNodes.size ? {nodes: new Set([...addedNodes, ...[...added].flatMap(id => edgeById[id] ? [edgeById[id].from, edgeById[id].to] : [])]), edges: added} : null;
+            applyData(state.data, false);
+        } catch (error) {
+            A.notify(error.message, 'error');
+        }
+    }
+
+    // ---- export ----
+
+    function exportDrawio() {
+        const positions = network.getPositions();
+        const xml = [];
+        const escXml = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        xml.push('<mxfile host="Ahuva NMS"><diagram name="Ahuva NMS topology"><mxGraphModel><root><mxCell id="0"/><mxCell id="1" parent="0"/>');
+        let i = 2;
+        const ids = {};
+        state.data.nodes.forEach(function (n) {
+            const pos = positions[n.id] || {x: 0, y: 0};
+            const id = 'n' + (i++);
+            ids[n.id] = id;
+            const shape = n.kind === 'subnet' ? 'ellipse;shape=cloud' : (n.kind === 'device' ? 'rounded=1' : 'ellipse');
+            const label = n.label + '\n' + (n.type_label || '') + (n.ip ? '\n' + n.ip : '');
+            xml.push('<mxCell id="' + id + '" value="' + escXml(label) + '" style="' + shape + ';whiteSpace=wrap;html=0;fillColor=#1c2230;fontColor=#e6edf3;strokeColor=' + (TYPE_COLORS[n.type] || '#22c3e6') + ';" vertex="1" parent="1"><mxGeometry x="' + Math.round(pos.x * 1.4) + '" y="' + Math.round(pos.y * 1.4) + '" width="' + (n.kind === 'device' ? 140 : 110) + '" height="' + (n.kind === 'device' ? 60 : 46) + '" as="geometry"/></mxCell>');
+        });
+        state.data.edges.forEach(function (e) {
+            if (!ids[e.from] || !ids[e.to]) {
+                return;
+            }
+            const dashed = e.status !== 'up' || e.kind === 'inferred' ? 'dashed=1;' : '';
+            xml.push('<mxCell id="e' + (i++) + '" value="' + escXml(e.kind === 'endpoint' ? '' : e.label) + '" style="endArrow=none;' + dashed + 'strokeColor=' + (e.status === 'down' ? '#f85149' : '#8b949e') + ';fontSize=9;" edge="1" parent="1" source="' + ids[e.from] + '" target="' + ids[e.to] + '"><mxGeometry relative="1" as="geometry"/></mxCell>');
+        });
+        xml.push('</root></mxGraphModel></diagram></mxfile>');
+        A.download('ahuva-topology-' + new Date().toISOString().slice(0, 10) + '.drawio', xml.join(''), 'application/xml');
+    }
+
+    function exportPng() {
+        const source = canvas.querySelector('canvas');
+        if (!source) {
+            return;
+        }
+        const out = document.createElement('canvas');
+        out.width = source.width;
+        out.height = source.height;
+        const ctx = out.getContext('2d');
+        ctx.fillStyle = isDark() ? '#0f1115' : '#ffffff';
+        ctx.fillRect(0, 0, out.width, out.height);
+        ctx.drawImage(source, 0, 0);
+        out.toBlob(blob => A.download('ahuva-topology-' + new Date().toISOString().slice(0, 10) + '.png', blob));
+    }
+
+    // ---- search ----
+
+    function search(query) {
+        query = query.trim().toLowerCase();
+        if (!query || !state.data) {
+            return;
+        }
+        const macQuery = query.replace(/[^0-9a-f]/g, '');
+        const match = state.data.nodes.find(function (n) {
+            return [n.label, n.ip, n.brand, n.vendor].some(v => v && String(v).toLowerCase().indexOf(query) !== -1)
+                || (macQuery.length >= 4 && n.mac && n.mac.replace(/[^0-9a-f]/g, '').indexOf(macQuery) !== -1);
+        });
+        if (!match) {
+            A.notify(state.endpoints ? query + ': ?' : query + ': ? (' + S.end_devices + ')', 'warning');
+            return;
+        }
+        network.selectNodes([match.id]);
+        network.focus(match.id, {scale: 1.3, animation: {duration: 500}});
+        showNode(match);
+    }
+
+    // ---- live refresh ----
+
+    function schedule() {
+        clearInterval(state.timer);
+        state.timer = setInterval(function () {
+            if (state.live && !document.hidden && !state.traceMode) {
+                load(false);
+            }
+        }, (cfg.refreshSeconds || 30) * 1000);
+    }
+
+    function setLive(live) {
+        state.live = live;
+        document.getElementById('an-live-dot').classList.toggle('paused', !live);
+        document.getElementById('an-live-text').textContent = live ? S.live : S.paused;
+        if (live) {
+            load(false);
+        }
+    }
+
+    // ---- wire up the toolbar ----
+
+    function setActive(selector, attr, value) {
+        root.querySelectorAll(selector).forEach(b => b.classList.toggle('active', b.getAttribute(attr) === value));
+    }
+
+    root.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', function () {
+        state.view = this.dataset.view;
+        setActive('[data-view]', 'data-view', state.view);
+        document.getElementById('an-endpoints').disabled = state.view === 'l3';
+        rebuild();
+    }));
+    root.querySelectorAll('[data-layout]').forEach(b => b.addEventListener('click', function () {
+        state.layout = this.dataset.layout;
+        setActive('[data-layout]', 'data-layout', state.layout);
+        rebuild();
+    }));
+    const endpointsBox = document.getElementById('an-endpoints');
+    endpointsBox.checked = state.endpoints;
+    endpointsBox.addEventListener('change', function () {
+        state.endpoints = this.checked;
+        rebuild();
+    });
+    document.getElementById('an-group').addEventListener('change', function () {
+        state.group = this.value;
+        rebuild();
+    });
+    document.getElementById('an-search').addEventListener('keydown', function (event) {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            search(this.value);
+        }
+    });
+    document.getElementById('an-fit').addEventListener('click', () => network.fit({animation: {duration: 400}}));
+    document.getElementById('an-live').addEventListener('click', () => setLive(!state.live));
+    document.getElementById('an-trace').addEventListener('click', function () {
+        if (state.traceMode) {
+            state.traceMode = 0;
+            this.classList.remove('active');
+            clearHighlight();
+            return;
+        }
+        clearHighlight();
+        state.traceMode = 1;
+        this.classList.add('active');
+        side.innerHTML = '<p>' + A.esc(S.trace_help) + '</p>';
+    });
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && (state.traceMode || state.highlight)) {
+            state.traceMode = 0;
+            document.getElementById('an-trace').classList.remove('active');
+            clearHighlight();
+        }
+    });
+    root.querySelectorAll('[data-export]').forEach(a => a.addEventListener('click', function (event) {
+        event.preventDefault();
+        if (!state.data) {
+            return;
+        }
+        if (this.dataset.export === 'png') {
+            exportPng();
+        } else if (this.dataset.export === 'drawio') {
+            exportDrawio();
+        } else {
+            A.download('ahuva-topology-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(state.data, null, 2), 'application/json');
+        }
+    }));
+    const historyBtn = document.getElementById('an-history-btn');
+    if (historyBtn) {
+        historyBtn.addEventListener('click', loadHistory);
+        document.getElementById('an-history').addEventListener('click', function (event) {
+            const link = event.target.closest('[data-snapshot]');
+            if (link) {
+                event.preventDefault();
+                showDiff(link.dataset.snapshot);
+            }
+        });
+    }
+
+    setActive('[data-view]', 'data-view', state.view);
+    setActive('[data-layout]', 'data-layout', state.layout);
+    endpointsBox.disabled = state.view === 'l3';
+
+    // the icon font must be ready before the canvas draws glyphs
+    const fontReady = document.fonts && document.fonts.load ? document.fonts.load('900 16px "Font Awesome 6 Free"', '\uf6ff') : Promise.resolve();
+    fontReady.catch(() => null).then(function () {
+        createNetwork();
+        load(true);
+        schedule();
+    });
+})();

@@ -96,11 +96,38 @@
                             <pre id="config-content" class="card bg-light p-3"></pre>
                         </div>
                     </div>
+                    <div class="card mb-2 border-warning" id="modal-app-key-card">
+                        <div class="card-header h6 bg-warning text-dark font-weight-bold">
+                            <i class="fa-solid fa-key mr-1"></i>
+                            {{ __('install.finish.app_key_title') }}
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-warning mb-2 py-2 small">
+                                <i class="fa-solid fa-triangle-exclamation mr-1"></i>
+                                <strong>{{ __('install.finish.app_key_warning') }}</strong>
+                            </div>
+                            <p class="text-muted small mb-2">
+                                {{ __('install.finish.app_key_description') }}
+                            </p>
+                            <div class="input-group">
+                                <input type="text" id="modal-app-key-input" class="form-control text-monospace" value="{{ $app_key }}" readonly>
+                                <div class="input-group-append">
+                                    <button class="btn btn-outline-secondary copy-btn" type="button" data-clipboard-target="#modal-app-key-input" title="{{ __('install.finish.copy_key') }}">
+                                        <i class="fa-solid fa-clipboard"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="row" id="success-message">
                         <div class="col-12">
-                            <div class="alert alert-success">
+                            <div class="alert alert-success mb-2">
                                 <i class="fa-solid fa-2x fa-heart" style="color: #ff4033;"></i>
                                 <span class="h4 align-text-bottom">{{ __('install.finish.thanks') }}</span>
+                            </div>
+                            <div class="alert alert-warning">
+                                <i class="fa-solid fa-triangle-exclamation mr-2"></i>
+                                <span>{{ __('install.finish.app_key_warning') }}</span>
                             </div>
                         </div>
                     </div>
@@ -111,7 +138,7 @@
                         <a href="{{ route('home') }}">
                             <button type="button" class="btn btn-secondary">{{ __('install.finish.dashboard') }}</button>
                         </a>
-                        <a href="{{ url('validate') }}">
+                        <a href="{{ route('validate') }}">
                             <button type="button" class="btn btn-primary">{{ __('install.finish.validate_button') }}</button>
                         </a>
                     </div>
@@ -144,6 +171,10 @@
                     $('.modal-title').text('{{ __('install.finish.failed') }}')
                     $('#modal-retry').show();
                     $('#modal-finished').hide();
+                }
+
+                if (result.app_key) {
+                    $('#modal-app-key-input').val(result.app_key);
                 }
 
                 $('#env-message').text(result.env_message);
@@ -179,6 +210,12 @@
         var clipboard = new ClipboardJS('.copy-btn');
         clipboard.on('success', function (e) {
             e.clearSelection();
+            var $btn = $(e.trigger);
+            var originalHtml = $btn.html();
+            $btn.html('<i class="fa-solid fa-check text-success"></i>');
+            setTimeout(function () {
+                $btn.html(originalHtml);
+            }, 2000);
         });
     </script>
 @endsection
