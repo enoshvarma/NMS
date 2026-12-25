@@ -155,7 +155,7 @@ snmp-server host 192.168.1.50 version 2c AhuvaRO
 snmp-server enable traps snmp linkdown linkup
 ```
 
-Other brands have equivalent "syslog server" and "trap receiver" settings. Only messages and traps from monitored devices are stored, so add a device before pointing its logs at the server.
+Other brands have equivalent "syslog server" and "trap receiver" settings. Messages and traps are matched to a monitored device by the address they come from (any interface address Ahuva NMS knows for that device); those from unknown senders are not stored, so add a device before pointing its logs at the server.
 
 ---
 
