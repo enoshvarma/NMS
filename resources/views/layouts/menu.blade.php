@@ -20,6 +20,7 @@
                                                  aria-hidden="true"></i> <span
                             class="tw:md:hidden tw:2xl:inline-block">{{ __('Overview') }}</span></a>
                     <ul class="dropdown-menu multi-level" role="menu">
+                        <li><a href="{{ route('ahuva.home') }}"><i class="fa fa-house fa-fw fa-lg" aria-hidden="true"></i> {{ __('ahuva.menu.home') }}</a></li>
                         <li class="dropdown-submenu">
                             <a href="{{ route('overview') }}"><i class="fa fa-tv fa-fw fa-lg" aria-hidden="true"></i> {{ __('Dashboard') }}</a>
                             <ul class="dropdown-menu scrollable-menu">

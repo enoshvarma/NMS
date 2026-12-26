@@ -148,6 +148,14 @@
                     @endforeach
                 </div>
             </div>
+            <div>
+                <h4>{{ __('ahuva.appearance.home') }}</h4>
+                <div class="ap-choice">
+                    @foreach(\App\Services\Ahuva\Appearance\Appearance::HOMES as $home)
+                        <label><input type="radio" name="ap-home" value="{{ $home }}" @checked($settings['home'] === $home)> {{ __('ahuva.appearance.homes.' . $home) }}</label>
+                    @endforeach
+                </div>
+            </div>
             <div id="ap-accent-block">
                 <h4>{{ __('ahuva.appearance.accent') }}</h4>
                 <div class="ap-choice">
@@ -193,6 +201,14 @@
                         <select class="form-control" id="ap-admin-density" name="density">
                             @foreach(\App\Services\Ahuva\Appearance\Appearance::DENSITIES as $density)
                                 <option value="{{ $density }}" @selected($defaults['density'] === $density)>{{ __('ahuva.appearance.densities.' . $density) }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="ap-admin-home" class="sr-only">{{ __('ahuva.appearance.home') }}</label>
+                        <select class="form-control" id="ap-admin-home" name="home">
+                            @foreach(\App\Services\Ahuva\Appearance\Appearance::HOMES as $home)
+                                <option value="{{ $home }}" @selected($defaults['home'] === $home)>{{ __('ahuva.appearance.homes.' . $home) }}</option>
                             @endforeach
                         </select>
                     </div>
@@ -317,6 +333,9 @@ window.ahuvaThemes = @json($themes);
     document.querySelectorAll('input[name="ap-mode"]').forEach(function (input) {
         input.addEventListener('change', function () { change({mode: input.value}); });
     });
+    document.querySelectorAll('input[name="ap-home"]').forEach(function (input) {
+        input.addEventListener('change', function () { change({home: input.value}); });
+    });
     document.querySelectorAll('input[name="ap-density"]').forEach(function (input) {
         input.addEventListener('change', function () { change({density: input.value}); });
     });
@@ -338,6 +357,7 @@ window.ahuvaThemes = @json($themes);
         post(config.urls.reset).then(function (data) {
             settings = data.settings;
             document.querySelectorAll('input[name="ap-density"]').forEach(function (input) { input.checked = input.value === settings.density; });
+            document.querySelectorAll('input[name="ap-home"]').forEach(function (input) { input.checked = input.value === settings.home; });
             document.querySelectorAll('input[name="ap-accent"]').forEach(function (input) { input.checked = input.value === settings.accent; });
             document.getElementById('ap-contrast').checked = settings.contrast === 'high';
             document.getElementById('ap-cvd').checked = settings.cvd === 'on';
@@ -356,6 +376,7 @@ window.ahuvaThemes = @json($themes);
             post(config.urls.default, {
                 theme: adminForm.theme.value,
                 density: adminForm.density.value,
+                home: adminForm.home.value,
                 locked: adminForm.locked.checked
             }).then(function () {
                 window.location.reload();

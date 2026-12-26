@@ -185,6 +185,10 @@ return [
                     'description' => 'Lock the theme',
                     'help' => 'Everybody uses the default theme and density; users can still choose light or dark.',
                 ],
+                'home' => [
+                    'description' => 'Default start page',
+                    'help' => 'What users see after signing in, unless they chose: the home page of their theme, or their own dashboards.',
+                ],
             ],
             'health' => [
                 'stp_changes' => [

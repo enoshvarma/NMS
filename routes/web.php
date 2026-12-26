@@ -425,6 +425,9 @@ Route::middleware(['auth'])->group(function (): void {
         Route::get('endpoints', [Ahuva\EndpointsController::class, 'index'])->name('endpoints');
         Route::get('endpoints/data', [Ahuva\EndpointsController::class, 'data'])->name('endpoints.data');
         Route::get('endpoints/export', [Ahuva\EndpointsController::class, 'export'])->name('endpoints.export');
+        Route::get('home', [Ahuva\HomeController::class, 'index'])->name('home');
+        Route::get('home/data', [Ahuva\HomeController::class, 'data'])->name('home.data');
+        Route::post('home/hidden', [Ahuva\HomeController::class, 'hidden'])->name('home.hidden');
         Route::get('appearance', [Ahuva\AppearanceController::class, 'index'])->name('appearance');
         Route::post('appearance', [Ahuva\AppearanceController::class, 'save'])->name('appearance.save');
         Route::post('appearance/reset', [Ahuva\AppearanceController::class, 'reset'])->name('appearance.reset');

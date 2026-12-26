@@ -59,6 +59,7 @@ class AppearanceController extends Controller
             'contrast' => ['sometimes', 'boolean'],
             'cvd' => ['sometimes', 'boolean'],
             'wall' => ['sometimes', 'boolean'],
+            'home' => ['sometimes', Rule::in(Appearance::HOMES)],
         ]);
 
         if ($locked) {
@@ -93,16 +94,21 @@ class AppearanceController extends Controller
             'theme' => ['required', Rule::in(array_keys(Appearance::themes()))],
             'density' => ['required', Rule::in(Appearance::DENSITIES)],
             'locked' => ['required', 'boolean'],
+            'home' => ['sometimes', Rule::in(Appearance::HOMES)],
         ]);
 
         LibrenmsConfig::persist('ahuva.appearance.theme', $values['theme']);
         LibrenmsConfig::persist('ahuva.appearance.density', $values['density']);
         LibrenmsConfig::persist('ahuva.appearance.locked', (bool) $values['locked']);
+        if (isset($values['home'])) {
+            LibrenmsConfig::persist('ahuva.appearance.home', $values['home']);
+        }
         Log::info('Ahuva appearance default changed', [
             'user' => $request->user()->username,
             'theme' => $values['theme'],
             'density' => $values['density'],
             'locked' => (bool) $values['locked'],
+            'home' => $values['home'] ?? null,
         ]);
 
         return response()->json(['status' => 'ok', 'defaults' => Appearance::defaults(), 'locked' => Appearance::locked()]);

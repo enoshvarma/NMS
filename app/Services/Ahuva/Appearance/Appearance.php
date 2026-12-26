@@ -21,6 +21,7 @@ class Appearance
     public const MIDNIGHT_THEMES = ['t01', 't02'];
     public const DENSITIES = ['comfortable', 'compact'];
     public const ACCENTS = ['jade', 'mariner', 'neutrino', 'dark-matter'];
+    public const HOMES = ['theme', 'dashboard'];
 
     /** user preference name => setting */
     private const PREFS = [
@@ -31,6 +32,7 @@ class Appearance
         'ahuva_accent' => 'accent',
         'ahuva_wall' => 'wall',
         'ahuva_midnight' => 'midnight',
+        'ahuva_home' => 'home',
     ];
 
     /**
@@ -54,23 +56,26 @@ class Appearance
     }
 
     /**
-     * @return array{theme: string, density: string}
+     * @return array{theme: string, density: string, home: string}
      */
     public static function defaults(): array
     {
         $theme = LibrenmsConfig::get('ahuva.appearance.theme', 't01');
         $density = LibrenmsConfig::get('ahuva.appearance.density', 'comfortable');
 
+        $home = LibrenmsConfig::get('ahuva.appearance.home', 'theme');
+
         return [
             'theme' => self::isTheme($theme) ? $theme : 't01',
             'density' => in_array($density, self::DENSITIES, true) ? $density : 'comfortable',
+            'home' => in_array($home, self::HOMES, true) ? $home : 'theme',
         ];
     }
 
     /**
      * The settings that apply to this user (or to a visitor who is not signed in).
      *
-     * @return array{theme: string, mode: string, density: string, contrast: string, cvd: string, accent: string, wall: string, locked: bool}
+     * @return array{theme: string, mode: string, density: string, contrast: string, cvd: string, accent: string, wall: string, home: string, locked: bool}
      */
     public static function settings(?User $user): array
     {
@@ -90,6 +95,7 @@ class Appearance
             'cvd' => ! empty($stored['cvd']) ? 'on' : 'off',
             'accent' => $accent,
             'wall' => ! empty($stored['wall']) ? 'on' : 'off',
+            'home' => in_array($stored['home'] ?? null, self::HOMES, true) ? $stored['home'] : $defaults['home'],
             'locked' => $locked,
         ];
     }
@@ -148,7 +154,7 @@ class Appearance
             UserPref::setPref($user, 'ahuva_midnight', $values['mode'] === 'midnight' ? 1 : 0);
         }
 
-        foreach (['theme', 'density', 'accent'] as $key) {
+        foreach (['theme', 'density', 'accent', 'home'] as $key) {
             if (isset($values[$key])) {
                 UserPref::setPref($user, "ahuva_$key", $values[$key]);
             }

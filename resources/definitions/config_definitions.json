@@ -183,6 +183,17 @@
             "order": 2,
             "type": "boolean"
         },
+        "ahuva.appearance.home": {
+            "default": "theme",
+            "group": "ahuva",
+            "section": "appearance",
+            "order": 3,
+            "type": "select",
+            "options": {
+                "theme": "Theme home page",
+                "dashboard": "My dashboards"
+            }
+        },
         "active_directory.users_purge": {
             "default": 0,
             "units": "days",

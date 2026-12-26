@@ -24,6 +24,11 @@ class OverviewController extends Controller
             return redirect()->route('first-run');
         }
 
+        // Ahuva NMS: the theme's own home page, unless the user chose their dashboards
+        if ($request->routeIs('home') && ! $request->has('dashboard') && \App\Services\Ahuva\Appearance\Appearance::settings($request->user())['home'] === 'theme') {
+            return app(Ahuva\HomeController::class)->index($request);
+        }
+
         $view = LibrenmsConfig::get('front_page');
 
         if (view()->exists("overview.custom.$view")) {

@@ -275,6 +275,35 @@ Each theme also brings its own menu layout. The preview cards on the Appearance 
 
 The section you are in is highlighted. On screens narrower than 1440 pixels the side menu shrinks to icons, and the page panel opens over the page instead of beside it. On phones the menu folds into the ☰ button, and a bar at the bottom gives Home, Alerts, Devices and Search.
 
+## 10. Home page
+
+**Overview → Home** opens a home page laid out for your theme. Every theme shows the same data, from your own devices, arranged its own way. By default the home page is also your start page: the logo and the address of your server open it. To keep the classic dashboards as your start page instead, open **Appearance** and choose **Start page → My dashboards**. Administrators set the default for everyone under **Default for everyone**, or in **Settings → Global Settings → Ahuva Network → Appearance**. The dashboards are always one click away: **My dashboards** at the top of the home page, or **Overview → Dashboard**.
+
+| Theme | What the home page shows |
+|---|---|
+| Campus Health | Health gauges for network, wireless, firewalls, servers, storage and power; health by site; alerts; health over time. |
+| Cloud Summary | Devices, alerts by severity and problems with the devices they affect, on tabs for 24 hours or 7 days; health score by site. |
+| Health Orbit | Site picker with its score; health over the last 3 hours; network health; properties; usage; events. |
+| Service Levels | End devices over time, then seven service levels with a sparkline and their causes. |
+| Digital Twin | Health radar, latency, traffic, device types; counts; applications, users and network as layers; end device types; device systems; top CPU; top traffic. |
+| AI Workspace | Devices, top CPU, share of alerts over time, top traffic, and **Ask** at the bottom, which searches your devices, sites, alerts and events (it runs on your server; no AI service is used). |
+| Time Travel | Live topology, details, alerts, and a time bar fixed at the bottom with Live and 1 hour / 24 hours / 7 days. |
+| Jade Console | Five columns: system information, licences, resources, front panel of your busiest switch, alert console; then connectivity, config, policy and licence status. |
+| Status Wall | Large status counts, alarms, network issues, sites, device groups, applications, backups and hardware health. |
+| Heat Map Ops | Live topology, availability, top CPU, every device as a coloured tile, alarms. |
+| Sensor Tree | Counts of devices, ports, sensors, services and alerts; views; states; sensors against their limits; all devices as a sunburst (click to zoom in); alerts. |
+| Indigo Observe | Top traffic, planned work for the next 7 days, device types, device groups, latency, every device as a honeycomb cell, availability. |
+| Map Violet | Live topology on top, a bar you drag to resize it, and tabs with latency, alerts and the device list below. |
+| Path Slate | Topology changes, and a path finder that shows every hop between two devices with its latency and loss. |
+
+Every widget has a **⋮** menu: **Refresh**, **Full screen**, **Show as table** (and back to the chart), **Copy data**, **Export CSV**, **Export PNG** and **Hide widget**. Hidden widgets come back with **Show hidden widgets** at the top of the page; the choice is kept per theme. Widgets update every polling round (every 5 minutes by default) and pause while the browser tab is in the background. While a widget waits for data it says *Loading*; if the data cannot be loaded it says so, with **Try again**. When the newest data is older than two polling rounds, each widget shows a **Stale** mark with the age of the data (point at it for the full text).
+
+Charts follow the same rules everywhere: traffic in bit/s (K, M, G), times in the server's time zone, one tooltip with every value when you point at a chart, and the same moment marked on every chart of the page. A gap in a line means no data was collected then; it is never drawn as zero.
+
+**How the health score is worked out.** For each site, and for each step of *Health over time*: score = 100 × (1 − (devices with a critical alert or down + half of the devices with only a warning alert) ÷ devices). 100 means every device is up and free of alerts. The gauges show the share of devices that are up, in five colour steps: 95 % and over, 85 %, 70 %, 50 %, and under 50 %.
+
+**Widgets that have no data source yet** say *No data source in Ahuva NMS for this widget yet* instead of showing made-up numbers: licences and warranty, config backups, and licence and config status. Latency and traffic charts need a few polling rounds of history before they show lines.
+
 ---
 
 ## Support

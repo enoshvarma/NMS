@@ -1,0 +1,148 @@
+{
+    "t01": [
+        {"w": "W03", "span": 2, "set": "categories", "opt": {"category": "network"}, "title": "health_network"},
+        {"w": "W03", "span": 2, "set": "categories", "opt": {"category": "wireless"}, "title": "health_wireless"},
+        {"w": "W03", "span": 2, "set": "categories", "opt": {"category": "firewall"}, "title": "health_firewall"},
+        {"w": "W03", "span": 2, "set": "categories", "opt": {"category": "server"}, "title": "health_server"},
+        {"w": "W03", "span": 2, "set": "categories", "opt": {"category": "storage"}, "title": "health_storage"},
+        {"w": "W03", "span": 2, "set": "categories", "opt": {"category": "power"}, "title": "health_power"},
+        {"w": "W07", "span": 8, "set": "sites", "title": "site_health"},
+        {"w": "W20", "span": 4, "set": "alerts", "title": "alerts"},
+        {"w": "W08", "span": 12, "set": "history", "title": "health_timeline"}
+    ],
+    "t02": [
+        {"group": true, "span": 12, "title": "insights", "tabs": true, "items": [
+            {"w": "W04", "span": 4, "set": "summary", "opt": {"of": "device_states"}, "title": "device_states"},
+            {"w": "W05", "span": 4, "set": "history", "title": "alerts_by_severity"},
+            {"w": "W06", "span": 4, "set": "issues", "title": "impact"}
+        ]},
+        {"w": "sitescore", "span": 12, "set": "sites", "title": "site_scores"}
+    ],
+    "t03": [
+        {"w": "W10", "span": 4, "set": "sites", "title": "site_orbit", "tall": true},
+        {"group": true, "span": 8, "items": [
+            {"w": "W09", "span": 8, "set": "ribbon", "title": "health_ribbon"},
+            {"w": "W03", "span": 5, "set": "categories", "opt": {"category": "all"}, "title": "network_health"},
+            {"w": "W28", "span": 3, "set": "system", "title": "properties"},
+            {"w": "W19", "span": 8, "set": "traffic", "opt": {"of": "traffic"}, "title": "usage"},
+            {"w": "W40", "span": 8, "set": "events", "title": "events"}
+        ]}
+    ],
+    "t04": [
+        {"w": "W13", "span": 12, "set": "endpoints", "title": "end_devices_over_time"},
+        {"w": "W12", "span": 12, "set": "levels", "title": "service_levels"}
+    ],
+    "t05": [
+        {"group": true, "span": 3, "items": [
+            {"w": "W14", "span": 3, "set": "levels", "title": "health_radar"},
+            {"w": "W19", "span": 3, "set": "latency", "opt": {"of": "latency"}, "title": "latency"},
+            {"w": "W19", "span": 3, "set": "traffic", "opt": {"of": "traffic"}, "title": "traffic"},
+            {"w": "W04", "span": 3, "set": "devices", "opt": {"of": "categories"}, "title": "device_types"}
+        ]},
+        {"group": true, "span": 6, "items": [
+            {"group": true, "span": 6, "columns": 5, "items": [
+                {"w": "W01", "span": 1, "set": "summary", "opt": {"path": "devices.total"}, "title": "devices"},
+                {"w": "W01", "span": 1, "set": "summary", "opt": {"path": "ports.up"}, "title": "ports_up"},
+                {"w": "W01", "span": 1, "set": "summary", "opt": {"path": "alerts.total"}, "title": "active_alerts"},
+                {"w": "W01", "span": 1, "set": "summary", "opt": {"path": "endpoints"}, "title": "end_devices"},
+                {"w": "W01", "span": 1, "set": "summary", "opt": {"path": "issues.total"}, "title": "network_issues"}
+            ]},
+            {"w": "W16", "span": 6, "set": "summary,apps", "title": "layers"}
+        ]},
+        {"group": true, "span": 3, "items": [
+            {"w": "W15", "span": 3, "set": "endpoints", "opt": {"of": "endpoint_types"}, "title": "end_device_types"},
+            {"w": "W15", "span": 3, "set": "devices", "opt": {"of": "os"}, "title": "device_systems"},
+            {"w": "W17", "span": 3, "set": "top", "opt": {"of": "cpu", "limit": 5}, "title": "top_cpu"},
+            {"w": "W17", "span": 3, "set": "top", "opt": {"of": "traffic", "limit": 5}, "title": "top_traffic"}
+        ]}
+    ],
+    "t06": [
+        {"w": "W04", "span": 6, "set": "summary", "opt": {"of": "device_states"}, "title": "device_states"},
+        {"w": "W17", "span": 6, "set": "top", "opt": {"of": "cpu", "limit": 10}, "title": "top_cpu"},
+        {"w": "W18", "span": 6, "set": "history", "title": "alert_share"},
+        {"w": "W17", "span": 6, "set": "top", "opt": {"of": "traffic", "limit": 10}, "title": "top_traffic"},
+        {"w": "W41", "span": 12, "set": "devices,alerts,events,sites", "title": "assistant", "float": true}
+    ],
+    "t07": [
+        {"w": "W22", "span": 9, "set": null, "title": "topology", "tall": true},
+        {"group": true, "span": 3, "items": [
+            {"w": "W28", "span": 3, "set": "system", "title": "details"},
+            {"w": "W20", "span": 3, "set": "alerts", "opt": {"compact": true}, "title": "alerts"}
+        ]},
+        {"w": "W43", "span": 12, "set": null, "title": "time_bar", "fixed": true}
+    ],
+    "t08": {"columns": 5, "items": [
+        {"w": "W28", "span": 1, "set": "system", "title": "system_information"},
+        {"w": "W29", "span": 1, "set": null, "title": "licences"},
+        {"w": "W27", "span": 1, "set": "resources", "title": "resources"},
+        {"w": "W26", "span": 1, "set": "panel", "title": "front_panel"},
+        {"w": "W20", "span": 1, "set": "alerts", "opt": {"compact": true}, "title": "alert_console"},
+        {"group": true, "span": 5, "columns": 4, "items": [
+            {"w": "W02", "span": 1, "set": "summary", "opt": {"path": "devices.down", "state": "down", "plain": true}, "title": "connectivity"},
+            {"w": "W02", "span": 1, "set": null, "opt": {"plain": true, "missing": "config_backup"}, "title": "config_status"},
+            {"w": "W02", "span": 1, "set": "summary", "opt": {"path": "alerts.total", "state": "warn", "plain": true}, "title": "policy_status"},
+            {"w": "W02", "span": 1, "set": null, "opt": {"plain": true, "missing": "licences"}, "title": "licence_status"}
+        ]}
+    ]},
+    "t09": [
+        {"group": true, "span": 5, "columns": 3, "title": "summary", "items": [
+            {"w": "W02", "span": 1, "set": "summary", "opt": {"path": "devices.down", "state": "down"}, "title": "devices_down"},
+            {"w": "W02", "span": 1, "set": "summary", "opt": {"path": "ports.down", "state": "major"}, "title": "ports_down"},
+            {"w": "W02", "span": 1, "set": "summary", "opt": {"path": "alerts.critical", "state": "crit"}, "title": "critical_alerts"},
+            {"w": "W02", "span": 1, "set": "summary", "opt": {"path": "alerts.warning", "state": "warn"}, "title": "warning_alerts"},
+            {"w": "W02", "span": 1, "set": "summary", "opt": {"path": "services.critical", "state": "crit"}, "title": "services_failing"},
+            {"w": "W02", "span": 1, "set": "summary", "opt": {"path": "sensors.alerting", "state": "major"}, "title": "sensors_over_limit"}
+        ]},
+        {"w": "W21", "span": 3, "set": "summary", "title": "alarms"},
+        {"w": "W02", "span": 2, "set": "summary", "opt": {"path": "issues.total", "state": "warn"}, "title": "network_issues"},
+        {"w": "W02", "span": 2, "set": "summary", "opt": {"path": "alerts.acknowledged", "state": "info"}, "title": "acknowledged"},
+        {"w": "W31", "span": 3, "set": "sites", "opt": {"of": "sites"}, "title": "sites"},
+        {"w": "W31", "span": 3, "set": "groups", "opt": {"of": "groups"}, "title": "device_groups"},
+        {"group": true, "span": 4, "columns": 2, "items": [
+            {"w": "W02", "span": 1, "set": "apps", "opt": {"path": "apps_failing", "state": "warn"}, "title": "applications"},
+            {"w": "W02", "span": 1, "set": null, "opt": {"missing": "config_backup"}, "title": "backups"}
+        ]},
+        {"w": "W04", "span": 2, "set": "summary", "opt": {"of": "sensors"}, "title": "hardware_health"}
+    ],
+    "t10": [
+        {"group": true, "span": 7, "items": [
+            {"w": "W22", "span": 7, "set": null, "title": "topology", "tall": true},
+            {"w": "W39", "span": 3, "set": "availability", "title": "availability"},
+            {"w": "W17", "span": 4, "set": "top", "opt": {"of": "cpu", "limit": 10}, "title": "top_cpu"}
+        ]},
+        {"group": true, "span": 5, "items": [
+            {"w": "W34", "span": 5, "set": "devices", "title": "device_heat_map"},
+            {"w": "W21", "span": 5, "set": "summary", "title": "alarms"}
+        ]}
+    ],
+    "t11": [
+        {"w": "objcard", "span": 12, "set": "summary", "title": "root"},
+        {"w": "views", "span": 2, "set": null, "title": "views"},
+        {"group": true, "span": 10, "items": [
+            {"w": "W32", "span": 10, "set": "summary", "title": "states"},
+            {"w": "W33", "span": 10, "set": "sensors", "title": "sensors"}
+        ]},
+        {"w": "W11", "span": 6, "set": "devices", "title": "all_devices"},
+        {"w": "W20", "span": 6, "set": "alerts", "title": "alerts"}
+    ],
+    "t12": [
+        {"w": "W17", "span": 8, "set": "top", "opt": {"of": "traffic", "limit": 10, "vertical": true}, "title": "top_traffic"},
+        {"w": "schedule", "span": 4, "set": "schedule", "title": "planned_work"},
+        {"w": "W04", "span": 3, "set": "devices", "opt": {"of": "categories"}, "title": "device_types"},
+        {"w": "W31", "span": 4, "set": "groups", "opt": {"of": "groups"}, "title": "device_groups"},
+        {"w": "W19", "span": 5, "set": "latency", "opt": {"of": "latency"}, "title": "latency"},
+        {"w": "W35", "span": 8, "set": "devices", "title": "device_honeycomb"},
+        {"w": "W01", "span": 4, "set": "availability", "opt": {"path": "average", "unit": "%"}, "title": "availability"}
+    ],
+    "t13": [
+        {"w": "split", "span": 12, "set": null, "title": "topology", "items": [
+            {"w": "W19", "set": "latency", "opt": {"of": "latency"}, "title": "latency"},
+            {"w": "W20", "set": "alerts", "title": "alerts"},
+            {"w": "devtable", "set": "devices", "title": "devices"}
+        ]}
+    ],
+    "t14": [
+        {"w": "W37", "span": 3, "set": "changes", "title": "topology_changes", "tall": true},
+        {"w": "W36", "span": 9, "set": "devices", "title": "path", "tall": true}
+    ]
+}
