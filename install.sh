@@ -189,7 +189,7 @@ esac
 ok "Operating system: $PRETTY_NAME"
 
 mem_mb=$(awk '/MemTotal/ {print int($2/1024)}' /proc/meminfo)
-[ "$mem_mb" -ge 1800 ] && ok "Memory: ${mem_mb} MB" || warn "Only ${mem_mb} MB RAM. 2 GB or more is recommended."
+[ "$mem_mb" -ge 1800 ] && ok "Memory: ${mem_mb} MB$([ "$mem_mb" -lt 3500 ] && echo " (enough for about 15 devices; 4 GB or more is recommended for larger networks)")" || warn "Only ${mem_mb} MB RAM. 2 GB is the minimum (up to about 15 devices); 4 GB or more is recommended."
 disk_gb=$(df -Pk "$INSTALL_DIR" | awk 'NR==2 {print int($4/1048576)}')
 [ "$disk_gb" -ge 5 ] && ok "Free disk: ${disk_gb} GB" || warn "Only ${disk_gb} GB free disk. 20 GB or more is recommended."
 

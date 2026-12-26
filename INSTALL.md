@@ -10,13 +10,29 @@ Support: Enosh Varma – varmaenosh@gmail.com
 | | |
 |---|---|
 | **Server** | A fresh **Ubuntu 24.04 or 26.04** server (Ubuntu 22.04 and Debian 12 also work) |
-| **Size** | 2 CPU, 2 GB RAM, 20 GB disk or more (4 CPU / 8 GB / 100 GB for 200+ devices) |
+| **Size** | 2 CPU, 4 GB RAM, 40 GB SSD for up to about 100 devices – see [Server size](#server-size) |
 | **Network** | A fixed IP address and internet access |
 | **Access** | A user with `sudo` rights |
 
 No GitHub account or token is needed.
 
 ---
+
+### Server size
+
+| Network size | CPU | RAM | Disk (SSD) |
+|---|---|---|---|
+| Up to about 15 devices (trial, small office) | 2 | 2 GB | 20 GB |
+| Up to about 100 devices | 2–4 | 4 GB | 40 GB |
+| 100 to 300 devices | 4 | 8 GB | 100 GB |
+| More than 300 devices | 8 or more | 16 GB or more | 250 GB or more, and the polling settings need tuning: [ask first](https://github.com/enoshvarma/NMS/issues) |
+
+A virtual machine is fine. What these numbers are based on (measured on a 2 CPU / 2 GB server without swap):
+
+* **Installation** takes about 5 minutes and 2.2 GB of disk on top of Ubuntu itself.
+* **Memory**: about 300 MB when idle. Every 5 minutes up to 16 devices are polled at the same time, which took memory to 1.3 GB with 21 devices. 2 GB is therefore only enough for small sites; switches with many ports need more memory per poll.
+* **Disk**: every monitored port keeps a graph file of about 2.5 MB, and every device about 35 MB of other graphs. These files are full size from the start and do not grow, so disk use only rises when you add devices. Syslog messages are kept for 30 days: allow more space if devices log a lot.
+* **Use SSD storage**: graphs are updated every 5 minutes with many small writes.
 
 ## Install – one command
 
