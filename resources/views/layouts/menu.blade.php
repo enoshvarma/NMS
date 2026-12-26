@@ -712,6 +712,8 @@
                             </a></li>
                         <li><a href="{{ route('preferences.index') }}"><i class="fa fa-cog fa-fw fa-lg"
                                                                   aria-hidden="true"></i> {{ __('My Settings') }}</a></li>
+                        <li><a href="{{ route('ahuva.appearance') }}"><i class="fa fa-palette fa-fw fa-lg"
+                                                                  aria-hidden="true"></i> {{ __('ahuva.menu.appearance') }}</a></li>
                         <li><x-theme-toggle /></li>
                         <li>
                             <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">

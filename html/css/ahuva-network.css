@@ -1,28 +1,16 @@
 /* Ahuva NMS network intelligence pages: topology, discovery, end devices, network health */
 .ahuva-page {
-    --an-bg: #ffffff;
-    --an-surface: #f6f8fa;
-    --an-border: #d8dee4;
-    --an-text: #1f2328;
-    --an-muted: #57606a;
-    --an-accent: var(--ahuva-accent, #0e9fbf);
-    --an-ok: #1f9d55;
-    --an-warn: #d68a00;
-    --an-crit: #d1242f;
-    --an-info: #2f81f7;
+    --an-bg: var(--bg);
+    --an-surface: var(--card);
+    --an-border: var(--line);
+    --an-text: var(--text);
+    --an-muted: var(--text2);
+    --an-accent: var(--primary);
+    --an-ok: var(--ok);
+    --an-warn: var(--warn);
+    --an-crit: var(--crit);
+    --an-info: var(--info);
     color: var(--an-text);
-}
-
-.dark .ahuva-page {
-    --an-bg: #0f1115;
-    --an-surface: #161a21;
-    --an-border: #2a313c;
-    --an-text: #e6edf3;
-    --an-muted: #9aa5b1;
-    --an-ok: #3fb950;
-    --an-warn: #e3b341;
-    --an-crit: #f85149;
-    --an-info: #58a6ff;
 }
 
 .ahuva-page h2 {
@@ -142,7 +130,7 @@
     vertical-align: top;
 }
 
-.ahuva-page table.an-table tr:hover td { background: rgba(127, 127, 127, 0.06); }
+.ahuva-page table.an-table tr:hover td { background: var(--selected); }
 
 .ahuva-page .an-empty {
     text-align: center;
@@ -340,7 +328,7 @@
     border-radius: 6px;
     padding: 6px 12px;
     font-size: 12px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--shadow);
 }
 
 .ahuva-live-dot {
@@ -359,9 +347,9 @@
 }
 
 @keyframes ahuva-pulse {
-    0% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.6); }
-    70% { box-shadow: 0 0 0 7px rgba(63, 185, 80, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0); }
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); }
+    70% { box-shadow: 0 0 0 7px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
 }
 
 div.vis-tooltip {
@@ -377,7 +365,7 @@ div.vis-tooltip {
 }
 
 .ahuva-page .an-mono {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-family: var(--font-mono, monospace);
     font-size: 12px;
     color: var(--an-muted);
     white-space: nowrap;

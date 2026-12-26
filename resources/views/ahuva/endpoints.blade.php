@@ -3,7 +3,7 @@
 @section('title', __('ahuva.endpoints.title'))
 
 @section('css')
-    <link href="{{ asset('css/ahuva-network.css?ver=1') }}" rel="stylesheet">
+    <link href="{{ asset('css/ahuva-network.css?ver=2') }}" rel="stylesheet">
 @endsection
 
 @section('content')

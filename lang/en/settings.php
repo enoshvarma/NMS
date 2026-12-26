@@ -26,6 +26,7 @@ return [
             'discovery' => ['name' => 'Device Discovery (safe network scan)'],
             'topology' => ['name' => 'Topology and End Devices'],
             'health' => ['name' => 'Network Health: loops, storms, spanning tree'],
+            'appearance' => ['name' => 'Appearance: default theme for all users'],
         ],
         'alerting' => [
             'general' => ['name' => 'General Alert Settings'],
@@ -170,6 +171,20 @@ return [
             'endpoint_retention' => [
                 'description' => 'Forget end devices after',
                 'help' => 'End devices not seen for this many days are removed from the list.',
+            ],
+            'appearance' => [
+                'theme' => [
+                    'description' => 'Default theme',
+                    'help' => 'Theme for users who have not chosen one, and for the sign-in page. Users choose their own under My Settings > Appearance.',
+                ],
+                'density' => [
+                    'description' => 'Default density',
+                    'help' => 'Comfortable or compact rows for users who have not chosen.',
+                ],
+                'locked' => [
+                    'description' => 'Lock the theme',
+                    'help' => 'Everybody uses the default theme and density; users can still choose light or dark.',
+                ],
             ],
             'health' => [
                 'stp_changes' => [

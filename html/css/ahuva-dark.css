@@ -1,17 +1,4 @@
 /* Ahuva NMS theme: logo handling, footer and dark theme accents */
-:root {
-    --ahuva-accent: #0e9fbf;
-    --ahuva-accent-hover: #0b7f99;
-}
-
-.dark {
-    --ahuva-accent: #22c3e6;
-    --ahuva-accent-hover: #5dd6f0;
-    --ahuva-bg: #0f1115;
-    --ahuva-surface: #161a21;
-    --ahuva-border: #262c36;
-}
-
 /* Theme-aware logo artwork */
 .ahuva-on-light { display: inline-block; }
 .ahuva-on-dark { display: none !important; }
@@ -83,73 +70,10 @@
     font-size: 12px;
     line-height: 1.6;
     padding: 12px 16px 16px;
-    color: #6b7280;
 }
 
 .ahuva-footer a {
     color: var(--ahuva-accent);
 }
 
-/* Dark theme refinements */
-.dark body {
-    background-color: var(--ahuva-bg);
-}
-
-.dark .ahuva-footer {
-    color: #9ca3af;
-    border-top: 1px solid var(--ahuva-border);
-}
-
-.dark .navbar-default {
-    border-bottom: 2px solid var(--ahuva-accent);
-}
-
-.dark a,
-.dark .btn-link {
-    color: var(--ahuva-accent);
-}
-
-.dark a:hover,
-.dark a:focus,
-.dark .navbar-default .navbar-nav > .active > a {
-    color: var(--ahuva-accent-hover);
-}
-
-.dark .navbar-default .navbar-nav > li > a,
-.dark .dropdown-menu > li > a {
-    color: #d1d5db;
-}
-
-.dark .navbar-default .navbar-nav > li > a:hover,
-.dark .dropdown-menu > li > a:hover {
-    color: var(--ahuva-accent-hover);
-}
-
-.dark .btn-primary {
-    background-color: var(--ahuva-accent);
-    border-color: var(--ahuva-accent);
-    color: #0f1115;
-}
-
-.dark .btn-primary:hover,
-.dark .btn-primary:focus {
-    background-color: var(--ahuva-accent-hover);
-    border-color: var(--ahuva-accent-hover);
-    color: #0f1115;
-}
-
-.dark .panel,
-.dark .well {
-    border-color: var(--ahuva-border);
-}
-
-.dark .form-control:focus {
-    border-color: var(--ahuva-accent);
-    box-shadow: 0 0 0 2px rgba(34, 195, 230, 0.25);
-}
-
-.dark pre {
-    background-color: var(--ahuva-surface);
-    border-color: var(--ahuva-border);
-    color: #d1d5db;
-}
+/* Colours of the dark and light modes come from the selected theme: see themes.css and ahuva-theme.css */

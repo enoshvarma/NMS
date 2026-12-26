@@ -17,7 +17,6 @@
     const side = document.getElementById('an-side');
     const banner = document.getElementById('an-banner');
     const legend = document.getElementById('an-legend');
-    const isDark = () => document.documentElement.classList.contains('dark');
 
     const saved = JSON.parse(localStorage.getItem('ahuva-topology') || '{}');
     const state = {
@@ -41,22 +40,40 @@
     let byId = {};
     let edgeById = {};
 
+    // colours come from the selected theme (themes.css), so the map follows theme and light/dark changes
+    function themeColour(name) {
+        return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function alpha(colour, a) {
+        const hex = /^#([0-9a-f]{6})$/i.exec(colour);
+        if (hex) {
+            const n = parseInt(hex[1], 16);
+            return 'rgba(' + [(n >> 16) & 255, (n >> 8) & 255, n & 255, a].join(',') + ')';
+        }
+        return colour;
+    }
+
     function palette() {
-        return isDark() ? {
-            nodeBg: '#1c2230', label: '#e6edf3', labelBg: 'rgba(15,17,21,0.75)', edge: '#6e7b8b', faint: '#3b4452',
-            up: '#3fb950', down: '#f85149', warn: '#e3b341', info: '#58a6ff', grey: '#8b949e', accent: '#22c3e6', dim: 'rgba(110,123,139,0.18)',
-        } : {
-            nodeBg: '#ffffff', label: '#1f2328', labelBg: 'rgba(255,255,255,0.8)', edge: '#8c959f', faint: '#c9d1d9',
-            up: '#1f9d55', down: '#d1242f', warn: '#d68a00', info: '#2f81f7', grey: '#6e7781', accent: '#0e9fbf', dim: 'rgba(140,149,159,0.2)',
+        const card = themeColour('--card');
+        return {
+            nodeBg: card, label: themeColour('--text'), labelBg: alpha(card, 0.8), edge: themeColour('--text2'),
+            faint: themeColour('--line'), up: themeColour('--ok'), down: themeColour('--down'), warn: themeColour('--warn'),
+            info: themeColour('--info'), grey: themeColour('--unknown'), accent: themeColour('--primary'),
+            dim: alpha(themeColour('--unknown'), 0.18), background: themeColour('--map') || themeColour('--bg'),
         };
     }
 
-    const TYPE_COLORS = {
-        router: '#a371f7', switch: '#22c3e6', firewall: '#f0883e', 'wireless-ap': '#3fb950', server: '#58a6ff',
-        'computer-windows': '#79c0ff', 'computer-mac': '#d2a8ff', 'computer-linux': '#e3b341', mobile: '#56d364',
-        printer: '#ff7b72', camera: '#ffa657', nvr: '#ffa657', 'ip-phone': '#7ee787', ups: '#f2cc60', storage: '#a5d6ff',
-        media: '#ff9bce', iot: '#bc8cff', 'virtual-machine': '#8b949e', 'access-control': '#ffa198', unknown: '#8b949e', subnet: '#58a6ff',
+    // device types use the theme's eight chart colours
+    const TYPE_SLOTS = {
+        router: 1, switch: 2, firewall: 4, 'wireless-ap': 5, server: 3, 'computer-windows': 6, 'computer-mac': 7,
+        'computer-linux': 8, mobile: 5, printer: 4, camera: 7, nvr: 7, 'ip-phone': 2, ups: 8, storage: 3,
+        media: 7, iot: 6, 'access-control': 4, subnet: 1,
     };
+
+    function typeColour(type, p) {
+        return TYPE_SLOTS[type] ? themeColour('--c' + TYPE_SLOTS[type]) : p.grey;
+    }
 
     function statusColor(n, p) {
         if (n.issue_level === 'critical') {
@@ -99,7 +116,7 @@
                     if (args.state.selected || (state.highlight && state.highlight.nodes.has(n.id))) {
                         ctx.beginPath();
                         ctx.arc(x, y, r + 7, 0, 2 * Math.PI);
-                        ctx.fillStyle = 'rgba(34,195,230,0.22)';
+                        ctx.fillStyle = alpha(p.accent, 0.22);
                         ctx.fill();
                     }
                     ctx.beginPath();
@@ -113,7 +130,7 @@
                     }
                     ctx.stroke();
                     ctx.setLineDash([]);
-                    ctx.fillStyle = TYPE_COLORS[n.type] || p.accent;
+                    ctx.fillStyle = typeColour(n.type, p);
                     ctx.font = '900 ' + Math.round(r * 0.9) + 'px "Font Awesome 6 Free"';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
@@ -255,7 +272,7 @@
             dashes: dashes,
             title: edgeTitle(e),
             label: showLabel ? e.speed_label + (e.utilization ? ' · ' + e.utilization + '%' : '') : undefined,
-            font: {size: 10, color: p.label, strokeWidth: 3, strokeColor: isDark() ? '#0f1115' : '#ffffff', align: 'middle'},
+            font: {size: 10, color: p.label, strokeWidth: 3, strokeColor: p.background, align: 'middle'},
             smooth: smoothFor(e),
         };
     }
@@ -556,6 +573,7 @@
     // ---- export ----
 
     function exportDrawio() {
+        const xp = palette();
         const positions = network.getPositions();
         const xml = [];
         const escXml = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -568,14 +586,14 @@
             ids[n.id] = id;
             const shape = n.kind === 'subnet' ? 'ellipse;shape=cloud' : (n.kind === 'device' ? 'rounded=1' : 'ellipse');
             const label = n.label + '\n' + (n.type_label || '') + (n.ip ? '\n' + n.ip : '');
-            xml.push('<mxCell id="' + id + '" value="' + escXml(label) + '" style="' + shape + ';whiteSpace=wrap;html=0;fillColor=#1c2230;fontColor=#e6edf3;strokeColor=' + (TYPE_COLORS[n.type] || '#22c3e6') + ';" vertex="1" parent="1"><mxGeometry x="' + Math.round(pos.x * 1.4) + '" y="' + Math.round(pos.y * 1.4) + '" width="' + (n.kind === 'device' ? 140 : 110) + '" height="' + (n.kind === 'device' ? 60 : 46) + '" as="geometry"/></mxCell>');
+            xml.push('<mxCell id="' + id + '" value="' + escXml(label) + '" style="' + shape + ';whiteSpace=wrap;html=0;fillColor=' + xp.nodeBg + ';fontColor=' + xp.label + ';strokeColor=' + typeColour(n.type, xp) + ';" vertex="1" parent="1"><mxGeometry x="' + Math.round(pos.x * 1.4) + '" y="' + Math.round(pos.y * 1.4) + '" width="' + (n.kind === 'device' ? 140 : 110) + '" height="' + (n.kind === 'device' ? 60 : 46) + '" as="geometry"/></mxCell>');
         });
         state.data.edges.forEach(function (e) {
             if (!ids[e.from] || !ids[e.to]) {
                 return;
             }
             const dashed = e.status !== 'up' || e.kind === 'inferred' ? 'dashed=1;' : '';
-            xml.push('<mxCell id="e' + (i++) + '" value="' + escXml(e.kind === 'endpoint' ? '' : e.label) + '" style="endArrow=none;' + dashed + 'strokeColor=' + (e.status === 'down' ? '#f85149' : '#8b949e') + ';fontSize=9;" edge="1" parent="1" source="' + ids[e.from] + '" target="' + ids[e.to] + '"><mxGeometry relative="1" as="geometry"/></mxCell>');
+            xml.push('<mxCell id="e' + (i++) + '" value="' + escXml(e.kind === 'endpoint' ? '' : e.label) + '" style="endArrow=none;' + dashed + 'strokeColor=' + (e.status === 'down' ? xp.down : xp.grey) + ';fontSize=9;" edge="1" parent="1" source="' + ids[e.from] + '" target="' + ids[e.to] + '"><mxGeometry relative="1" as="geometry"/></mxCell>');
         });
         xml.push('</root></mxGraphModel></diagram></mxfile>');
         A.download('ahuva-topology-' + new Date().toISOString().slice(0, 10) + '.drawio', xml.join(''), 'application/xml');
@@ -590,7 +608,7 @@
         out.width = source.width;
         out.height = source.height;
         const ctx = out.getContext('2d');
-        ctx.fillStyle = isDark() ? '#0f1115' : '#ffffff';
+        ctx.fillStyle = palette().background;
         ctx.fillRect(0, 0, out.width, out.height);
         ctx.drawImage(source, 0, 0);
         out.toBlob(blob => A.download('ahuva-topology-' + new Date().toISOString().slice(0, 10) + '.png', blob));
@@ -719,6 +737,16 @@
     setActive('[data-view]', 'data-view', state.view);
     setActive('[data-layout]', 'data-layout', state.layout);
     endpointsBox.disabled = state.view === 'l3';
+
+    // redraw with the new colours when the theme or light/dark changes
+    function recolour() {
+        if (network && state.data) {
+            applyData(state.data, false);
+            network.redraw();
+        }
+    }
+    document.addEventListener('ahuva:themechange', recolour);
+    new MutationObserver(recolour).observe(document.documentElement, {attributes: true, attributeFilter: ['class', 'data-mode', 'data-theme']});
 
     // the icon font must be ready before the canvas draws glyphs
     const fontReady = document.fonts && document.fonts.load ? document.fonts.load('900 16px "Font Awesome 6 Free"', '\uf6ff') : Promise.resolve();

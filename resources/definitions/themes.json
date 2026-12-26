@@ -1,0 +1,16 @@
+{
+"t01":{"name": "Campus Health", "original": "both", "nav": "top", "number": "plain", "table": "lines", "icons": "line"},
+"t02":{"name": "Cloud Summary", "original": "both", "nav": "left", "number": "plain", "table": "lines", "icons": "line-duotone"},
+"t03":{"name": "Health Orbit", "original": "both", "nav": "rail", "number": "plain", "table": "lines", "icons": "line"},
+"t04":{"name": "Service Levels", "original": "light", "nav": "left", "number": "plain", "table": "lines", "icons": "line"},
+"t05":{"name": "Digital Twin", "original": "dark", "nav": "top", "number": "plain", "table": "lines", "icons": "line-glow"},
+"t06":{"name": "AI Workspace", "original": "dark", "nav": "left+rail", "number": "plain", "table": "lines", "icons": "line"},
+"t07":{"name": "Time Travel", "original": "both", "nav": "left", "number": "plain", "table": "lines", "icons": "solid"},
+"t08":{"name": "Jade Console", "original": "light", "nav": "left", "number": "plain", "table": "grid", "icons": "solid"},
+"t09":{"name": "Status Wall", "original": "both", "nav": "top", "number": "filled", "table": "lines", "icons": "solid-badge"},
+"t10":{"name": "Heat Map Ops", "original": "both", "nav": "top3", "number": "plain", "table": "bars", "icons": "tile"},
+"t11":{"name": "Sensor Tree", "original": "both", "nav": "rail", "number": "plain", "table": "tinted", "icons": "line"},
+"t12":{"name": "Indigo Observe", "original": "light", "nav": "left", "number": "plain", "table": "lines", "icons": "line"},
+"t13":{"name": "Map Violet", "original": "both", "nav": "left+tabs", "number": "plain", "table": "zebra", "icons": "line"},
+"t14":{"name": "Path Slate", "original": "light", "nav": "top+panel", "number": "plain", "table": "lines", "icons": "ring"}
+}

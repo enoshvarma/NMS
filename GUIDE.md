@@ -12,6 +12,7 @@ For installation see [INSTALL.md](INSTALL.md).
 | End Devices | **Devices → End Devices** | Every PC, printer, camera, phone and IoT device, with brand, type and switch port |
 | Network Health | **Devices → Network Health** | Loops, storms, MAC flapping, spanning tree problems and lost links |
 | Live Topology | **Maps → Live Topology** | A map of switches, routers and end devices that updates by itself |
+| Appearance | **User menu → Appearance** | Choose one of 14 themes, light or dark, density, high contrast and colour-blind safe colours |
 
 ---
 
@@ -221,6 +222,9 @@ All settings can be changed under **Settings → Global Settings → Ahuva Netwo
 | `ahuva.health.multicast_pps` | 5000 | Multicast storm threshold, packets per second |
 | `ahuva.health.stp_changes` | 10 | Spanning tree changes in 5 minutes before warning |
 | `ahuva.health.unmanaged_macs` | 4 | Devices behind one access port before warning |
+| `ahuva.appearance.theme` | t01 | Default theme for users who have not chosen one |
+| `ahuva.appearance.density` | comfortable | Default density: comfortable or compact |
+| `ahuva.appearance.locked` | false | Everyone uses the default theme and density |
 
 Example: `sudo su - librenms -c "lnms config:set ahuva.discovery.scan_interval 12"`
 
@@ -235,6 +239,25 @@ Commands (they also run by themselves on schedule):
 | `lnms ahuva:import-ouis` | Reload the built-in MAC vendor list |
 
 The log of these jobs is `/opt/librenms/logs/ahuva.log`.
+
+---
+
+## 9. Themes and appearance
+
+Open the user menu (your name, top right) and choose **Appearance**. Every change applies at once, without reloading the page, and is saved to your account, so it follows you to any browser.
+
+* **Theme** – 14 themes, each with its own colours, fonts and corners. Click a preview card to use it.
+* **Light or dark** – Light, Dark, or *Same as my computer*, which follows the light/dark setting of your computer and changes with it. Campus Health and Cloud Summary also have **Midnight**, a deeper dark for night shifts. The light/dark switch in the user menu still works too.
+* **Density** – *Compact* fits more rows on the screen.
+* **High contrast** – stronger text, lines and focus outlines.
+* **Colour-blind safe status colours** – "up" turns blue instead of green, so it stays apart from red for red-green colour blindness. Every status also has its own shape and word (circle with a tick for up, triangle for warning, cross for down, and so on), so colour is never the only sign.
+* **Wall screen** – text and rows 1.5 times bigger, for a control-room screen.
+* **Accent colour** – Jade Console has four accent colours.
+* **Reset to default** goes back to the default theme.
+
+Administrators see **Default for everyone** at the bottom of the page: the theme and density for users who have not chosen, and a switch that makes everybody use them. Users can still choose light or dark, contrast, colour-blind safe colours and wall screen. The same settings are under **Settings → Global Settings → Ahuva Network → Appearance**.
+
+All fonts are served by your Ahuva NMS server; nothing is loaded from the internet.
 
 ---
 

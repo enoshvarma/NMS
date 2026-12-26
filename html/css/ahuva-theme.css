@@ -1,0 +1,651 @@
+/*
+ * Ahuva NMS theme layer: paints the interface with the variables of the selected theme.
+ * Colours, fonts, corners and shadows live only in themes.css; this file uses the variables.
+ * The only literal colours allowed here are #ffffff and #111111 (text on filled status tiles).
+ */
+
+html[data-theme] {
+    --type-size: calc(var(--size) * var(--type-scale));
+    --type-line: calc(var(--line-height) * var(--type-scale));
+    --row-height: calc(var(--row) * var(--row-scale));
+    --focus-ring: 0 0 0 2px var(--card), 0 0 0 4px var(--primary);
+    --hover-on-top: color-mix(in srgb, var(--top-text) 12%, transparent);
+    --hover-on-card: color-mix(in srgb, var(--text) 6%, transparent);
+    /* text on filled status colours, set by ahuva-theme.js to #ffffff or #111111 by contrast */
+    --on-ok: #ffffff; --on-warn: #111111; --on-major: #111111; --on-crit: #ffffff;
+    --on-down: #ffffff; --on-info: #ffffff; --on-unknown: #ffffff; --on-maint: #ffffff;
+
+    /* the utility colours used by some components follow the theme */
+    --tw-color-dark-gray-500: var(--card);
+    --tw-color-dark-gray-400: var(--card2);
+    --tw-color-dark-gray-300: var(--card2);
+    --tw-color-dark-gray-200: var(--line);
+    --tw-color-dark-gray-100: var(--line);
+    --tw-color-dark-white-100: var(--text);
+    --tw-color-dark-white-200: var(--text);
+    --tw-color-dark-white-300: var(--text2);
+    --tw-color-gray-50: var(--card2);
+    --tw-color-gray-100: var(--card2);
+    --tw-color-gray-200: var(--line);
+
+    --ahuva-accent: var(--primary);
+    --ahuva-accent-hover: var(--link);
+
+    background: var(--bg);
+    color-scheme: light;
+}
+
+html[data-theme][data-mode="dark"],
+html[data-theme][data-mode="midnight"] {
+    color-scheme: dark;
+}
+
+/* ---------- page and text ---------- */
+html[data-theme] body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: var(--type-size);
+    line-height: var(--type-line);
+}
+
+html[data-theme] h1, html[data-theme] h2, html[data-theme] h3,
+html[data-theme] h4, html[data-theme] h5, html[data-theme] h6,
+html[data-theme] .h1, html[data-theme] .h2, html[data-theme] .h3 {
+    font-family: var(--font-head);
+    font-weight: var(--head-weight);
+    color: var(--text);
+}
+
+html[data-theme] h1, html[data-theme] .h1 { font-size: calc(var(--size-title) * var(--type-scale)); }
+html[data-theme] h2, html[data-theme] .h2 { font-size: calc(var(--size-title) * var(--type-scale) * .88); }
+html[data-theme] h3, html[data-theme] .h3 { font-size: calc(var(--size-card) * var(--type-scale) * 1.15); }
+
+html[data-theme] small, html[data-theme] .small, html[data-theme] .text-muted, html[data-theme] .help-block {
+    color: var(--text2);
+}
+
+html[data-theme] a,
+html[data-theme] .btn-link {
+    color: var(--link);
+}
+
+html[data-theme] a:hover,
+html[data-theme] a:focus,
+html[data-theme] .btn-link:hover {
+    color: var(--link);
+    text-decoration: underline;
+}
+
+html[data-theme] :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+html[data-theme] code, html[data-theme] kbd, html[data-theme] pre, html[data-theme] samp,
+html[data-theme] .mono {
+    font-family: var(--font-mono);
+}
+
+html[data-theme] pre,
+html[data-theme] code {
+    background: var(--card2);
+    border-color: var(--line);
+    color: var(--text);
+}
+
+html[data-theme] hr {
+    border-top-color: var(--line);
+}
+
+html[data-theme] .table td, html[data-theme] .an-num, html[data-theme] .badge {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- top menu ---------- */
+html[data-theme] .navbar-default {
+    background: var(--top-fill);
+    border-color: var(--line);
+    border-width: 0 0 1px;
+    min-height: var(--top-height);
+    box-shadow: none;
+}
+
+html[data-theme] .navbar-default .navbar-nav > li > a,
+html[data-theme] .navbar-default .navbar-brand,
+html[data-theme] .navbar-default .navbar-text,
+html[data-theme] .navbar-default .navbar-link {
+    color: var(--top-text);
+    font-family: var(--font-body);
+}
+
+html[data-theme] .navbar-default .navbar-nav > li > a:hover,
+html[data-theme] .navbar-default .navbar-nav > li > a:focus {
+    color: var(--top-text);
+    background: var(--hover-on-top);
+    text-decoration: none;
+}
+
+html[data-theme] .navbar-default .navbar-nav > .active > a,
+html[data-theme] .navbar-default .navbar-nav > .active > a:hover,
+html[data-theme] .navbar-default .navbar-nav > .open > a,
+html[data-theme] .navbar-default .navbar-nav > .open > a:hover,
+html[data-theme] .navbar-default .navbar-nav > .open > a:focus {
+    color: var(--active-text);
+    background: var(--active);
+}
+
+html[data-theme] .navbar-default small,
+html[data-theme] .navbar-default .text-muted {
+    color: inherit;
+    opacity: .85;
+}
+
+html[data-theme] .navbar-default .navbar-toggle {
+    border-color: var(--top-text);
+}
+
+html[data-theme] .navbar-default .navbar-toggle .icon-bar {
+    background: var(--top-text);
+}
+
+html[data-theme] .navbar-default .navbar-collapse {
+    border-color: var(--line);
+}
+
+html[data-theme] .navbar-default .fa-nav-icons,
+html[data-theme] .navbar-default .icon-theme {
+    color: inherit;
+}
+
+html[data-theme] .navbar-default .navbar-form .form-control {
+    background: var(--card);
+    color: var(--text);
+    border-color: var(--line);
+}
+
+/* logo artwork that suits the colour of the top menu (ahuva-theme.js sets data-top-tone) */
+html[data-theme][data-top-tone="dark"] .navbar .ahuva-on-light { display: none !important; }
+html[data-theme][data-top-tone="dark"] .navbar .ahuva-on-dark { display: inline-block !important; }
+html[data-theme][data-top-tone="light"] .navbar .ahuva-on-light { display: inline-block !important; }
+html[data-theme][data-top-tone="light"] .navbar .ahuva-on-dark { display: none !important; }
+
+html[data-theme] .navbar .ahuva-logo-nms {
+    color: var(--top-text);
+    border-color: var(--top-text);
+}
+
+/* ---------- menus that open ---------- */
+html[data-theme] .dropdown-menu {
+    background: var(--card);
+    border-color: var(--line);
+    border-radius: var(--r-control);
+    box-shadow: var(--shadow);
+    font-size: var(--type-size);
+}
+
+html[data-theme] .dropdown-menu > li > a,
+html[data-theme] .dropdown-menu .dropdown-header {
+    color: var(--text);
+}
+
+html[data-theme] .dropdown-menu .dropdown-header {
+    color: var(--text2);
+}
+
+html[data-theme] .dropdown-menu > li > a:hover,
+html[data-theme] .dropdown-menu > li > a:focus {
+    color: var(--active-text);
+    background: var(--active);
+    text-decoration: none;
+}
+
+html[data-theme] .dropdown-menu > .active > a,
+html[data-theme] .dropdown-menu > .active > a:hover {
+    color: var(--active-text);
+    background: var(--active);
+}
+
+html[data-theme] .dropdown-menu .divider {
+    background: var(--line);
+}
+
+/* ---------- cards ---------- */
+html[data-theme] .panel,
+html[data-theme] .modal-content,
+html[data-theme] .list-group-item,
+html[data-theme] .popover {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--text);
+}
+
+html[data-theme] .panel {
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow);
+    margin-bottom: var(--gap);
+}
+
+html[data-theme] .panel > .panel-heading,
+html[data-theme] .panel-default > .panel-heading {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--text);
+    font-family: var(--font-head);
+    font-weight: var(--head-weight);
+    font-size: calc(var(--size-card) * var(--type-scale));
+    border-top-left-radius: var(--r-card);
+    border-top-right-radius: var(--r-card);
+}
+
+html[data-theme] .panel-heading .panel-title {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+html[data-theme] .panel > .panel-footer {
+    background: var(--card2);
+    border-color: var(--line);
+}
+
+html[data-theme] .well {
+    background: var(--card2);
+    border-color: var(--line);
+    border-radius: var(--r-card);
+    box-shadow: none;
+}
+
+html[data-theme] .modal-content {
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow);
+}
+
+html[data-theme] .modal-header,
+html[data-theme] .modal-footer {
+    border-color: var(--line);
+}
+
+html[data-theme] .close {
+    color: var(--text);
+    text-shadow: none;
+}
+
+/* dashboard widgets */
+html[data-theme] .widget_header,
+html[data-theme] .grid-stack-item-content,
+html[data-theme] .gridster li {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--text);
+}
+
+html[data-theme] .grid-stack-item-content {
+    background: var(--card);
+    color: var(--text);
+    border-radius: var(--r-card);
+    --tw-ring-color: var(--line);
+}
+
+html[data-theme] .grid-stack-item-content > header {
+    background: var(--card2);
+    color: var(--text);
+    font-family: var(--font-head);
+    font-weight: var(--head-weight);
+    font-size: calc(var(--size-card) * var(--type-scale));
+    border-bottom: 1px solid var(--line);
+}
+
+html[data-theme] .widget_header {
+    font-family: var(--font-head);
+    font-weight: var(--head-weight);
+}
+
+/* ---------- tables ---------- */
+html[data-theme] .table {
+    color: var(--text);
+    background: transparent;
+}
+
+html[data-theme] .table > thead > tr > th,
+html[data-theme] .table > thead > tr > td {
+    background: var(--card2);
+    color: var(--text);
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+}
+
+html[data-theme] .table > thead > tr > th a {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+html[data-theme] .table > tbody > tr > td,
+html[data-theme] .table > tbody > tr > th,
+html[data-theme] .table > tfoot > tr > td {
+    border-top: 1px solid var(--line);
+    height: var(--row-height);
+    vertical-align: middle;
+}
+
+html[data-theme] .table-condensed > tbody > tr > td {
+    height: calc(var(--row-height) * .8);
+}
+
+html[data-theme] .table-bordered,
+html[data-theme] .table-bordered > thead > tr > th,
+html[data-theme] .table-bordered > tbody > tr > td {
+    border-color: var(--line);
+}
+
+html[data-theme] .table-striped > tbody > tr:nth-of-type(odd) {
+    background: color-mix(in srgb, var(--card2) 60%, transparent);
+}
+
+html[data-theme] .table-hover > tbody > tr:hover,
+html[data-theme] .table > tbody > tr.active > td,
+html[data-theme] .table > tbody > tr.selected > td {
+    background: var(--selected);
+    color: var(--text);
+}
+
+html[data-theme] .table-hover > tbody > tr:hover a,
+html[data-theme] .table > tbody > tr.selected a {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+/* table styles from themes.json */
+html[data-table="grid"] .table > tbody > tr > td,
+html[data-table="grid"] .table > thead > tr > th {
+    border: 1px solid var(--line);
+}
+
+html[data-table="zebra"] .table > tbody > tr:nth-of-type(odd) { background: var(--card); }
+html[data-table="zebra"] .table > tbody > tr:nth-of-type(even) { background: var(--bg); }
+
+html[data-table="tinted"] .table > tbody > tr.danger > td { background: color-mix(in srgb, var(--down) 10%, var(--card)); }
+html[data-table="tinted"] .table > tbody > tr.warning > td { background: color-mix(in srgb, var(--warn) 12%, var(--card)); }
+
+html[data-theme] .table > tbody > tr.danger > td { background: color-mix(in srgb, var(--crit) 12%, var(--card)); }
+html[data-theme] .table > tbody > tr.warning > td { background: color-mix(in srgb, var(--warn) 14%, var(--card)); }
+html[data-theme] .table > tbody > tr.success > td { background: color-mix(in srgb, var(--ok) 12%, var(--card)); }
+html[data-theme] .table > tbody > tr.info > td { background: color-mix(in srgb, var(--info) 12%, var(--card)); }
+
+/* ---------- forms ---------- */
+html[data-theme] .form-control,
+html[data-theme] .input-group-addon,
+html[data-theme] .select2-container--bootstrap .select2-selection,
+html[data-theme] .bootstrap-select > .dropdown-toggle {
+    background: var(--card2);
+    color: var(--text);
+    border-color: var(--line);
+    border-radius: var(--r-control);
+    box-shadow: none;
+}
+
+html[data-theme] .form-control:focus,
+html[data-theme] .select2-container--bootstrap.select2-container--focus .select2-selection {
+    border-color: var(--primary);
+    box-shadow: var(--focus-ring);
+}
+
+html[data-theme] .form-control::placeholder {
+    color: var(--text2);
+}
+
+html[data-theme] .form-control[disabled],
+html[data-theme] .form-control[readonly] {
+    background: var(--bg);
+    color: var(--text2);
+}
+
+html[data-theme] .select2-container--bootstrap .select2-selection--single .select2-selection__rendered,
+html[data-theme] .select2-container--bootstrap .select2-selection--multiple .select2-selection__choice {
+    color: var(--text);
+}
+
+html[data-theme] .select2-container--bootstrap .select2-dropdown,
+html[data-theme] .select2-container--bootstrap .select2-search--dropdown .select2-search__field {
+    background: var(--card);
+    border-color: var(--line);
+    color: var(--text);
+}
+
+html[data-theme] .select2-container--bootstrap .select2-results__option--highlighted[aria-selected] {
+    background: var(--active);
+    color: var(--active-text);
+}
+
+html[data-theme] label,
+html[data-theme] .control-label {
+    color: var(--text);
+}
+
+/* ---------- buttons ---------- */
+html[data-theme] .btn {
+    border-radius: var(--r-button);
+    font-family: var(--font-body);
+}
+
+html[data-theme] .btn-default {
+    background: var(--card);
+    color: var(--text);
+    border-color: var(--line);
+}
+
+html[data-theme] .btn-default:hover,
+html[data-theme] .btn-default:focus,
+html[data-theme] .btn-default.active,
+html[data-theme] .btn-default:active {
+    background: var(--card2);
+    color: var(--text);
+    border-color: var(--line);
+}
+
+html[data-theme] .btn-primary {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+}
+
+html[data-theme] .btn-primary:hover,
+html[data-theme] .btn-primary:focus,
+html[data-theme] .btn-primary:active,
+html[data-theme] .btn-primary.active {
+    background: color-mix(in srgb, var(--primary) 86%, var(--text));
+    color: var(--on-primary);
+    border-color: color-mix(in srgb, var(--primary) 86%, var(--text));
+}
+
+html[data-theme] .btn-success { background: var(--ok); border-color: var(--ok); color: var(--on-ok); }
+html[data-theme] .btn-warning { background: var(--warn); border-color: var(--warn); color: var(--on-warn); }
+html[data-theme] .btn-danger { background: var(--crit); border-color: var(--crit); color: var(--on-crit); }
+html[data-theme] .btn-info { background: var(--info); border-color: var(--info); color: var(--on-info); }
+
+html[data-theme] .btn-success:hover, html[data-theme] .btn-warning:hover,
+html[data-theme] .btn-danger:hover, html[data-theme] .btn-info:hover {
+    filter: brightness(.92);
+}
+
+/* ---------- labels, badges, alerts and progress ---------- */
+html[data-theme] .label,
+html[data-theme] .badge {
+    border-radius: var(--r-chip);
+}
+
+html[data-theme] .label-default, html[data-theme] .badge { background: var(--unknown); color: var(--on-unknown); }
+html[data-theme] .label-primary { background: var(--primary); color: var(--on-primary); }
+html[data-theme] .label-success { background: var(--ok); color: var(--on-ok); }
+html[data-theme] .label-warning { background: var(--warn); color: var(--on-warn); }
+html[data-theme] .label-danger { background: var(--crit); color: var(--on-crit); }
+html[data-theme] .label-info { background: var(--info); color: var(--on-info); }
+
+html[data-theme] .text-success { color: var(--ok); }
+html[data-theme] .text-warning { color: var(--warn); }
+html[data-theme] .text-danger { color: var(--crit); }
+html[data-theme] .text-info { color: var(--info); }
+html[data-theme] .text-primary { color: var(--primary); }
+
+html[data-theme] .alert {
+    border-radius: var(--r-card);
+    color: var(--text);
+    background: var(--card);
+    border-color: var(--line);
+    border-left-width: 4px;
+}
+
+html[data-theme] .alert-success { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, var(--card)); }
+html[data-theme] .alert-warning { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, var(--card)); }
+html[data-theme] .alert-danger { border-color: var(--crit); background: color-mix(in srgb, var(--crit) 10%, var(--card)); }
+html[data-theme] .alert-info { border-color: var(--info); background: color-mix(in srgb, var(--info) 10%, var(--card)); }
+
+html[data-theme] .alert a {
+    color: var(--text);
+    text-decoration: underline;
+}
+
+html[data-theme] .progress {
+    background: var(--card2);
+    box-shadow: none;
+    border-radius: var(--r-chip);
+}
+
+html[data-theme] .progress-bar { background: var(--primary); color: var(--on-primary); }
+html[data-theme] .progress-bar-success { background: var(--ok); color: var(--on-ok); }
+html[data-theme] .progress-bar-warning { background: var(--warn); color: var(--on-warn); }
+html[data-theme] .progress-bar-danger { background: var(--crit); color: var(--on-crit); }
+html[data-theme] .progress-bar-info { background: var(--info); color: var(--on-info); }
+
+/* ---------- tabs, pills, pages ---------- */
+html[data-theme] .nav-tabs {
+    border-bottom-color: var(--line);
+}
+
+html[data-theme] .nav-tabs > li > a {
+    color: var(--text2);
+    border-radius: var(--r-control) var(--r-control) 0 0;
+}
+
+html[data-theme] .nav-tabs > li > a:hover {
+    background: var(--hover-on-card);
+    border-color: transparent;
+    color: var(--text);
+}
+
+html[data-theme] .nav-tabs > li.active > a,
+html[data-theme] .nav-tabs > li.active > a:hover,
+html[data-theme] .nav-tabs > li.active > a:focus {
+    background: var(--card);
+    color: var(--text);
+    border-color: var(--line);
+    border-bottom-color: transparent;
+    box-shadow: inset 0 3px 0 var(--primary);
+}
+
+html[data-theme] .nav-pills > li > a {
+    color: var(--text);
+    border-radius: var(--r-chip);
+}
+
+html[data-theme] .nav-pills > li.active > a,
+html[data-theme] .nav-pills > li.active > a:hover {
+    background: var(--active);
+    color: var(--active-text);
+}
+
+html[data-theme] .nav > li > a:hover,
+html[data-theme] .nav > li > a:focus {
+    background: var(--hover-on-card);
+}
+
+html[data-theme] .pagination > li > a,
+html[data-theme] .pagination > li > span {
+    background: var(--card);
+    color: var(--link);
+    border-color: var(--line);
+}
+
+html[data-theme] .pagination > .active > a,
+html[data-theme] .pagination > .active > span,
+html[data-theme] .pagination > .active > a:hover {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+}
+
+html[data-theme] .pagination > .disabled > a,
+html[data-theme] .pagination > .disabled > span {
+    background: var(--card);
+    color: var(--text2);
+    border-color: var(--line);
+}
+
+html[data-theme] .breadcrumb {
+    background: transparent;
+}
+
+html[data-theme] .tooltip-inner {
+    background: var(--text);
+    color: var(--card);
+}
+
+/* ---------- footer ---------- */
+html[data-theme] .ahuva-footer {
+    color: var(--text2);
+    border-top: 1px solid var(--line);
+}
+
+html[data-theme] .ahuva-footer a,
+html[data-theme] .ahuva-footer-brand,
+html[data-theme] .ahuva-accent {
+    color: var(--link);
+}
+
+/* ---------- state symbols (sprite in the layout) ---------- */
+.an-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.an-state svg {
+    width: calc(var(--icon, 16px) * .85);
+    height: calc(var(--icon, 16px) * .85);
+    flex: none;
+}
+
+.an-state-down { color: var(--down); --sign: var(--on-down); }
+.an-state-crit { color: var(--crit); --sign: var(--on-crit); }
+.an-state-major { color: var(--major); --sign: var(--on-major); }
+.an-state-warn { color: var(--warn); --sign: var(--on-warn); }
+.an-state-info { color: var(--info); --sign: var(--on-info); }
+.an-state-maint { color: var(--maint); --sign: var(--on-maint); }
+.an-state-unknown, .an-state-paused { color: var(--unknown); --sign: var(--on-unknown); }
+.an-state-ok { color: var(--ok); --sign: var(--on-ok); }
+
+html[data-weak-states~="ok"] .an-state-ok svg, html[data-weak-states~="warn"] .an-state-warn svg,
+html[data-weak-states~="major"] .an-state-major svg, html[data-weak-states~="crit"] .an-state-crit svg,
+html[data-weak-states~="down"] .an-state-down svg, html[data-weak-states~="info"] .an-state-info svg,
+html[data-weak-states~="maint"] .an-state-maint svg, html[data-weak-states~="unknown"] .an-state-unknown svg,
+html[data-weak-states~="unknown"] .an-state-paused svg {
+    filter: drop-shadow(0 0 .5px var(--text2)) drop-shadow(0 0 .5px var(--text2));
+}
+
+.an-state .an-state-word {
+    color: var(--text);
+}
+
+/* ---------- wall mode and reduced motion ---------- */
+html[data-wall="on"] body {
+    font-size: var(--type-size);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme] *,
+    html[data-theme] *::before,
+    html[data-theme] *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

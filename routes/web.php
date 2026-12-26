@@ -425,6 +425,10 @@ Route::middleware(['auth'])->group(function (): void {
         Route::get('endpoints', [Ahuva\EndpointsController::class, 'index'])->name('endpoints');
         Route::get('endpoints/data', [Ahuva\EndpointsController::class, 'data'])->name('endpoints.data');
         Route::get('endpoints/export', [Ahuva\EndpointsController::class, 'export'])->name('endpoints.export');
+        Route::get('appearance', [Ahuva\AppearanceController::class, 'index'])->name('appearance');
+        Route::post('appearance', [Ahuva\AppearanceController::class, 'save'])->name('appearance.save');
+        Route::post('appearance/reset', [Ahuva\AppearanceController::class, 'reset'])->name('appearance.reset');
+        Route::post('appearance/default', [Ahuva\AppearanceController::class, 'saveDefault'])->name('appearance.default');
         Route::get('health', [Ahuva\HealthController::class, 'index'])->name('health');
         Route::get('health/data', [Ahuva\HealthController::class, 'data'])->name('health.data');
         Route::post('health/check', [Ahuva\HealthController::class, 'check'])->name('health.check');

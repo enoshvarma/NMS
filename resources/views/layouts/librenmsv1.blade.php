@@ -1,7 +1,8 @@
 <!DOCTYPE HTML>
-<html lang="{{ app()->getLocale() }}">
+<html lang="{{ app()->getLocale() }}"@foreach(\App\Services\Ahuva\Appearance\Appearance::htmlAttributes(auth()->user()) as $themeAttribute => $themeValue) {{ $themeAttribute }}="{{ $themeValue }}"@endforeach>
 <head>
     <meta charset="utf-8">
+    @include('ahuva.partials.theme-head')
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>{{ $pagetitle }}</title>
     <base href="{{ LibrenmsConfig::get('base_url') }}">
@@ -51,6 +52,7 @@
         <link href="{{ $custom_css }}" rel="stylesheet">
     @endforeach
     <link href="{{ asset('css/ahuva-dark.css?ver=2') }}" rel="stylesheet">
+    <link href="{{ asset('css/ahuva-theme.css?ver=2') }}" rel="stylesheet">
     @yield('css')
     @stack('styles')
 
@@ -79,6 +81,7 @@
         var siteStyleUrl = @js(route('ajax.set-style'));
     </script>
     <script src="{{ asset('js/librenms.js?ver=23112026') }}"></script>
+    <script src="{{ asset('js/ahuva-theme.js?ver=1') }}"></script>
     <script type="text/javascript" src="{{ asset('js/overlib_mini.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/toastr.min.js?ver=05072021') }}"></script>
     <script type="text/javascript" src="{{ asset('js/boot.js?ver=10152026') }}"></script>
@@ -113,6 +116,7 @@
     @yield('javascript')
 </head>
 <body>
+@include('ahuva.partials.state-sprite')
 @if(Auth::check())
     <script>
         // only update resolution if it doesn't match what is stored in the session

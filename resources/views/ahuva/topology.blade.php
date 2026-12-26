@@ -3,7 +3,7 @@
 @section('title', __('ahuva.topology.title'))
 
 @section('css')
-    <link href="{{ asset('css/ahuva-network.css?ver=1') }}" rel="stylesheet">
+    <link href="{{ asset('css/ahuva-network.css?ver=2') }}" rel="stylesheet">
 @endsection
 
 @section('content')
@@ -69,12 +69,12 @@
             <div class="ahuva-banner" id="an-banner" style="display:none"></div>
             <div class="ahuva-legend" id="an-legend">
                 <b>{{ __('ahuva.topology.utilization') }}</b><br>
-                <span class="sw" style="border-color:#3fb950"></span>&lt; 50%
-                <span class="sw" style="border-color:#e3b341;margin-left:6px"></span>50–80%
-                <span class="sw" style="border-color:#f85149;margin-left:6px"></span>&gt; 80%<br>
-                <span class="sw dash" style="border-color:#8b949e"></span>{{ __('ahuva.topology.blocked') }}<br>
-                <span class="sw dash" style="border-color:#f85149"></span>{{ __('ahuva.topology.down') }}
-                <span class="sw dot" style="border-color:#8b949e;margin-left:6px"></span>{{ __('ahuva.topology.inferred') }}
+                <span class="sw" style="border-color:var(--ok)"></span>&lt; 50%
+                <span class="sw" style="border-color:var(--warn);margin-left:6px"></span>50–80%
+                <span class="sw" style="border-color:var(--crit);margin-left:6px"></span>&gt; 80%<br>
+                <span class="sw dash" style="border-color:var(--unknown)"></span>{{ __('ahuva.topology.blocked') }}<br>
+                <span class="sw dash" style="border-color:var(--down)"></span>{{ __('ahuva.topology.down') }}
+                <span class="sw dot" style="border-color:var(--unknown);margin-left:6px"></span>{{ __('ahuva.topology.inferred') }}
             </div>
         </div>
         <div class="ahuva-topology-side" id="an-side">
@@ -88,5 +88,5 @@
     <script type="text/javascript" src="{{ asset('js/vis-network.min.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/vis-data.min.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/ahuva-common.js?ver=1') }}"></script>
-    <script type="text/javascript" src="{{ asset('js/ahuva-topology.js?ver=1') }}"></script>
+    <script type="text/javascript" src="{{ asset('js/ahuva-topology.js?ver=2') }}"></script>
 @endsection

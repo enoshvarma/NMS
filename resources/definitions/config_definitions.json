@@ -142,6 +142,47 @@
                 "value": "integer|min:2|max:1000"
             }
         },
+        "ahuva.appearance.theme": {
+            "default": "t01",
+            "group": "ahuva",
+            "section": "appearance",
+            "order": 0,
+            "type": "select",
+            "options": {
+                "t01": "t01 Campus Health",
+                "t02": "t02 Cloud Summary",
+                "t03": "t03 Health Orbit",
+                "t04": "t04 Service Levels",
+                "t05": "t05 Digital Twin",
+                "t06": "t06 AI Workspace",
+                "t07": "t07 Time Travel",
+                "t08": "t08 Jade Console",
+                "t09": "t09 Status Wall",
+                "t10": "t10 Heat Map Ops",
+                "t11": "t11 Sensor Tree",
+                "t12": "t12 Indigo Observe",
+                "t13": "t13 Map Violet",
+                "t14": "t14 Path Slate"
+            }
+        },
+        "ahuva.appearance.density": {
+            "default": "comfortable",
+            "group": "ahuva",
+            "section": "appearance",
+            "order": 1,
+            "type": "select",
+            "options": {
+                "comfortable": "comfortable",
+                "compact": "compact"
+            }
+        },
+        "ahuva.appearance.locked": {
+            "default": false,
+            "group": "ahuva",
+            "section": "appearance",
+            "order": 2,
+            "type": "boolean"
+        },
         "active_directory.users_purge": {
             "default": 0,
             "units": "days",
