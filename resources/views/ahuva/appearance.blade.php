@@ -27,6 +27,10 @@
         .ap-top .ap-tab { margin-left: auto; padding: 2px 8px; border-radius: var(--r-chip); background: var(--active); color: var(--active-text); font-weight: 400; }
         .ap-body { display: flex; gap: 8px; padding: 10px; background: var(--bg); }
         .ap-side { width: 34px; flex: none; background: var(--side); border-radius: var(--r-control); border: 1px solid var(--line); }
+        .ap-card[data-nav="top"] .ap-side, .ap-card[data-nav="top3"] .ap-side { display: none; }
+        .ap-card[data-nav="rail"] .ap-side { width: 16px; }
+        .ap-card[data-nav="top+panel"] .ap-side { width: 50px; background: var(--card); }
+        .ap-navtype { display: block; color: var(--text2); font-size: 11px; }
         .ap-main { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         .ap-tile { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: 6px 8px; }
         .ap-tile small { display: block; color: var(--text2); font-size: 11px; }
@@ -107,7 +111,7 @@
         <div class="ap-grid" id="ap-themes">
             @foreach($themes as $id => $theme)
                 <button type="button" class="ap-card" data-theme-card="{{ $id }}"
-                        data-theme="{{ $id }}" data-mode="light" data-cvd="{{ $settings['cvd'] }}" data-contrast="{{ $settings['contrast'] }}"
+                        data-theme="{{ $id }}" data-nav="{{ $theme['nav'] }}" data-mode="light" data-cvd="{{ $settings['cvd'] }}" data-contrast="{{ $settings['contrast'] }}"
                         aria-pressed="{{ $settings['theme'] === $id ? 'true' : 'false' }}"
                         aria-label="{{ __('ahuva.appearance.use') }}: {{ $theme['name'] }}"
                         @disabled($settings['locked'] && $settings['theme'] !== $id)>
@@ -128,7 +132,7 @@
                             </span>
                         </span>
                     </span>
-                    <span class="ap-name"><strong>{{ $theme['name'] }}</strong><span class="ap-current">{{ __('ahuva.appearance.current') }}</span></span>
+                    <span class="ap-name"><span><strong>{{ $theme['name'] }}</strong><small class="ap-navtype">{{ __('ahuva.nav.types.' . $theme['nav']) }}</small></span><span class="ap-current">{{ __('ahuva.appearance.current') }}</span></span>
                 </button>
             @endforeach
         </div>

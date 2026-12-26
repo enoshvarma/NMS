@@ -53,6 +53,7 @@
     @endforeach
     <link href="{{ asset('css/ahuva-dark.css?ver=2') }}" rel="stylesheet">
     <link href="{{ asset('css/ahuva-theme.css?ver=2') }}" rel="stylesheet">
+    <link href="{{ asset('css/ahuva-nav.css?ver=4') }}" rel="stylesheet">
     @yield('css')
     @stack('styles')
 
@@ -130,6 +131,7 @@
     <style>body { padding-top: 0 !important; padding-bottom: 0 !important; }</style>
 @elseif($show_menu)
     @include('layouts.menu')
+    @include('ahuva.partials.nav-extras')
 @endif
 
 @yield('content')

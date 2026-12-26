@@ -54,13 +54,24 @@
         return colour;
     }
 
+    // the colour really behind the map: the canvas itself is see-through
+    function surface() {
+        for (let el = document.getElementById('ahuva-topology-canvas'); el && el.nodeType === 1; el = el.parentElement) {
+            const bg = getComputedStyle(el).backgroundColor;
+            if (bg && bg !== 'transparent' && !/^rgba\(.*,\s*0\)$/.test(bg)) {
+                return bg;
+            }
+        }
+        return themeColour('--bg');
+    }
+
     function palette() {
         const card = themeColour('--card');
         return {
             nodeBg: card, label: themeColour('--text'), labelBg: alpha(card, 0.8), edge: themeColour('--text2'),
             faint: themeColour('--line'), up: themeColour('--ok'), down: themeColour('--down'), warn: themeColour('--warn'),
             info: themeColour('--info'), grey: themeColour('--unknown'), accent: themeColour('--primary'),
-            dim: alpha(themeColour('--unknown'), 0.18), background: themeColour('--map') || themeColour('--bg'),
+            dim: alpha(themeColour('--unknown'), 0.18), background: surface(),
         };
     }
 

@@ -62,7 +62,8 @@
         });
         root.setAttribute('data-weak-states', weak.join(' '));
 
-        var top = parseColour(cssVar('--top'));
+        // the logo sits on the header strip in the three-row menu, on the top bar otherwise
+        var top = parseColour(cssVar(root.getAttribute('data-nav') === 'top3' ? '--strip' : '--top'));
         if (top) {
             root.setAttribute('data-top-tone', contrast(top, white) >= contrast(top, black) ? 'dark' : 'light');
         }

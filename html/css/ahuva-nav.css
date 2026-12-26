@@ -1,0 +1,618 @@
+/*
+ * Ahuva NMS menu layouts. The theme chooses one (resources/definitions/themes.json "nav"):
+ *   top        one top menu (the standard menu)
+ *   top3       three rows: header, main menu, the pages of the current section
+ *   top+panel  top menu and a folding panel with the pages of the current section
+ *   left       top bar and a side menu
+ *   left+rail  side menu and a tool rail on the right
+ *   left+tabs  side menu and tabs with the pages of the current section
+ *   rail       top bar and an icon rail
+ * The menu markup is the same for every layout; only the CSS differs, so every link and permission
+ * works everywhere. Colours come only from themes.css variables.
+ */
+
+.ahuva-section,
+.ahuva-toolrail,
+.ahuva-panel-toggle,
+.ahuva-bottombar {
+    display: none;
+}
+
+html[data-theme] {
+    --nav-side: 0px;
+    --nav-tools: 0px;
+    --nav-icons: 64px;
+}
+
+/* ================= tablets and computers ================= */
+@media (min-width: 768px) {
+
+    /* Bootstrap is imported in the "components" layer with !important; an !important rule only wins
+       over it from an earlier layer, so these two live in "base" */
+    @layer base {
+        html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) #navHeaderCollapse.navbar-collapse.collapse {
+            display: flex !important;
+        }
+
+        html[data-nav="top3"] #navHeaderCollapse.navbar-collapse.collapse {
+            display: contents !important;
+        }
+    }
+
+    /* ---------- side menus: the top bar keeps logo, search and the user menu ---------- */
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"]) {
+        --nav-side: var(--side-width);
+    }
+
+    html[data-nav="rail"] {
+        --nav-side: max(var(--side-width), 48px);
+    }
+
+    html[data-nav="left+rail"] {
+        --nav-tools: 40px;
+    }
+
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) body {
+        padding-left: var(--nav-side);
+        padding-right: var(--nav-tools);
+    }
+
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) nav.navbar {
+        display: flex;
+        align-items: center;
+        height: var(--top-height);
+        min-height: var(--top-height);
+        margin-left: calc(var(--nav-side) * -1);
+        margin-right: calc(var(--nav-tools) * -1);
+        padding: 0;
+    }
+
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) nav.navbar > .navbar-header {
+        flex: none;
+        min-width: var(--nav-side);
+        height: 100%;
+        float: none;
+    }
+
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) nav.navbar .navbar-brand {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding: 0 12px;
+        margin: 0;
+        float: none;
+    }
+
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) nav.navbar #navHeaderCollapse.navbar-collapse.collapse {
+        flex: 1;
+        align-items: center;
+        height: 100%;
+        max-height: none !important;
+        padding: 0 8px;
+        border: 0;
+    }
+
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) nav.navbar .global-search {
+        float: none;
+        margin: 0 8px 0 auto;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+    }
+
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) nav.navbar ul.navbar-right {
+        display: flex;
+        float: none;
+        margin: 0;
+    }
+
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) nav.navbar ul.navbar-right > li > a {
+        padding-top: calc((var(--top-height) - 22px) / 2);
+        padding-bottom: calc((var(--top-height) - 22px) / 2);
+    }
+
+    /* the main menu becomes a column at the left */
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) {
+        position: fixed;
+        top: var(--top-height);
+        left: 0;
+        bottom: 0;
+        width: var(--nav-side);
+        margin: 0;
+        padding: 8px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        float: none;
+        overflow: visible;
+        background: var(--side-fill);
+        border-right: 1px solid var(--line);
+    }
+
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li {
+        float: none;
+        position: relative;
+    }
+
+    html[data-theme]:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) .navbar-default #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li > a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 14px 9px 13px;
+        color: var(--side-text);
+        background: transparent;
+        border-left: 3px solid transparent;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li > a > span {
+        display: inline;
+    }
+
+    html[data-theme]:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) .navbar-default #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li > a:hover,
+    html[data-theme]:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) .navbar-default #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li.open > a {
+        background: color-mix(in srgb, var(--side-text) 10%, transparent);
+        color: var(--side-text);
+    }
+
+    html[data-theme]:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) .navbar-default #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li.ahuva-current > a {
+        background: var(--active);
+        color: var(--active-text);
+        border-left-color: var(--primary);
+    }
+
+    /* the pages of each menu open beside it, with the menu name on top */
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li > .dropdown-menu {
+        top: 0;
+        left: 100%;
+        margin: 0 0 0 2px;
+        border-radius: var(--r-control);
+    }
+
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li > .dropdown-menu[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        padding: 4px 20px 8px;
+        margin-bottom: 4px;
+        border-bottom: 1px solid var(--line);
+        font-family: var(--font-head);
+        font-weight: var(--head-weight);
+        color: var(--text);
+        white-space: nowrap;
+    }
+
+    /* the logo fits slim top bars */
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) nav.navbar .ahuva-logo img {
+        max-height: min(30px, calc(var(--top-height) - 12px));
+    }
+
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"], [data-nav="rail"]) nav.navbar .ahuva-logo-nms {
+        font-size: min(1em, calc(var(--top-height) * .28));
+    }
+
+    /* ---------- icon rail (and side menus on narrower screens) ---------- */
+    html[data-theme][data-nav="rail"] .navbar-default #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li > a {
+        min-height: 42px;
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+        gap: 0;
+        font-size: 0;
+    }
+
+    html[data-theme][data-nav="rail"] .navbar-default #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li > a > i,
+    html[data-theme][data-nav="rail"] .navbar-default #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li > a > .fa {
+        font-size: var(--icon);
+        line-height: 1;
+        width: auto;
+    }
+
+    html[data-theme][data-nav="rail"] .navbar-default #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li > a > span {
+        display: none;
+    }
+
+    html[data-nav="rail"] nav.navbar .navbar-brand .ahuva-logo:first-child,
+    html[data-nav="rail"] nav.navbar .navbar-brand > img + img {
+        display: none;
+    }
+
+    html[data-nav="rail"] nav.navbar .navbar-brand .ahuva-logo + .ahuva-logo {
+        display: inline-block;
+    }
+
+    html[data-nav="rail"] nav.navbar .navbar-brand {
+        justify-content: center;
+        padding: 0;
+    }
+
+    /* ---------- tool rail on the right (left+rail) ---------- */
+    html[data-nav="left+rail"] .ahuva-toolrail {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        position: fixed;
+        z-index: 1050;
+        top: var(--top-height);
+        right: 0;
+        bottom: 0;
+        width: var(--nav-tools);
+        padding-top: 8px;
+        background: var(--side-fill);
+        border-left: 1px solid var(--line);
+    }
+
+    html[data-theme] .ahuva-toolrail a,
+    html[data-theme] .ahuva-toolrail button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border: 0;
+        border-radius: var(--r-control);
+        background: transparent;
+        color: var(--side-text);
+        font-size: calc(var(--icon) * .85);
+    }
+
+    html[data-theme] .ahuva-toolrail a:hover,
+    html[data-theme] .ahuva-toolrail button:hover,
+    html[data-theme] .ahuva-toolrail a.ahuva-current {
+        background: var(--active);
+        color: var(--active-text);
+        text-decoration: none;
+    }
+
+    /* ---------- the pages of the current section ---------- */
+    html[data-theme] .ahuva-section a {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text);
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    html[data-theme] .ahuva-section a:hover {
+        text-decoration: none;
+        background: var(--hover-on-card);
+    }
+
+    .ahuva-section .ahuva-section-title {
+        font-family: var(--font-head);
+        font-weight: var(--head-weight);
+        color: var(--text);
+        white-space: nowrap;
+    }
+
+    html[data-section="empty"] .ahuva-section {
+        display: none !important;
+    }
+
+    /* tabs under the top bar (left+tabs) */
+    html[data-nav="left+tabs"] nav.navbar,
+    html[data-nav="top3"] nav.navbar {
+        margin-bottom: 0 !important;
+    }
+
+    html[data-nav="left+tabs"] .ahuva-section {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 44px;
+        padding: 0 12px;
+        margin: 0 0 10px;
+        overflow-x: auto;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+    }
+
+    html[data-nav="left+tabs"] .ahuva-section .ahuva-section-title {
+        display: none;
+    }
+
+    html[data-nav="left+tabs"] .ahuva-section a {
+        padding: 4px 12px;
+        border-radius: var(--r-chip);
+        text-transform: uppercase;
+        font-size: calc(var(--size) * .86);
+        letter-spacing: .02em;
+    }
+
+    html[data-nav="left+tabs"] .ahuva-section a[aria-current="page"] {
+        background: var(--primary);
+        color: var(--on-primary);
+    }
+
+    /* ---------- three rows (top3): header, main menu, section pages ---------- */
+    html[data-nav="top3"] nav.navbar {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        grid-template-rows: 50px 35px;
+        padding: 0;
+        border-bottom: 0;
+        background: var(--strip);
+    }
+
+
+    html[data-nav="top3"] nav.navbar > .navbar-header {
+        grid-row: 1;
+        grid-column: 1;
+        float: none;
+    }
+
+    html[data-nav="top3"] nav.navbar .navbar-brand {
+        display: flex;
+        align-items: center;
+        height: 50px;
+        padding: 0 14px;
+        margin: 0;
+    }
+
+    html[data-nav="top3"] nav.navbar .global-search {
+        grid-row: 1;
+        grid-column: 2;
+        justify-self: end;
+        align-self: center;
+        float: none;
+        margin: 0 8px;
+        border: 0;
+        box-shadow: none;
+    }
+
+    html[data-nav="top3"] nav.navbar ul.navbar-right {
+        grid-row: 1;
+        grid-column: 3;
+        float: none;
+        margin: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    html[data-theme][data-nav="top3"] .navbar .ahuva-logo-nms {
+        color: var(--strip-text);
+        border-color: var(--strip-text);
+    }
+
+    html[data-theme][data-nav="top3"] .navbar-default ul.navbar-right > li > a {
+        color: var(--strip-text);
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+
+    html[data-nav="top3"] #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) {
+        grid-row: 2;
+        grid-column: 1 / -1;
+        display: flex;
+        float: none;
+        margin: 0;
+        padding: 0 8px;
+        background: var(--top-fill);
+    }
+
+    html[data-theme][data-nav="top3"] .navbar-default #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li > a {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 35px;
+        padding: 0 14px;
+        color: var(--top-text);
+    }
+
+    html[data-theme][data-nav="top3"] .navbar-default #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li.ahuva-current > a {
+        background: var(--primary);
+        color: var(--on-primary);
+    }
+
+    html[data-nav="top3"] .ahuva-section {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        height: 40px;
+        padding: 0 12px;
+        margin: 0 0 10px;
+        overflow-x: auto;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+    }
+
+    html[data-nav="top3"] .ahuva-section .ahuva-section-title {
+        margin-right: 10px;
+    }
+
+    html[data-nav="top3"] .ahuva-section a {
+        height: 40px;
+        padding: 0 12px;
+        border-bottom: 3px solid transparent;
+    }
+
+    html[data-nav="top3"] .ahuva-section a[aria-current="page"] {
+        border-bottom-color: var(--primary);
+        font-weight: 600;
+    }
+
+    /* ---------- folding panel (top+panel) ---------- */
+    html[data-nav="top+panel"] .ahuva-section {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        position: fixed;
+        z-index: 1040;
+        top: var(--nav-bottom, 52px);
+        left: 0;
+        bottom: 0;
+        width: var(--side-width);
+        padding: 12px 10px;
+        overflow-y: auto;
+        background: var(--card);
+        border-right: 1px solid var(--line);
+        transition: transform .15s ease;
+    }
+
+    html[data-nav="top+panel"] .ahuva-section .ahuva-section-title {
+        padding: 0 8px 8px;
+        margin-bottom: 4px;
+        border-bottom: 1px solid var(--line);
+        font-size: calc(var(--size-card) * var(--type-scale));
+    }
+
+    html[data-nav="top+panel"] .ahuva-section a {
+        padding: 7px 8px;
+        border-radius: var(--r-control);
+        white-space: normal;
+    }
+
+    html[data-nav="top+panel"] .ahuva-section a[aria-current="page"] {
+        background: var(--active);
+        color: var(--active-text);
+        font-weight: 600;
+    }
+
+    html[data-nav="top+panel"]:not([data-section="empty"]):not([data-panel="folded"]) body {
+        padding-left: var(--side-width);
+    }
+
+    /* the top menu stays full width above the panel */
+    html[data-nav="top+panel"]:not([data-section="empty"]):not([data-panel="folded"]) nav.navbar {
+        margin-left: calc(var(--side-width) * -1);
+    }
+
+    html[data-nav="top+panel"][data-panel="folded"] .ahuva-section {
+        transform: translateX(-100%);
+        visibility: hidden;
+    }
+
+    html[data-nav="top+panel"]:not([data-section="empty"]) .ahuva-panel-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        z-index: 1045;
+        top: calc(var(--nav-bottom, 52px) + 8px);
+        left: calc(var(--side-width) - 36px);
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: var(--r-control);
+        background: var(--card);
+        color: var(--text);
+    }
+
+    html[data-nav="top+panel"][data-panel="folded"] .ahuva-panel-toggle {
+        left: 6px;
+    }
+
+    html[data-nav="top+panel"][data-panel="folded"] .ahuva-panel-toggle .fa {
+        transform: scaleX(-1);
+    }
+}
+
+/* side menus shrink to icons below 1440px wide; the folding panel covers the page instead of pushing it */
+@media (min-width: 768px) and (max-width: 1439px) {
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"]) {
+        --nav-side: var(--nav-icons);
+    }
+
+    html[data-theme]:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"]) .navbar-default #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li > a {
+        min-height: 42px;
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+        gap: 0;
+        font-size: 0;
+    }
+
+    html[data-theme]:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"]) .navbar-default #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li > a > i,
+    html[data-theme]:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"]) .navbar-default #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li > a > .fa {
+        font-size: var(--icon);
+        line-height: 1;
+        width: auto;
+    }
+
+    html[data-theme]:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"]) .navbar-default #navHeaderCollapse > ul.navbar-nav:not(.navbar-right) > li > a > span {
+        display: none;
+    }
+
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"]) nav.navbar .navbar-brand .ahuva-logo:first-child {
+        display: none;
+    }
+
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"]) nav.navbar .navbar-brand .ahuva-logo + .ahuva-logo {
+        display: inline-block;
+    }
+
+    html:is([data-nav="left"], [data-nav="left+rail"], [data-nav="left+tabs"]) nav.navbar .navbar-brand {
+        justify-content: center;
+        padding: 0;
+    }
+
+    html[data-nav="top+panel"]:not([data-section="empty"]):not([data-panel="folded"]) body {
+        padding-left: 0;
+    }
+
+    html[data-nav="top+panel"]:not([data-section="empty"]):not([data-panel="folded"]) nav.navbar {
+        margin-left: 0;
+    }
+
+    html[data-nav="top+panel"] .ahuva-section {
+        box-shadow: var(--shadow);
+    }
+}
+
+/* ================= phones: the standard folding menu and a bottom bar ================= */
+@media (max-width: 767px) {
+    .ahuva-bottombar {
+        display: flex;
+        position: fixed;
+        z-index: 1100;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 56px;
+        padding-bottom: env(safe-area-inset-bottom);
+        background: var(--top-fill);
+        border-top: 1px solid var(--line);
+    }
+
+    html[data-theme] .ahuva-bottombar a,
+    html[data-theme] .ahuva-bottombar button {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-width: 44px;
+        border: 0;
+        background: transparent;
+        color: var(--top-text);
+        font-size: 11px;
+        text-decoration: none;
+    }
+
+    .ahuva-bottombar .fa {
+        font-size: 18px;
+    }
+
+    html[data-theme] .ahuva-bottombar a.ahuva-current {
+        color: var(--top-text);
+        box-shadow: inset 0 3px 0 var(--primary);
+    }
+
+    html[data-theme] body {
+        padding-bottom: 56px;
+    }
+}
+
+@media print {
+    .ahuva-section,
+    .ahuva-toolrail,
+    .ahuva-panel-toggle,
+    .ahuva-bottombar {
+        display: none !important;
+    }
+}

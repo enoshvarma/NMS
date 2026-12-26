@@ -259,6 +259,22 @@ Administrators see **Default for everyone** at the bottom of the page: the theme
 
 All fonts are served by your Ahuva NMS server; nothing is loaded from the internet.
 
+### Menu layouts
+
+Each theme also brings its own menu layout. The preview cards on the Appearance page name it.
+
+| Layout | Themes | What you see |
+|---|---|---|
+| Top menu | Campus Health, Digital Twin, Status Wall | The menu runs across the top. |
+| Side menu | Cloud Summary, Service Levels, Time Travel, Jade Console, Indigo Observe | The menu runs down the left side; point at a section to see its pages. |
+| Icon rail | Health Orbit, Sensor Tree | A slim column of icons on the left; point at an icon to see its name and pages. |
+| Side menu and tool rail | AI Workspace | The side menu, plus a column of tools on the right: search, alerts, notifications, appearance, settings, help. |
+| Three menu rows | Heat Map Ops | Row 1: logo, search and user menu. Row 2: the sections. Row 3: the pages of the current section. |
+| Side menu and tabs | Map Violet | The side menu, plus tabs across the top with the pages of the current section. |
+| Top menu and page panel | Path Slate | The top menu, plus a panel on the left with the pages of the current section. The « button folds it away; the choice is remembered in that browser. |
+
+The section you are in is highlighted. On screens narrower than 1440 pixels the side menu shrinks to icons, and the page panel opens over the page instead of beside it. On phones the menu folds into the ☰ button, and a bar at the bottom gives Home, Alerts, Devices and Search.
+
 ---
 
 ## Support

@@ -208,4 +208,29 @@ final class AppearanceTest extends DBTestCase
     {
         $this->actingAs($this->user())->get('/ahuva/appearance')->assertOk()->assertSee(url('ahuva/appearance'), false);
     }
+
+    public function testEachThemeBringsItsOwnMenuLayout(): void
+    {
+        $expected = ['t01' => 'top', 't02' => 'left', 't03' => 'rail', 't06' => 'left+rail', 't10' => 'top3', 't13' => 'left+tabs', 't14' => 'top+panel'];
+        $user = $this->user();
+
+        foreach ($expected as $theme => $nav) {
+            $this->actingAs($user)->postJson('/ahuva/appearance', ['theme' => $theme])->assertOk();
+            $this->actingAs($user)->get('/ahuva/appearance')->assertOk()
+                ->assertSee('data-theme="' . $theme . '"', false)
+                ->assertSee('data-nav="' . $nav . '"', false);
+        }
+    }
+
+    public function testMenuLayoutPartsAreOnEveryPage(): void
+    {
+        $this->actingAs($this->user())->get('/ahuva/appearance')->assertOk()
+            ->assertSee('css/ahuva-nav.css', false)
+            ->assertSee('js/ahuva-nav.js', false)
+            ->assertSee('id="ahuva-section"', false)
+            ->assertSee('id="ahuva-panel-toggle"', false)
+            ->assertSee('class="ahuva-toolrail"', false)
+            ->assertSee('class="ahuva-bottombar"', false)
+            ->assertSee(route('devices'), false);
+    }
 }
