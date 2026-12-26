@@ -9,6 +9,7 @@
         <span class="ah-updated" id="ah-updated" aria-live="polite"></span>
         <button type="button" class="btn btn-link btn-sm" id="ah-show-hidden" hidden>{{ __('ahuva.home.show_hidden') }}</button>
         <a class="btn btn-link btn-sm" href="{{ route('overview') }}">{{ __('ahuva.home.dashboards') }}</a>
+        <a class="btn btn-link btn-sm" href="{{ route('ahuva.wall') }}"><i class="fa-solid fa-tv" aria-hidden="true"></i> {{ __('ahuva.wall.open') }}</a>
     </div>
     <div class="ah-grid" style="--cols: {{ $layout['columns'] }}">
         @foreach($layout['items'] as $i => $item)
@@ -19,7 +20,7 @@
 @endsection
 
 @push('styles')
-    <link href="{{ asset('css/ahuva-widgets.css?ver=2') }}" rel="stylesheet">
+    <link href="{{ asset('css/ahuva-widgets.css?ver=3') }}" rel="stylesheet">
 @endpush
 
 @push('scripts')
@@ -54,5 +55,5 @@
     <script>
         window.ahuvaHome = {{ Js::from($homeConfig) }};
     </script>
-    <script src="{{ asset('js/ahuva-widgets.js?ver=2') }}"></script>
+    <script src="{{ asset('js/ahuva-widgets.js?ver=3') }}"></script>
 @endpush

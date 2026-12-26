@@ -701,6 +701,35 @@ html[data-wall="on"] body {
     font-size: var(--type-size);
 }
 
+/* pages shown inside the wall: no per-widget menus or page tools, nothing to click */
+html[data-wall-view] .aw-menu-btn,
+html[data-wall-view] .ah-bar .btn,
+html[data-wall-view] #ahuva-topology .an-toolbar > :not(h2),
+html[data-wall-view] .ahuva-footer {
+    display: none !important;
+}
+
+/* a wall offers no actions: no check, acknowledge, filter or edit buttons on the framed pages */
+html[data-wall-view]:not(:has(.ahuva-wall)) :is(button, .btn, .actionBar, input, select) {
+    display: none !important;
+}
+
+html[data-wall-view] .ahuva-topology-side {
+    display: none !important;
+}
+
+html[data-wall-view] .ahuva-topology-wrap {
+    height: calc(100vh - 70px);
+}
+
+html[data-wall-view] .ahuva-home {
+    padding-top: 8px;
+}
+
+html[data-wall-view] body {
+    padding: 0 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
     html[data-theme] *,
     html[data-theme] *::before,
@@ -721,3 +750,84 @@ html[data-theme="t09"] { --series-safe: 2; }
 html[data-theme="t12"]:not([data-mode="light"]) { --series-safe: 6; }
 html[data-theme="t13"][data-mode="light"] { --series-safe: 7; }
 html[data-theme="t13"]:not([data-mode="light"]) { --series-safe: 6; }
+
+/* ---------- phones: tables as cards (one card per row, the column name before each value) ---------- */
+@media (max-width: 767px) {
+    html[data-theme] table.ah-cards,
+    html[data-theme] table.ah-cards > tbody {
+        display: block;
+        width: 100%;
+        border: 0;
+        background: transparent;
+    }
+
+    html[data-theme] table.ah-cards > thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    html[data-theme] table.ah-cards > tbody > tr {
+        display: block;
+        margin: 0 0 8px;
+        padding: 6px 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--r-card, 8px);
+        background: var(--card);
+    }
+
+    html[data-theme] table.ah-cards > tbody > tr > td {
+        display: block;
+        min-height: 28px;
+        height: auto !important;
+        line-height: 1.4 !important;
+        overflow: hidden;
+        padding: 4px 0 !important;
+        border: 0 !important;
+        border-bottom: 1px solid var(--line) !important;
+        text-align: right !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        width: auto !important;
+        background: transparent;
+    }
+
+    html[data-theme] table.ah-cards > tbody > tr > td:last-child {
+        border-bottom: 0 !important;
+    }
+
+    html[data-theme] table.ah-cards > tbody > tr > td:empty {
+        display: none;
+    }
+
+    html[data-theme] table.ah-cards > tbody > tr > td[data-label]:not([data-label=""])::before {
+        content: attr(data-label);
+        float: left;
+        width: 38%;
+        padding-right: 12px;
+        text-align: left;
+        font-weight: 600;
+        color: var(--text2);
+    }
+
+    html[data-theme] table.ah-cards > tbody > tr > td[colspan] {
+        text-align: center !important;
+    }
+
+    /* the row's state stays visible on the card's edge */
+    html[data-theme] table.ah-cards > tbody > tr:has(.label-danger, .alert-status.label-danger) {
+        border-left: 4px solid var(--crit);
+    }
+
+    html[data-theme] table.ah-cards > tbody > tr:has(.label-warning, .alert-status.label-warning) {
+        border-left: 4px solid var(--warn);
+    }
+
+    html[data-theme] .table-responsive:has(> table.ah-cards) {
+        border: 0;
+        overflow: visible;
+    }
+}

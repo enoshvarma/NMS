@@ -1,5 +1,14 @@
 <!DOCTYPE HTML>
-<html lang="{{ app()->getLocale() }}"@foreach(\App\Services\Ahuva\Appearance\Appearance::htmlAttributes(auth()->user()) as $themeAttribute => $themeValue) {{ $themeAttribute }}="{{ $themeValue }}"@endforeach>
+@php
+    $ahuvaHtml = \App\Services\Ahuva\Appearance\Appearance::htmlAttributes(auth()->user());
+    // pages shown on the wall view, and the wall view itself: dark, larger, no menus
+    $ahuvaWall = ($ahuva_wall ?? false) || (auth()->check() && request()->input('wall') === '1');
+    $ahuvaBare = ($ahuva_bare ?? false) || request()->input('bare') == 'yes';
+    if ($ahuvaWall) {
+        $ahuvaHtml = \App\Services\Ahuva\Appearance\Appearance::wallAttributes($ahuvaHtml);
+    }
+@endphp
+<html lang="{{ app()->getLocale() }}"@foreach($ahuvaHtml as $themeAttribute => $themeValue) {{ $themeAttribute }}="{{ $themeValue }}"@endforeach>
 <head>
     <meta charset="utf-8">
     @include('ahuva.partials.theme-head')
@@ -52,7 +61,7 @@
         <link href="{{ $custom_css }}" rel="stylesheet">
     @endforeach
     <link href="{{ asset('css/ahuva-dark.css?ver=2') }}" rel="stylesheet">
-    <link href="{{ asset('css/ahuva-theme.css?ver=3') }}" rel="stylesheet">
+    <link href="{{ asset('css/ahuva-theme.css?ver=5') }}" rel="stylesheet">
     <link href="{{ asset('css/ahuva-nav.css?ver=4') }}" rel="stylesheet">
     <link href="{{ asset('css/ahuva-icons.css?ver=1') }}" rel="stylesheet">
     @yield('css')
@@ -83,7 +92,7 @@
         var siteStyleUrl = @js(route('ajax.set-style'));
     </script>
     <script src="{{ asset('js/librenms.js?ver=23112026') }}"></script>
-    <script src="{{ asset('js/ahuva-theme.js?ver=2') }}"></script>
+    <script src="{{ asset('js/ahuva-theme.js?ver=4') }}"></script>
     <script type="text/javascript" src="{{ asset('js/overlib_mini.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/toastr.min.js?ver=05072021') }}"></script>
     <script type="text/javascript" src="{{ asset('js/boot.js?ver=10152026') }}"></script>
@@ -128,8 +137,8 @@
     </script>
 @endif
 
-@if(request()->input('bare') == 'yes')
-    <style>body { padding-top: 0 !important; padding-bottom: 0 !important; }</style>
+@if($ahuvaBare)
+    <style>body { padding: 0 !important; }</style>
 @elseif($show_menu)
     @include('layouts.menu')
     @include('ahuva.partials.nav-extras')
@@ -137,7 +146,7 @@
 
 @yield('content')
 
-@if(request()->input('bare') != 'yes')
+@if(! $ahuvaBare)
 <footer class="ahuva-footer">
     <span class="ahuva-footer-brand">Ahuva NMS</span> developed by Ahuva Enosh Varma &middot; <em>Elevating Tech, Empowering Lives</em>
     <br>Support: Enosh Varma &middot; <a href="mailto:varmaenosh@gmail.com">varmaenosh@gmail.com</a>

@@ -41,6 +41,7 @@
             @endforeach
         </select>
         <input type="search" id="an-search" class="form-control input-sm" style="width:210px" placeholder="{{ __('ahuva.topology.search') }}">
+        <button type="button" class="btn btn-default btn-sm" id="an-sites" hidden><i class="fa-solid fa-building" aria-hidden="true"></i> {{ __('ahuva.topology.all_sites') }}</button>
         <button type="button" class="btn btn-default btn-sm" id="an-trace"><i class="fa fa-route"></i> {{ __('ahuva.topology.trace') }}</button>
         @if($canSeeHistory)
         <div class="btn-group btn-group-sm">
@@ -88,5 +89,5 @@
     <script type="text/javascript" src="{{ asset('js/vis-network.min.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/vis-data.min.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/ahuva-common.js?ver=1') }}"></script>
-    <script type="text/javascript" src="{{ asset('js/ahuva-topology.js?ver=4') }}"></script>
+    <script type="text/javascript" src="{{ asset('js/ahuva-topology.js?ver=5') }}"></script>
 @endsection

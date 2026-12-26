@@ -1,0 +1,350 @@
+/*
+ * Ahuva NMS wall view: full screen, no menus, large clock, the screens rotate.
+ * Colours come from the theme variables only (themes.css).
+ *
+ * @copyright  2026 Ahuva Enosh Varma
+ */
+html[data-wall-view] body {
+    padding: 0 !important;
+    margin: 0;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+.ahuva-wall {
+    --aww-bar: clamp(48px, 5.2vh, 120px);
+    --aww-text: clamp(14px, .85vw, 30px);
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body, inherit);
+}
+
+.aww-bar {
+    flex: 0 0 var(--aww-bar);
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.2vw, 32px);
+    padding: 0 clamp(12px, 1.4vw, 40px);
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+    font-size: var(--aww-text);
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.aww-brand {
+    font-family: var(--font-head, inherit);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.aww-screen {
+    flex: 0 1 auto;
+    color: var(--text2);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 6em;
+}
+
+.aww-dots {
+    display: inline-flex;
+    gap: 6px;
+}
+
+.aww-dot {
+    width: .5em;
+    height: .5em;
+    border-radius: 50%;
+    border: 1px solid var(--text2);
+}
+
+.aww-dot-on {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.aww-counts {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    display: inline-flex;
+    gap: clamp(8px, 1vw, 28px);
+}
+
+.aww-count {
+    display: inline-flex;
+    align-items: center;
+    gap: .35em;
+    padding: .1em .6em;
+    border-radius: var(--r-chip, 999px);
+    border: 1px solid var(--line);
+    color: var(--text);
+}
+
+.aww-count::before {
+    content: "";
+    width: .6em;
+    height: .6em;
+    border-radius: 50%;
+    background: var(--ok);
+}
+
+.aww-count[data-state="down"]::before { background: var(--down); }
+.aww-count[data-state="crit"]::before { background: var(--crit); }
+.aww-count[data-state="warn"]::before { background: var(--warn); }
+.aww-count:not([data-state="ok"]) { border-color: currentColor; }
+
+.aww-spacer {
+    flex: 1 1 auto;
+}
+
+.aww-updated {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--text2);
+}
+
+.aww-updated[data-stale] {
+    color: var(--text);
+    font-weight: 700;
+}
+
+.aww-updated[data-stale]::before {
+    content: "";
+    display: inline-block;
+    width: .6em;
+    height: .6em;
+    margin-right: .4em;
+    border-radius: 50%;
+    background: var(--warn);
+}
+
+.aww-clock {
+    flex: 0 0 auto;
+    font-family: var(--font-num, var(--font-head, inherit));
+    font-size: calc(var(--aww-text) * 1.6);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--text);
+}
+
+.aww-clock::after {
+    content: attr(data-date);
+    margin-left: .5em;
+    font-size: .5em;
+    font-weight: 400;
+    color: var(--text2);
+}
+
+.aww-tools {
+    flex: 0 0 auto;
+    display: inline-flex;
+    gap: 4px;
+    transition: opacity .3s;
+}
+
+.aww-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: clamp(32px, 2vw, 60px);
+    min-height: clamp(32px, 2vw, 60px);
+    border: 1px solid var(--line);
+    border-radius: var(--r-control, 6px);
+    background: var(--card2);
+    color: var(--text);
+    font-size: inherit;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.aww-btn:hover,
+.aww-btn:focus-visible {
+    color: var(--text);
+    text-decoration: none;
+    border-color: var(--primary);
+}
+
+.aww-btn[aria-pressed="true"] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+}
+
+/* after five quiet seconds the buttons and the pointer go away; a key or the mouse brings them back */
+body.aww-idle .aww-tools:not(:has(:focus-visible)) {
+    opacity: 0;
+}
+
+body.aww-idle .ahuva-wall {
+    cursor: none;
+}
+
+.aww-notice {
+    position: absolute;
+    top: calc(var(--aww-bar) + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    max-width: 80vw;
+    padding: .5em 1.2em;
+    border-radius: var(--r-card, 8px);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--info);
+    background: var(--card);
+    color: var(--text);
+    font-size: var(--aww-text);
+    box-shadow: var(--shadow);
+}
+
+.aww-notice[data-kind="warn"] { border-left-color: var(--warn); }
+.aww-notice[data-kind="crit"] { border-left-color: var(--crit); }
+.aww-notice[data-kind="ok"] { border-left-color: var(--ok); }
+
+.aww-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.aww-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: var(--bg);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .4s, visibility 0s .4s;
+}
+
+.aww-frame.aww-on {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .4s;
+}
+
+.aww-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    color: var(--text2);
+    font-size: calc(var(--aww-text) * 1.4);
+}
+
+.aww-empty[hidden] {
+    display: none;
+}
+
+.aww-dialog {
+    width: min(560px, 92vw);
+    padding: 20px 24px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-card, 8px);
+    background: var(--card);
+    color: var(--text);
+    box-shadow: var(--shadow);
+}
+
+.aww-dialog::backdrop {
+    background: color-mix(in srgb, var(--bg) 75%, transparent);
+}
+
+.aww-dialog h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+}
+
+.aww-dialog fieldset {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 4px 16px;
+    margin: 0 0 12px;
+    max-height: 50vh;
+    overflow: auto;
+}
+
+.aww-choice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    font-weight: 400;
+}
+
+.aww-seconds {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 400;
+}
+
+.aww-seconds input {
+    width: 100px;
+}
+
+.aww-help {
+    color: var(--text2);
+    font-size: 13px;
+}
+
+.aww-error {
+    color: var(--text);
+    border-left: 4px solid var(--crit);
+    padding-left: 8px;
+}
+
+.aww-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+@media (max-width: 1700px) {
+    .aww-clock::after {
+        display: none;
+    }
+}
+
+@media (max-width: 1100px) {
+    .aww-counts .aww-count {
+        font-size: .85em;
+    }
+
+    .aww-screen {
+        display: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .aww-counts,
+    .aww-dots,
+    .aww-updated {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aww-frame,
+    .aww-frame.aww-on,
+    .aww-tools {
+        transition: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .aww-count::before,
+    .aww-dot-on {
+        forced-color-adjust: none;
+    }
+}

@@ -155,6 +155,13 @@
         }
         var dark = root.classList.contains('dark');
         var mode = root.getAttribute('data-mode');
+        if (root.hasAttribute('data-wall-view')) {
+            // a wall screen is always dark, whatever the user's own light / dark choice
+            if (!dark) {
+                root.classList.add('dark');
+            }
+            return;
+        }
         if (dark && mode === 'light') {
             root.setAttribute('data-mode', 'dark');
             refreshDerivedColours();
@@ -234,13 +241,74 @@
     var cellTimer = null;
     var cellObserver = null;
 
-    function wantsCells() {
+    var phone = window.matchMedia ? window.matchMedia('(max-width: 767px)') : null;
+
+    function isPhone() {
+        return !!(phone && phone.matches);
+    }
+
+    function wantsBars() {
         return root.getAttribute('data-table') === 'bars' || root.getAttribute('data-theme') === 't07';
+    }
+
+    function wantsCells() {
+        return wantsBars() || isPhone();
+    }
+
+    /*
+     * Phones show each table row as a card: every cell gets the name of its column (data-label),
+     * which the CSS writes before the value. Widget tables keep their own compact layout.
+     */
+    function labelTables() {
+        var tables = document.querySelectorAll('table.table');
+        for (var t = 0; t < tables.length && t < 200; t++) {
+            var table = tables[t];
+            if (!table.tHead || !table.tHead.rows.length || table.closest('.aw')) {
+                continue;
+            }
+            var heads = table.tHead.rows[table.tHead.rows.length - 1].cells;
+            if (heads.length < 2) {
+                continue;
+            }
+            var labels = [];
+            for (var h = 0; h < heads.length; h++) {
+                var label = (heads[h].textContent || '').replace(/\s+/g, ' ').trim();
+                // short column names such as "S." get their full name from the title or the column id
+                var longer = heads[h].title || heads[h].getAttribute('aria-label') || (heads[h].getAttribute('data-column-id') || '').replace(/[_-]+/g, ' ');
+                if (label.length <= 3 && longer) {
+                    label = longer.charAt(0).toUpperCase() + longer.slice(1);
+                }
+                labels.push(label);
+                for (var extra = 1; extra < (heads[h].colSpan || 1); extra++) {
+                    labels.push('');
+                }
+            }
+            table.classList.add('ah-cards');
+            for (var b = 0; b < table.tBodies.length; b++) {
+                var rows = table.tBodies[b].rows;
+                for (var r = 0; r < rows.length && r < 5000; r++) {
+                    var col = 0;
+                    for (var c = 0; c < rows[r].cells.length; c++) {
+                        var cell = rows[r].cells[c];
+                        if (!cell.hasAttribute('data-label')) {
+                            cell.setAttribute('data-label', (cell.colSpan || 1) > 1 ? '' : (labels[col] || ''));
+                        }
+                        col += cell.colSpan || 1;
+                    }
+                }
+            }
+        }
     }
 
     function markCells() {
         cellTimer = null;
         if (!wantsCells() || !document.body) {
+            return;
+        }
+        if (isPhone()) {
+            labelTables();
+        }
+        if (!wantsBars()) {
             return;
         }
         var cells = document.querySelectorAll('table.table > tbody > tr > td:not([data-ah-cell]), table.aw-table > tbody > tr > td:not([data-ah-cell])');
@@ -302,6 +370,9 @@
     }
 
     document.addEventListener('ahuva:themechange', watchCells);
+    if (phone && phone.addEventListener) {
+        phone.addEventListener('change', watchCells);
+    }
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', watchCells);
     } else {

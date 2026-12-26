@@ -1302,10 +1302,14 @@
         }
         var counts = {};
         d.forEach(function (dev) { counts[dev.state] = (counts[dev.state] || 0) + 1; });
+        // many devices: small squares without names, problems first, scrolling inside the card
+        var compact = d.length > 120;
+        var order = {down: 0, critical: 1, warning: 2, up: 3, disabled: 4, ignored: 5};
+        var shown = compact ? d.slice().sort(function (a, b) { return (order[a.state] === undefined ? 9 : order[a.state]) - (order[b.state] === undefined ? 9 : order[b.state]); }) : d;
         return {
             node: el('div', {'class': 'aw-heatmap-wrap'}, [
-                el('div', {'class': 'aw-tiles'}, d.map(function (dev) {
-                    return el('a', {'class': 'aw-tile', href: cfg.urls.device + encodeURIComponent(dev.id), 'data-state': stateKey(dev.state), title: dev.name + ' · ' + word(dev.state), 'aria-label': dev.name + ' · ' + word(dev.state)}, [objectIcon(dev.category, dev.state), el('span', {text: dev.name})]);
+                el('div', {'class': 'aw-tiles' + (compact ? ' aw-tiles-compact' : '')}, shown.map(function (dev) {
+                    return el('a', {'class': 'aw-tile', href: cfg.urls.device + encodeURIComponent(dev.id), 'data-state': stateKey(dev.state), title: dev.name + ' · ' + word(dev.state), 'aria-label': dev.name + ' · ' + word(dev.state)}, compact ? [] : [objectIcon(dev.category, dev.state), el('span', {text: dev.name})]);
                 })),
                 donutWidget(stateSegments(counts, ['up', 'warning', 'critical', 'down', 'disabled', 'ignored']), {size: 120, thick: 14, label: w.title}).node
             ]),

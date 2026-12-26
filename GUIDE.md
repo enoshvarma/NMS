@@ -326,6 +326,22 @@ Charts follow the same rules everywhere: traffic in bit/s (K, M, G), times in th
 
 **Widgets that have no data source yet** say *No data source in Ahuva NMS for this widget yet* instead of showing made-up numbers: licences and warranty, config backups, and licence and config status. Latency and traffic charts need a few polling rounds of history before they show lines.
 
+## 11. Wall view, phones and large networks
+
+**Wall view** is for a screen on the wall of a control room. Open it with **Wall view** at the top of the home page, or go to `/ahuva/wall` (bookmark it on the wall computer). It is always dark, has no menus and uses larger text. The top bar always shows the clock (in the server's time zone), how long ago the devices were last polled, and the number of devices down, critical alerts and warnings. When the newest data is older than three polling rounds it says so in bold: check the poller.
+
+- It shows the screens you choose, one after the other: Home, Topology, Alerts, Network health, Availability map and any of your dashboards. The default is Home, Topology and Alerts, 30 seconds each. Change it with the sliders button (15 to 600 seconds per screen); the choice is kept for your user.
+- Keys: right and left arrows change screen, space pauses, F goes full screen. Buttons and the mouse pointer hide after 5 quiet seconds; move the mouse to bring them back.
+- The screens offer no actions: check, acknowledge and filter buttons are hidden on the wall.
+- If the network or the server goes away, it says *Connection lost* and tries again by itself (5 seconds, then up to every minute). When the server is back it reloads the screen on show. If the session ends it says *Signed out*: sign in again on the wall computer. Tick **Remember me** at sign-in so the wall stays signed in.
+- It keeps the screen awake where the browser allows it. Browsers allow this only over HTTPS, or on the server itself; over plain HTTP set the wall computer not to sleep.
+- On a 4K screen the pages are scaled up to fill the screen. The whole page reloads itself every 12 hours so a browser that runs for weeks stays lean.
+- To use a separate wall account, create a user with the **Global read** role and sign in as that user on the wall computer.
+
+**Phones.** Under 768 px wide the menu becomes a bar at the bottom (Home, Alerts, Devices, Search), and lists such as devices, ports, alerts and event log show each row as a card with the column name before each value. Down and warning rows keep a coloured edge.
+
+**Large networks.** With more than 250 devices, **Live topology** opens with one circle per site, showing its devices and how many are down, and one line per pair of connected sites. Click a site to see its devices and their direct neighbours in other sites; **All sites** goes back. Searching for a device opens its site and moves to it, and **Trace path** shows every device on the way. Choosing a device group shows its devices directly. Tested with 1,000 devices in 10 sites: the topology opened in under 1 second (2.5 seconds with every device drawn), and the device list with all 1,004 rows scrolled smoothly. On the home page, a heat map with more than 120 devices shows small squares with the problems first.
+
 ---
 
 ## Support

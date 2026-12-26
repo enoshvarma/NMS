@@ -134,6 +134,25 @@ class Appearance
     }
 
     /**
+     * The same attributes for a page shown on the wall view (?wall=1): dark (midnight stays
+     * midnight), larger text, and data-wall-view so widget menus and page tools hide.
+     *
+     * @param  array<string, string>  $attributes
+     * @return array<string, string>
+     */
+    public static function wallAttributes(array $attributes): array
+    {
+        unset($attributes['data-mode-pref']);
+        if (($attributes['data-mode'] ?? '') !== 'midnight') {
+            $attributes['data-mode'] = 'dark';
+        }
+        $attributes['data-wall'] = 'on';
+        $attributes['data-wall-view'] = 'on';
+
+        return $attributes;
+    }
+
+    /**
      * Save the user's choices. Light, dark and system go to site_style.
      *
      * @param  array<string, mixed>  $values  validated values

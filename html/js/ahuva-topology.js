@@ -32,6 +32,7 @@
         ghosts: [],
         timer: null,
         loading: false,
+        site: null, // the open site in a large network (null: all sites as one node each)
     };
 
     const nodes = new vis.DataSet();
@@ -177,6 +178,9 @@
     }
 
     function radius(n) {
+        if (n.kind === 'site') {
+            return 26;
+        }
         if (n.kind === 'device') {
             return ['router', 'firewall', 'switch'].indexOf(n.type) !== -1 ? 21 : 18;
         }
@@ -278,13 +282,13 @@
                     ctx.restore();
                 },
                 drawExternalLabel() {
-                    const text = truncate(n.label, n.kind === 'device' ? 30 : 24);
+                    const text = truncate(n.label, n.kind === 'device' || n.kind === 'site' ? 36 : 24);
                     if (!text) {
                         return;
                     }
                     ctx.save();
                     ctx.globalAlpha = dimmed ? 0.3 : 1;
-                    ctx.font = (n.kind === 'device' ? '600 12px' : '11px') + ' system-ui, -apple-system, Segoe UI, sans-serif';
+                    ctx.font = (n.kind === 'site' ? '700 14px' : (n.kind === 'device' ? '600 12px' : '11px')) + ' system-ui, -apple-system, Segoe UI, sans-serif';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'top';
                     const w = ctx.measureText(text).width;
@@ -449,10 +453,17 @@
         if (network) {
             network.destroy();
         }
+        state.shownMode = undefined;
         network = new vis.Network(canvas, {nodes: nodes, edges: edges}, options());
         network.on('click', onClick);
         network.on('stabilizationIterationsDone', function () {
             network.setOptions({physics: {enabled: false}});
+        });
+        // mark the first finished drawing with devices (used by the speed test and the wall view)
+        network.on('afterDrawing', function () {
+            if (nodes.length && !root.hasAttribute('data-drawn')) {
+                root.setAttribute('data-drawn', String(nodes.length));
+            }
         });
         // keep the overlays above the canvas
         if (legend) {
@@ -460,6 +471,123 @@
         }
         if (banner) {
             canvas.appendChild(banner);
+        }
+    }
+
+    /*
+     * Large networks (more than SITE_LIMIT devices) open grouped by site: one node per site with
+     * its device and down counts, and one line per pair of connected sites. Clicking a site shows
+     * its devices and their direct neighbours in other sites; search and trace path still reach
+     * every device.
+     */
+    const SITE_LIMIT = 250;
+    const ALL_SITES = '\u0000all';
+
+    function siteOf(n) {
+        return n.location || S.no_site;
+    }
+
+    function grouping(data) {
+        if (state.group || state.site === ALL_SITES) {
+            return null;
+        }
+        const devices = data.nodes.filter(n => n.kind === 'device');
+        if (devices.length <= SITE_LIMIT) {
+            return null;
+        }
+        return state.site === null ? 'sites' : 'site';
+    }
+
+    function siteView(data) {
+        const sites = {};
+        const siteByNode = {};
+        data.nodes.forEach(function (n) {
+            if (n.kind !== 'device') {
+                return;
+            }
+            const name = siteOf(n);
+            siteByNode[n.id] = name;
+            const site = sites[name] = sites[name] || {devices: 0, down: 0};
+            site.devices++;
+            if (n.status === 'down') {
+                site.down++;
+            }
+        });
+        const nodesOut = Object.keys(sites).sort().map(function (name, i) {
+            const site = sites[name];
+            const node = {
+                id: 'site:' + name,
+                kind: 'site',
+                site: name,
+                label: name + ' (' + site.devices + (site.down ? ', ' + S.site_down.replace(':count', site.down) : '') + ')',
+                type: 'building',
+                type_label: S.site_devices.replace(':count', site.devices) + (site.down ? ' · ' + S.site_down.replace(':count', site.down) : ''),
+                glyph: '\uf1ad',
+                status: site.down ? 'down' : 'up',
+                tier: null,
+            };
+            byId[node.id] = node;
+            return node;
+        });
+        const pairs = {};
+        data.edges.forEach(function (e) {
+            const a = siteByNode[e.from];
+            const b = siteByNode[e.to];
+            if (!a || !b || a === b) {
+                return;
+            }
+            const key = [a, b].sort().join('\u0001');
+            const pair = pairs[key] = pairs[key] || {id: 'sites:' + key, from: 'site:' + a, to: 'site:' + b, kind: 'link', count: 0, down: 0, utilization: 0};
+            pair.count++;
+            if (e.status === 'down') {
+                pair.down++;
+            }
+            pair.utilization = Math.max(pair.utilization, e.utilization || 0);
+        });
+        const edgesOut = Object.values(pairs).map(function (pair) {
+            pair.status = pair.down && pair.down === pair.count ? 'down' : 'up';
+            pair.speed_label = pair.count + ' ×';
+            edgeById[pair.id] = pair;
+            return pair;
+        });
+        return {nodes: nodesOut, edges: edgesOut};
+    }
+
+    function oneSite(data, name) {
+        const inSite = new Set(data.nodes.filter(n => n.kind === 'device' && siteOf(n) === name).map(n => n.id));
+        const keep = new Set(inSite);
+        data.edges.forEach(function (e) {
+            if (inSite.has(e.from)) {
+                keep.add(e.to);
+            }
+            if (inSite.has(e.to)) {
+                keep.add(e.from);
+            }
+        });
+        return {
+            nodes: data.nodes.filter(n => keep.has(n.id)),
+            edges: data.edges.filter(e => keep.has(e.from) && keep.has(e.to)),
+        };
+    }
+
+    function showSiteButton(mode) {
+        const button = document.getElementById('an-sites');
+        if (button) {
+            button.hidden = mode === null && state.site !== ALL_SITES;
+            button.classList.toggle('active', mode === 'sites');
+        }
+    }
+
+    function openSite(name) {
+        state.site = name;
+        clearHighlight(false);
+        nodes.clear();
+        edges.clear();
+        createNetwork();
+        if (state.data) {
+            applyData(state.data, true);
+        } else {
+            load(true);
         }
     }
 
@@ -480,8 +608,33 @@
         });
         state.ghosts.forEach(e => edgeById[e.id] = e);
 
-        const visNodes = data.nodes.map(toVisNode);
-        const visEdges = data.edges.concat(state.ghosts.filter(g => byId[g.from] && byId[g.to])).map(toVisEdge);
+        const mode = grouping(data);
+        let shown = {nodes: data.nodes, edges: data.edges.concat(state.ghosts.filter(g => byId[g.from] && byId[g.to]))};
+        if (mode === 'sites') {
+            shown = siteView(data);
+        } else if (mode === 'site') {
+            shown = oneSite({nodes: shown.nodes, edges: shown.edges}, state.site);
+        }
+        showSiteButton(mode);
+        if (network && mode !== state.shownMode) {
+            // a dozen site nodes read best spread out; the tiered layout returns when a site opens
+            network.setOptions(mode === 'sites'
+                ? {layout: {hierarchical: {enabled: false}}, physics: {enabled: false}}
+                : options());
+            state.shownMode = mode;
+        }
+        const visNodes = shown.nodes.map(toVisNode);
+        if (mode === 'sites') {
+            // sites on a circle, in name order, far enough apart for their names
+            const ring = Math.max(260, visNodes.length * 60);
+            visNodes.forEach(function (v, i) {
+                const angle = -Math.PI / 2 + (2 * Math.PI * i) / visNodes.length;
+                v.x = Math.round(ring * Math.cos(angle));
+                v.y = Math.round(ring * 0.62 * Math.sin(angle));
+                v.fixed = false;
+            });
+        }
+        const visEdges = shown.edges.map(toVisEdge);
 
         const nodeIds = new Set(visNodes.map(n => n.id));
         const edgeIds = new Set(visEdges.map(e => e.id));
@@ -500,6 +653,8 @@
             showBanner(S.empty);
         } else if (state.view === 'l2' && !links && data.nodes.filter(n => n.kind === 'device').length > 1) {
             showBanner(S.no_links);
+        } else if (mode === 'sites') {
+            showBanner(S.sites_overview.replace(':count', data.nodes.filter(n => n.kind === 'device').length).replace(':sites', shown.nodes.length));
         } else {
             showBanner('');
         }
@@ -616,6 +771,13 @@
                 return;
             }
             state.highlight = {nodes: new Set(result.nodes), edges: new Set(result.edges)};
+            if (grouping(state.data) && result.nodes.some(id => !nodes.get(id))) {
+                // the path leaves the open site: show every device
+                state.site = ALL_SITES;
+                nodes.clear();
+                edges.clear();
+                createNetwork();
+            }
             applyData(state.data, false);
             network.fit({nodes: result.nodes, animation: {duration: 400}});
             let html = '<h4><i class="fa fa-route"></i> ' + A.esc(S.trace_found.replace(':hops', result.edges.length)) + '</h4><ol class="an-reasons">';
@@ -636,6 +798,10 @@
 
     function onClick(params) {
         const nodeId = params.nodes[0];
+        if (nodeId && byId[nodeId] && byId[nodeId].kind === 'site') {
+            openSite(byId[nodeId].site);
+            return;
+        }
         if (state.traceMode && nodeId) {
             if (state.traceMode === 1) {
                 state.traceFrom = nodeId;
@@ -759,6 +925,13 @@
             A.notify(state.endpoints ? query + ': ?' : query + ': ? (' + S.end_devices + ')', 'warning');
             return;
         }
+        if (!nodes.get(match.id) && grouping(state.data)) {
+            // the device is inside a closed site: open its site, then move to it
+            state.site = match.kind === 'device' ? siteOf(match) : ALL_SITES;
+            applyData(state.data, false);
+            setTimeout(() => search(query), 400);
+            return;
+        }
         network.selectNodes([match.id]);
         network.focus(match.id, {scale: 1.3, animation: {duration: 500}});
         showNode(match);
@@ -811,6 +984,13 @@
         state.group = this.value;
         rebuild();
     });
+    const sitesButton = document.getElementById('an-sites');
+    if (sitesButton) {
+        sitesButton.addEventListener('click', function () {
+            openSite(null);
+        });
+    }
+
     document.getElementById('an-search').addEventListener('keydown', function (event) {
         if (event.key === 'Enter') {
             event.preventDefault();

@@ -105,4 +105,21 @@ final class ThemeStylesTest extends TestCase
         $this->assertStringContainsString("getPropertyValue('--series-safe')", $js);
         $this->assertStringContainsString('function groupOther(plot)', $js);
     }
+
+    public function testPhonesShowTablesAsCardsAndTheWallHidesActions(): void
+    {
+        $css = (string) file_get_contents(base_path('html/css/ahuva-theme.css'));
+        $phone = substr($css, (int) strpos($css, '@media (max-width: 767px) {', (int) strpos($css, 'tables as cards')));
+        $this->assertStringContainsString('table.ah-cards > tbody > tr {', $phone);
+        $this->assertStringContainsString('content: attr(data-label);', $phone);
+        $this->assertStringContainsString('html[data-wall-view]:not(:has(.ahuva-wall)) :is(button, .btn, .actionBar, input, select)', $css);
+
+        $js = (string) file_get_contents(base_path('html/js/ahuva-theme.js'));
+        $this->assertStringContainsString("window.matchMedia('(max-width: 767px)')", $js);
+        $this->assertStringContainsString('function labelTables()', $js);
+
+        // the topology groups large networks by site
+        $topology = (string) file_get_contents(base_path('html/js/ahuva-topology.js'));
+        $this->assertStringContainsString('const SITE_LIMIT = 250;', $topology);
+    }
 }

@@ -96,6 +96,9 @@ final class ThemesTest extends TestCase
             'html/css/ahuva-icons.css',
             'html/js/ahuva-topology.js',
             'resources/views/ahuva/topology.blade.php',
+            'resources/views/ahuva/wall.blade.php',
+            'html/css/ahuva-wall.css',
+            'html/js/ahuva-wall.js',
         ];
 
         foreach ($files as $file) {
