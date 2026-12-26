@@ -11,3 +11,4 @@
 <symbol id="s-paused" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M6.3 5.2v5.6M9.7 5.2v5.6" class="sign"/></symbol>
 </svg>
 <style>.sign{fill:none;stroke:var(--sign,#fff);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}</style>
+<script>window.ahuvaIconSet = {{ Js::from(['url' => asset('images/ahuva/icons.svg'), 'icons' => \App\Services\Ahuva\Appearance\Icons::all(), 'types' => \App\Services\Ahuva\Appearance\Icons::types()]) }};</script>

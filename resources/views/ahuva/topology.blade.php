@@ -88,5 +88,5 @@
     <script type="text/javascript" src="{{ asset('js/vis-network.min.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/vis-data.min.js') }}"></script>
     <script type="text/javascript" src="{{ asset('js/ahuva-common.js?ver=1') }}"></script>
-    <script type="text/javascript" src="{{ asset('js/ahuva-topology.js?ver=3') }}"></script>
+    <script type="text/javascript" src="{{ asset('js/ahuva-topology.js?ver=4') }}"></script>
 @endsection

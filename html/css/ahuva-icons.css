@@ -1,0 +1,112 @@
+/*
+ * Ahuva NMS icon styles (themes.json "icons", on <html data-icons>).
+ * Every icon is drawn twice: a line icon (Tabler Icons, MIT) and a solid icon (Font Awesome
+ * Free, CC BY 4.0). These rules choose which one shows, so a theme change restyles every icon
+ * without reloading. Size is var(--icon), line width var(--icon-stroke).
+ *
+ *   line          outline only
+ *   line-duotone  outline plus the same shape filled at 12 percent
+ *   line-glow     outline, with a soft glow in dark mode
+ *   solid         solid icon
+ *   solid-badge   solid icon; objects with a state get a state symbol at the bottom right
+ *   tile          objects: white solid icon on a square tile in the state colour; tools: line
+ *   ring          objects: line icon in a 2px ring in the state colour; tools: line
+ */
+.ai {
+    --ai-size: var(--icon, 20px);
+    --ai-state: var(--unknown);
+    --ai-on: var(--on-unknown, #ffffff);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: var(--ai-size);
+    height: var(--ai-size);
+    vertical-align: middle;
+    font-style: normal;
+    line-height: 1;
+    color: inherit;
+}
+.ai[data-state="ok"] { --ai-state: var(--ok); --ai-on: var(--on-ok, #ffffff); }
+.ai[data-state="down"] { --ai-state: var(--down); --ai-on: var(--on-down, #ffffff); }
+.ai[data-state="crit"] { --ai-state: var(--crit); --ai-on: var(--on-crit, #ffffff); }
+.ai[data-state="major"] { --ai-state: var(--major); --ai-on: var(--on-major, #ffffff); }
+.ai[data-state="warn"] { --ai-state: var(--warn); --ai-on: var(--on-warn, #111111); }
+.ai[data-state="info"] { --ai-state: var(--info); --ai-on: var(--on-info, #ffffff); }
+.ai[data-state="maint"] { --ai-state: var(--maint); --ai-on: var(--on-maint, #ffffff); }
+.ai[data-state="paused"], .ai[data-state="unknown"] { --ai-state: var(--unknown); --ai-on: var(--on-unknown, #ffffff); }
+
+.ai-line {
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: var(--icon-stroke, 1.5);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+}
+.ai-solid {
+    display: none;
+    font-size: calc(var(--ai-size) * 0.82);
+    line-height: 1;
+}
+.ai-badge {
+    display: none;
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    width: max(9px, 50%);
+    height: max(9px, 50%);
+    color: var(--ai-state);
+    border-radius: 50%;
+    background: var(--card);
+    box-shadow: 0 0 0 1.5px var(--card);
+}
+
+/* line-duotone: the outline's closed shapes filled at 12 percent */
+:is(html[data-icons="line-duotone"] .ai:not([data-icons]), .ai[data-icons="line-duotone"]) .ai-line { fill: currentColor; fill-opacity: 0.12; }
+
+/* line-glow: soft glow of the icon colour in dark mode */
+:is(html[data-icons="line-glow"]:not([data-mode="light"]) .ai:not([data-icons]), html:not([data-mode="light"]) .ai[data-icons="line-glow"]) .ai-line { filter: drop-shadow(0 0 6px currentColor); }
+
+/* solid and solid-badge */
+:is(html:is([data-icons="solid"], [data-icons="solid-badge"]) .ai:not([data-icons]), .ai:is([data-icons="solid"], [data-icons="solid-badge"])) .ai-line { display: none; }
+:is(html:is([data-icons="solid"], [data-icons="solid-badge"]) .ai:not([data-icons]), .ai:is([data-icons="solid"], [data-icons="solid-badge"])) .ai-solid { display: inline-block; }
+:is(html[data-icons="solid-badge"] .ai-object:not([data-icons]), .ai-object[data-icons="solid-badge"])[data-state] .ai-badge { display: block; }
+
+/* tile: objects are white solid icons on a square tile in the state colour */
+:is(html[data-icons="tile"] .ai-object:not([data-icons]), .ai-object[data-icons="tile"]) {
+    width: calc(var(--ai-size) * 1.6);
+    height: calc(var(--ai-size) * 1.6);
+    border-radius: max(3px, calc(var(--r-control, 6px) - 2px));
+    background: var(--ai-state);
+    color: var(--ai-on);
+}
+:is(html[data-icons="tile"] .ai-object:not([data-icons]), .ai-object[data-icons="tile"]):not([data-state]) { background: var(--text2); color: var(--card); }
+:is(html[data-icons="tile"] .ai-object:not([data-icons]), .ai-object[data-icons="tile"]) .ai-line { display: none; }
+:is(html[data-icons="tile"] .ai-object:not([data-icons]), .ai-object[data-icons="tile"]) .ai-solid { display: inline-block; font-size: calc(var(--ai-size) * 0.86); }
+
+/* ring: objects are line icons inside a 2px ring in the state colour */
+:is(html[data-icons="ring"] .ai-object:not([data-icons]), .ai-object[data-icons="ring"]) {
+    width: calc(var(--ai-size) * 1.6);
+    height: calc(var(--ai-size) * 1.6);
+    border: 2px solid var(--ai-state);
+    border-radius: 50%;
+}
+:is(html[data-icons="ring"] .ai-object:not([data-icons]), .ai-object[data-icons="ring"]):not([data-state]) { border-color: var(--line); }
+:is(html[data-icons="ring"] .ai-object:not([data-icons]), .ai-object[data-icons="ring"]) .ai-line { width: 62%; height: 62%; }
+
+/* in the menus the icon follows the menu text colour and the menu's icon size */
+.navbar .ai { --ai-size: var(--icon, 20px); }
+/* menu layouts size their <i> icons with font-size and width:auto; an .ai keeps its own box */
+.navbar .ai.fa-nav-icons,
+.ahuva-toolrail .ai,
+.ahuva-bottombar .ai,
+#ahuva-section .ai { width: var(--ai-size) !important; height: var(--ai-size) !important; flex: 0 0 auto; }
+
+@media (forced-colors: active) {
+    .ai-line { stroke: CanvasText; }
+    :is(html[data-icons="tile"] .ai-object:not([data-icons]), .ai-object[data-icons="tile"]) { forced-color-adjust: none; }
+}

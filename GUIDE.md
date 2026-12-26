@@ -275,6 +275,28 @@ Each theme also brings its own menu layout. The preview cards on the Appearance 
 
 The section you are in is highlighted. On screens narrower than 1440 pixels the side menu shrinks to icons, and the page panel opens over the page instead of beside it. On phones the menu folds into the ☰ button, and a bar at the bottom gives Home, Alerts, Devices and Search.
 
+### Icons, numbers and tables
+
+Each theme also brings its own icon style, number tiles and table style, everywhere in the interface: menus, home page, topology and lists.
+
+| Icon style | Themes | What you see |
+|---|---|---|
+| Line | Campus Health, Health Orbit, Service Levels, AI Workspace, Sensor Tree, Indigo Observe, Map Violet | Outline icons. |
+| Line with a light fill | Cloud Summary | Outline icons with a light fill inside. |
+| Line with a glow | Digital Twin | Outline icons that glow softly in dark mode. |
+| Solid | Time Travel, Jade Console | Filled icons. |
+| Solid with a status badge | Status Wall | Filled icons; devices carry a small status mark at the bottom right. |
+| Tiles | Heat Map Ops | Devices are white icons on square tiles in their status colour; menus keep outline icons. |
+| Rings | Path Slate | Devices are outline icons inside a ring in their status colour; menus keep outline icons. |
+
+**Number tiles.** Status Wall fills a whole tile with the status colour when something is wrong (a tile with nothing wrong stays grey). Every other theme shows the number on the card with its status mark.
+
+**Tables.** Jade Console draws full grid lines and a grey head. Map Violet alternates the row colours. Sensor Tree tints each row with its status (light red for down, light amber for warning, with a coloured edge). Heat Map Ops adds a thin bar under percent values. Cloud Summary has a bold head with a dark line under it, and Time Travel shows IP and MAC addresses in a fixed-width font. The others use thin row lines.
+
+**Charts** take each theme's own chart colours. Each theme's colours stay apart for colour-blind users up to a set number of lines (2 for Status Wall, 5 to 8 for the others). When a chart has more lines than that, the extra lines are also dashed, and on wide charts every line is named at its end. More than eight lines are grouped: the first seven, then *Other*.
+
+The icons come from two open icon sets, Tabler Icons (MIT License) and Font Awesome Free (CC BY 4.0), both served by your Ahuva NMS server; see **About**.
+
 ## 10. Home page
 
 **Overview → Home** opens a home page laid out for your theme. Every theme shows the same data, from your own devices, arranged its own way. By default the home page is also your start page: the logo and the address of your server open it. To keep the classic dashboards as your start page instead, open **Appearance** and choose **Start page → My dashboards**. Administrators set the default for everyone under **Default for everyone**, or in **Settings → Global Settings → Ahuva Network → Appearance**. The dashboards are always one click away: **My dashboards** at the top of the home page, or **Overview → Dashboard**.

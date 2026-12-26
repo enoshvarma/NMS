@@ -354,17 +354,77 @@ html[data-theme] .table > tbody > tr.selected a {
     text-decoration: underline;
 }
 
-/* table styles from themes.json */
-html[data-table="grid"] .table > tbody > tr > td,
-html[data-table="grid"] .table > thead > tr > th {
-    border: 1px solid var(--line);
+/* ---------- table styles from themes.json (html[data-table]) ----------
+ * One set of rules for every table: Bootstrap and bootgrid tables (.table) and widget tables
+ * (.aw-table). lines: 1px row lines. grid: full grid and a grey head. zebra: rows alternate
+ * between card and bg. tinted: rows tinted by state. bars: thin percent bars in cells.
+ * Text in a table head uses --text; links there are underlined.
+ */
+html[data-theme] .table > thead > tr > th,
+html[data-theme] .aw-table > thead > tr > th {
+    color: var(--text);
+    font-weight: 600;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
 }
+html[data-theme] .table > thead > tr > th a { color: var(--text); text-decoration: underline; }
+html[data-theme="t07"] .table td.ah-addr,
+html[data-theme="t07"] .aw-table td.ah-addr { font-family: var(--font-mono); font-size: .95em; }
 
-html[data-table="zebra"] .table > tbody > tr:nth-of-type(odd) { background: var(--card); }
-html[data-table="zebra"] .table > tbody > tr:nth-of-type(even) { background: var(--bg); }
+/* grid: full grid lines, grey head */
+html[data-table="grid"] .table > tbody > tr > td,
+html[data-table="grid"] .table > thead > tr > th,
+html[data-table="grid"] .aw-table td,
+html[data-table="grid"] .aw-table th {
+    border: 1px solid var(--line) !important;
+}
+html[data-table="grid"] .table > thead > tr > th,
+html[data-table="grid"] .aw-table > thead > tr > th { background: var(--card2); }
 
-html[data-table="tinted"] .table > tbody > tr.danger > td { background: color-mix(in srgb, var(--down) 10%, var(--card)); }
-html[data-table="tinted"] .table > tbody > tr.warning > td { background: color-mix(in srgb, var(--warn) 12%, var(--card)); }
+/* zebra */
+html[data-table="zebra"] .table > tbody > tr:nth-of-type(odd) > td,
+html[data-table="zebra"] .aw-table > tbody > tr:nth-of-type(odd) > td { background: var(--card); }
+html[data-table="zebra"] .table > tbody > tr:nth-of-type(even) > td,
+html[data-table="zebra"] .aw-table > tbody > tr:nth-of-type(even) > td { background: var(--bg); }
+
+/* tinted: the row takes a light tint of its state; the state comes from the row's own status mark */
+html[data-table="tinted"] .table > tbody > tr:is(.danger, :has(> td .alert-status.label-danger), :has(> td .alert-status-small.label-danger)) > td,
+html[data-table="tinted"] .aw-table > tbody > tr:is([data-state="down"], [data-state="crit"]) > td { background: color-mix(in srgb, var(--down) 7%, var(--card)); }
+html[data-table="tinted"] .table > tbody > tr:is(.warning, :has(> td .alert-status.label-warning), :has(> td .alert-status-small.label-warning)) > td,
+html[data-table="tinted"] .aw-table > tbody > tr:is([data-state="warn"], [data-state="major"]) > td { background: color-mix(in srgb, var(--warn) 8%, var(--card)); }
+html[data-table="tinted"] .table > tbody > tr > td:first-child,
+html[data-table="tinted"] .aw-table > tbody > tr > td:first-child { box-shadow: inset 3px 0 0 transparent; }
+html[data-table="tinted"] .table > tbody > tr:has(> td .alert-status.label-danger) > td:first-child,
+html[data-table="tinted"] .aw-table > tbody > tr:is([data-state="down"], [data-state="crit"]) > td:first-child { box-shadow: inset 3px 0 0 var(--down); }
+html[data-table="tinted"] .table > tbody > tr:has(> td .alert-status.label-warning) > td:first-child,
+html[data-table="tinted"] .aw-table > tbody > tr:is([data-state="warn"], [data-state="major"]) > td:first-child { box-shadow: inset 3px 0 0 var(--warn); }
+
+/* bars: a thin 4px percent bar under percent values (cells marked by ahuva-theme.js) */
+.ah-cellbar { display: none; }
+html[data-table="bars"] .ah-cellbar {
+    display: block;
+    height: 4px;
+    margin-top: 3px;
+    min-width: 48px;
+    border-radius: 2px;
+    background: var(--line);
+    overflow: hidden;
+}
+html[data-table="bars"] .ah-cellbar > span {
+    display: block;
+    height: 100%;
+    width: var(--pct, 0%);
+    border-radius: 2px;
+    background: var(--c1);
+}
+html[data-table="bars"] .ah-cellbar[data-step="warn"] > span { background: var(--warn); }
+html[data-table="bars"] .ah-cellbar[data-step="crit"] > span { background: var(--crit); }
+
+/* per-theme table details from the theme descriptions */
+html[data-theme="t02"] .table > thead > tr > th,
+html[data-theme="t02"] .aw-table > thead > tr > th { font-weight: 700; border-bottom: 2px solid var(--text) !important; }
+html[data-theme="t03"] .table > tbody > tr > td { padding-left: 12px; padding-right: 12px; }
+html[data-theme="t08"] .table > thead > tr > th { font-size: 12px; }
 
 html[data-theme] .table > tbody > tr.danger > td { background: color-mix(in srgb, var(--crit) 12%, var(--card)); }
 html[data-theme] .table > tbody > tr.warning > td { background: color-mix(in srgb, var(--warn) 14%, var(--card)); }
@@ -649,3 +709,15 @@ html[data-wall="on"] body {
         animation: none !important;
     }
 }
+
+/* ---------- chart rule 2: how many series each theme's colours keep apart for colour-blind users.
+   Above this number charts also name every line at its end. ---------- */
+html[data-theme] { --series-safe: 8; }
+html[data-theme="t03"][data-mode="light"] { --series-safe: 5; }
+html[data-theme="t03"]:not([data-mode="light"]) { --series-safe: 7; }
+html[data-theme="t06"]:not([data-mode="light"]) { --series-safe: 7; }
+html[data-theme="t07"] { --series-safe: 7; }
+html[data-theme="t09"] { --series-safe: 2; }
+html[data-theme="t12"]:not([data-mode="light"]) { --series-safe: 6; }
+html[data-theme="t13"][data-mode="light"] { --series-safe: 7; }
+html[data-theme="t13"]:not([data-mode="light"]) { --series-safe: 6; }

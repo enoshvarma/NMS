@@ -72,6 +72,8 @@
 @container (max-width: 240px) {
     .aw-stale { padding: 1px 4px; border-style: solid; }
     .aw-stale-text { display: none; }
+    /* narrow cards: the whole title on its own line(s), tools under it */
+    .aw .aw-title { flex-basis: 100%; white-space: normal; overflow-wrap: break-word; }
 }
 .aw-tall { min-height: 560px; }
 .aw-head {
@@ -268,15 +270,34 @@
 .aw-limit-mark { position: absolute; top: -3px; bottom: -3px; width: 0; border-left: 1.5px dashed var(--warn); }
 
 /* filled state number */
-.aw[data-fill]:not([data-fill="neutral"]) .aw-filled:not(.aw-plain) { background: color-mix(in srgb, var(--fill) 16%, var(--card)); border-left: 4px solid var(--fill); }
+.aw[data-fill]:not([data-fill="neutral"]) .aw-filled { background: color-mix(in srgb, var(--fill) 16%, var(--card)); border-left: 4px solid var(--fill); }
 .aw[data-fill="down"] { --fill: var(--down); }
 .aw[data-fill="crit"] { --fill: var(--crit); }
 .aw[data-fill="major"] { --fill: var(--major); }
 .aw[data-fill="warn"] { --fill: var(--warn); }
 .aw[data-fill="info"] { --fill: var(--info); }
+/* number tiles follow themes.json "number": plain (number on the card) or filled (the whole tile
+   in the state colour; a tile with nothing wrong stays grey with dark text) */
+html[data-number="filled"] .aw:has(.aw-filled)[data-fill] { background: var(--card2); }
+html[data-number="filled"] .aw:has(.aw-filled)[data-fill]:not([data-fill="neutral"]) { background: var(--fill); border-color: var(--fill); }
+html[data-number="filled"] .aw:has(.aw-filled)[data-fill]:not([data-fill="neutral"]) :is(.aw-title, .aw-big, .aw-filled-state, .aw-menu-btn, .aw-stale) { color: var(--on-fill) !important; }
+html[data-number="filled"] .aw:has(.aw-filled)[data-fill]:not([data-fill="neutral"]) .aw-stale { border-color: var(--on-fill); }
+html[data-number="filled"] .aw:has(.aw-filled)[data-fill]:not([data-fill="neutral"]) .aw-stale svg { color: var(--on-fill) !important; --sign: var(--fill); }
+html[data-number="filled"] .aw:has(.aw-filled)[data-fill]:not([data-fill="neutral"]) .aw-filled-state .aw-sign { --sign: var(--fill); color: var(--on-fill) !important; }
+html[data-number="filled"] .aw:has(.aw-filled) .aw-filled { background: transparent !important; border-left: 0 !important; padding: 2px 0; }
+html[data-number="filled"] .aw:has(.aw-filled) .aw-big { font-size: clamp(28px, 24cqi, 64px); line-height: 1; }
+.aw[data-fill="down"] { --on-fill: var(--on-down); }
+.aw[data-fill="crit"] { --on-fill: var(--on-crit); }
+.aw[data-fill="major"] { --on-fill: var(--on-major); }
+.aw[data-fill="warn"] { --on-fill: var(--on-warn); }
+.aw[data-fill="info"] { --on-fill: var(--on-info); }
+html[data-number="plain"] .aw .aw-filled { background: transparent !important; border-left: 0 !important; padding-left: 0; }
+.aw-swatch-line { display: inline-block; vertical-align: middle; flex: 0 0 auto; }
+.aw-with-icon { display: inline-flex; align-items: center; gap: 6px; }
+.aw-with-icon .ai { --ai-size: 16px; }
+.aw-hop .ai { --ai-size: 18px; }
 .aw-filled { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-radius: var(--r-control, 6px); border-left: 4px solid transparent; }
 .aw-filled-state { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--text2); }
-.aw-plain { padding-left: 0; border-left: 0; }
 
 .aw-sevcards { display: grid; gap: 10px; }
 .aw-sevcard { display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--r-control, 6px); }
@@ -347,7 +368,9 @@
 @media (max-width: 767px) { .aw-heatmap-wrap { grid-template-columns: 1fr; } }
 .aw-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 4px; }
 .aw-tile { display: flex; align-items: flex-end; min-height: 46px; padding: 4px 6px; border-radius: 4px; font-size: 11px; color: var(--text) !important; text-decoration: none !important; border-left: 4px solid var(--tile); background: color-mix(in srgb, var(--tile) 22%, var(--card)); overflow: hidden; }
-.aw-tile span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aw-tile > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aw-tile { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 3px; }
+.aw-tile .ai { --ai-size: 14px; }
 [data-state="ok"] { --tile: var(--ok); }
 [data-state="down"] { --tile: var(--down); }
 [data-state="crit"] { --tile: var(--crit); }

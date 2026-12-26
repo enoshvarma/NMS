@@ -92,7 +92,12 @@
 
     function sign(name) {
         var key = stateKey(name);
-        return svg('svg', {'class': 'sign aw-sign', 'aria-hidden': 'true', style: 'color: var(--' + key + ')'}, [svg('use', {href: '#s-' + key})]);
+        return svg('svg', {'class': 'sign aw-sign', 'aria-hidden': 'true', 'data-state': key, style: 'color: var(--' + key + ')'}, [svg('use', {href: '#s-' + key})]);
+    }
+
+    // device icon in the theme's icon style (AhuvaTheme.icon, same markup as <x-ahuva.icon>)
+    function objectIcon(type, stateName) {
+        return window.AhuvaTheme && window.AhuvaTheme.icon ? window.AhuvaTheme.icon(type, stateKey(stateName), 'object') : null;
     }
 
     function badge(name, text) {
@@ -199,7 +204,15 @@
             el('table', {'class': 'table table-condensed aw-table'}, [
                 el('thead', {}, [el('tr', {}, head.map(function (h) { return el('th', {scope: 'col', text: h}); }))]),
                 el('tbody', {}, body.map(function (r) {
-                    return el('tr', {}, r.map(function (c) { return el('td', {}, [c instanceof Node ? c : String(c === null || c === undefined ? '—' : c)]); }));
+                    // a row takes the state of the first state symbol in it (table style "tinted")
+                    var rowState = null;
+                    r.forEach(function (c) {
+                        if (!rowState && c instanceof Element) {
+                            var mark = c.matches('.aw-sign[data-state]') ? c : c.querySelector('.aw-sign[data-state]');
+                            rowState = mark ? mark.getAttribute('data-state') : null;
+                        }
+                    });
+                    return el('tr', rowState && rowState !== 'ok' ? {'data-state': rowState} : {}, r.map(function (c) { return el('td', {}, [c instanceof Node ? c : String(c === null || c === undefined ? '—' : c)]); }));
                 }))
             ])
         ]);
@@ -235,7 +248,8 @@
     function legend(items) {
         return el('ul', {'class': 'aw-legend'}, items.map(function (item) {
             return el('li', {}, [
-                item.state ? sign(item.state) : el('span', {'class': 'aw-swatch', style: 'background: ' + item.colour + (item.dash ? '; height: 0; border-top: 2px dashed ' + item.colour : '')}),
+                item.state ? sign(item.state) : item.dash ? svg('svg', {'class': 'aw-swatch-line', width: 18, height: 6, 'aria-hidden': 'true'}, [svg('line', {x1: 0, x2: 18, y1: 3, y2: 3, style: 'stroke: ' + item.colour + '; stroke-width: 2; stroke-dasharray: ' + (item.dash === true ? '5 4' : item.dash)})])
+                    : el('span', {'class': 'aw-swatch', style: 'background: ' + item.colour}),
                 el('span', {text: item.name}),
                 item.value !== undefined ? el('strong', {text: item.value}) : null
             ]);
@@ -248,11 +262,66 @@
      * Time chart: one or more plots stacked on one time axis (one value axis per plot).
      * plot: {series: [{name, values, colour}], fmt, max, kind: 'line'|'bars'|'area100', limits: [{name, value, state}], height}
      */
+    // chart rule 2: more than 8 series keep the first 7 and group the rest as "Other" (in --c8)
+    function groupOther(plot) {
+        if (plot.series.length <= 8) {
+            return plot;
+        }
+        var keep = plot.series.slice(0, 7);
+        var rest = plot.series.slice(7);
+        var values = rest[0].values.map(function (_, i) {
+            var nums = rest.map(function (s) { return s.values[i]; }).filter(function (v) { return v !== null && v !== undefined; });
+            if (!nums.length) {
+                return null;
+            }
+            var sum = nums.reduce(function (a, b) { return a + b; }, 0);
+            return plot.combine === 'avg' ? sum / nums.length : sum;
+        });
+        var copy = {};
+        Object.keys(plot).forEach(function (k) { copy[k] = plot[k]; });
+        copy.series = keep.concat([{name: word('other') + ' (' + rest.length + ')', colour: series(7), values: values, area: rest[0].area}]);
+        return copy;
+    }
+
+    // the theme's colour-blind safe number of series (ahuva-theme.css --series-safe)
+    function safeSeries() {
+        return parseInt(getComputedStyle(document.documentElement).getPropertyValue('--series-safe'), 10) || 8;
+    }
+
     function timeChart(box, times, plots, options) {
         options = options || {};
+        var safe = safeSeries();
+        var DASHES = ['5 4', '2 3', '8 3 2 3', '1 3'];
+        plots = plots.map(groupOther).map(function (plot) {
+            // series past the safe number are also told apart by a dash pattern, at any width
+            if (plot.kind === 'bars' || plot.series.length <= safe) {
+                return plot;
+            }
+            var copy = {};
+            Object.keys(plot).forEach(function (k) { copy[k] = plot[k]; });
+            copy.series = plot.series.map(function (sr, i) {
+                if (i < safe || sr.dash) {
+                    return sr;
+                }
+                var c = {};
+                Object.keys(sr).forEach(function (k) { c[k] = sr[k]; });
+                c.dash = DASHES[(i - safe) % DASHES.length];
+                return c;
+            });
+            return copy;
+        });
         var width = Math.max(240, box.clientWidth || 480);
-        var ml = 52;
-        var mr = 14;
+        // left margin wide enough for the longest value label (about 6.4px a character at 11px)
+        var ml = Math.max(40, Math.min(110, 10 + 6.4 * plots.reduce(function (longest, plot) {
+            var top = 0;
+            plot.series.forEach(function (sr) { sr.values.forEach(function (v) { if (v !== null && v !== undefined) { top = Math.max(top, v); } }); });
+            (plot.limits || []).forEach(function (l) { top = Math.max(top, l.value); });
+            var f = plot.fmt || fmt.num;
+            return Math.max(longest, String(f(plot.max || niceMax(top * 1.05 * (plot.kind === 'bars' ? plot.series.length : 1)))).length, String(f(top * 0.75)).length);
+        }, 3)));
+        // above the safe number of series, lines are named at their ends as well as in the legend
+        var endLabels = plots.some(function (p) { return p.kind !== 'bars' && p.series.length > safe; }) && width >= 360;
+        var mr = endLabels ? 96 : 14;
         var gap = 14;
         var heights = plots.map(function (p) { return p.height || 150; });
         var total = heights.reduce(function (a, b) { return a + b + gap; }, 0) + 10;
@@ -328,11 +397,32 @@
                         if (s.area !== false) {
                             root.appendChild(svg('path', {d: d + 'L' + seg[seg.length - 1][0].toFixed(1) + ' ' + plotBottom + 'L' + seg[0][0].toFixed(1) + ' ' + plotBottom + 'Z', style: 'fill: ' + s.colour + '; fill-opacity: ' + (s.fill || 0.1) + '; stroke: none'}));
                         }
-                        root.appendChild(svg('path', {d: d, style: 'fill: none; stroke: ' + s.colour + '; stroke-width: 2; stroke-linejoin: round' + (s.dash ? '; stroke-dasharray: 5 4' : '')}));
+                        root.appendChild(svg('path', {d: d, style: 'fill: none; stroke: ' + s.colour + '; stroke-width: 2; stroke-linejoin: round' + (s.dash ? '; stroke-dasharray: ' + (s.dash === true ? '5 4' : s.dash) : '')}));
                         if (seg.length === 1) {
                             root.appendChild(svg('circle', {cx: seg[0][0], cy: seg[0][1], r: 4, style: 'fill: ' + s.colour}));
                         }
                     });
+                });
+            }
+
+            if (endLabels && plot.kind !== 'bars' && plot.series.length > safe) {
+                var ends = [];
+                plot.series.forEach(function (s) {
+                    for (var i = s.values.length - 1; i >= 0; i--) {
+                        if (s.values[i] !== null && s.values[i] !== undefined) {
+                            ends.push({s: s, x: x(times[i]), y: y(s.values[i])});
+                            return;
+                        }
+                    }
+                });
+                ends.sort(function (a, b) { return a.y - b.y; });
+                var lastY = -Infinity;
+                ends.forEach(function (e) {
+                    var ly = Math.min(plotBottom, Math.max(e.y, lastY + 11));
+                    lastY = ly;
+                    var name = String(e.s.name);
+                    root.appendChild(svg('line', {x1: e.x + 2, x2: width - mr + 4, y1: e.y, y2: ly, style: 'stroke: ' + e.s.colour + '; stroke-width: 1; stroke-dasharray: 2 2'}));
+                    root.appendChild(svg('text', {x: width - mr + 7, y: ly + 3.5, 'class': 'aw-axis aw-end-label', text: name.length > 13 ? name.slice(0, 12) + '…' : name}));
                 });
             }
 
@@ -594,7 +684,7 @@
         }
         var key = value > 0 ? stateKey(w.opt.state || 'warning') : 'neutral';
         w.el.setAttribute('data-fill', key);
-        var node = el('div', {'class': 'aw-filled' + (w.opt.plain ? ' aw-plain' : '')}, [
+        var node = el('div', {'class': 'aw-filled'}, [
             el('span', {'class': 'aw-big', text: fmt.num(value)}),
             value > 0 ? el('span', {'class': 'aw-filled-state'}, [sign(w.opt.state || 'warning'), el('span', {text: word({crit: 'critical', warn: 'warning'}[w.opt.state] || w.opt.state || 'warning')})])
                 : el('span', {'class': 'aw-filled-state'}, [sign('ok'), el('span', {text: word('ok')})])
@@ -1215,7 +1305,7 @@
         return {
             node: el('div', {'class': 'aw-heatmap-wrap'}, [
                 el('div', {'class': 'aw-tiles'}, d.map(function (dev) {
-                    return el('a', {'class': 'aw-tile', href: cfg.urls.device + encodeURIComponent(dev.id), 'data-state': stateKey(dev.state), title: dev.name + ' · ' + word(dev.state), 'aria-label': dev.name + ' · ' + word(dev.state)}, [el('span', {text: dev.name})]);
+                    return el('a', {'class': 'aw-tile', href: cfg.urls.device + encodeURIComponent(dev.id), 'data-state': stateKey(dev.state), title: dev.name + ' · ' + word(dev.state), 'aria-label': dev.name + ' · ' + word(dev.state)}, [objectIcon(dev.category, dev.state), el('span', {text: dev.name})]);
                 })),
                 donutWidget(stateSegments(counts, ['up', 'warning', 'critical', 'down', 'disabled', 'ignored']), {size: 120, thick: 14, label: w.title}).node
             ]),
@@ -1294,6 +1384,7 @@
                         }
                         result.appendChild(el('div', {'class': 'aw-hop', 'data-state': stateKey(dev ? dev.state : 'unknown')}, [
                             el('span', {'class': 'aw-hop-n', text: String(i + 1)}),
+                            objectIcon(n.type || (dev && dev.category), dev ? dev.state : 'unknown'),
                             dev ? deviceLink(dev.id, n.label) : el('strong', {text: n.label}),
                             el('span', {'class': 'aw-sub', text: word('latency') + ' ' + fmt.ms(dev ? dev.latency : null)}),
                             el('span', {'class': 'aw-sub', text: word('loss') + ' ' + (dev && dev.loss !== null ? fmt.pct(dev.loss, 0) : '—')})
@@ -1486,7 +1577,7 @@
         }
         var head = [word('health'), word('device'), word('type'), word('site'), word('latency')];
         return {
-            node: table([head].concat(d.slice(0, 200).map(function (dev) { return [el('span', {}, [sign(dev.state), ' ', word(dev.state)]), deviceLink(dev.id, dev.name), word(dev.category), dev.site || '—', fmt.ms(dev.latency)]; }))),
+            node: table([head].concat(d.slice(0, 200).map(function (dev) { return [el('span', {}, [sign(dev.state), ' ', word(dev.state)]), el('span', {'class': 'aw-with-icon'}, [objectIcon(dev.category, dev.state), deviceLink(dev.id, dev.name)]), word(dev.category), dev.site || '—', fmt.ms(dev.latency)]; }))),
             rows: [head].concat(d.map(function (dev) { return [dev.state, dev.name, dev.category, dev.site, dev.latency]; }))
         };
     };

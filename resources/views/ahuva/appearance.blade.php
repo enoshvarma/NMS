@@ -41,6 +41,8 @@
         .ap-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 3px 8px; border-top: 1px solid var(--line); font-size: 12px; }
         .ap-row:first-child { border-top: 0; background: var(--card2); font-weight: 600; }
         .ap-row .an-state { font-size: 12px; }
+        .ap-dev { display: inline-flex; align-items: center; gap: 5px; min-width: 0; }
+        .ap-dev .ai { --ai-size: 12px; }
         .ap-btn { display: inline-block; padding: 1px 10px; border-radius: var(--r-button); background: var(--primary); color: var(--on-primary); font-size: 11px; }
         .ap-name { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 10px; background: var(--card); border-top: 1px solid var(--line); }
         .ap-name strong { font-family: var(--font-head); font-weight: var(--head-weight); }
@@ -126,9 +128,9 @@
                                 <span style="display:block;margin-top:6px"><span class="ap-btn">OK</span></span>
                             </span>
                             <span class="ap-rows">
-                                <span class="ap-row"><span>core-sw-01</span><x-ahuva.state state="ok" /></span>
-                                <span class="ap-row"><span>edge-rtr-02</span><x-ahuva.state state="warn" /></span>
-                                <span class="ap-row"><span>ap-lobby-03</span><x-ahuva.state state="down" /></span>
+                                <span class="ap-row"><span class="ap-dev"><x-ahuva.icon name="switch" state="ok" data-icons="{{ $theme['icons'] }}" />core-sw-01</span><x-ahuva.state state="ok" /></span>
+                                <span class="ap-row"><span class="ap-dev"><x-ahuva.icon name="router" state="warn" data-icons="{{ $theme['icons'] }}" />edge-rtr-02</span><x-ahuva.state state="warn" /></span>
+                                <span class="ap-row"><span class="ap-dev"><x-ahuva.icon name="access-point" state="down" data-icons="{{ $theme['icons'] }}" />ap-lobby-03</span><x-ahuva.state state="down" /></span>
                             </span>
                         </span>
                     </span>

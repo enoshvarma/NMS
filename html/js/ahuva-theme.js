@@ -179,7 +179,137 @@
         }
     }
 
+    /*
+     * Icon by meaning, the same markup as the <x-ahuva.icon> Blade component: a line icon and a
+     * solid icon are both drawn and the theme's icon style picks one with CSS.
+     * kind: 'object' (devices, can carry a state) or 'tool' (menus and tools).
+     */
+    var ICON_STATES = ['ok', 'down', 'crit', 'major', 'warn', 'info', 'maint', 'unknown', 'paused'];
+    function icon(name, state, kind, label) {
+        var set = window.ahuvaIconSet || {icons: {}, types: {}, url: ''};
+        var key = String(name || '').toLowerCase();
+        var meaning = set.icons[key] ? key : (set.types[key] || 'device');
+        var pair = set.icons[meaning] || set.icons.device || ['device-desktop-analytics', 'hard-drive'];
+        var ns = 'http://www.w3.org/2000/svg';
+        var i = document.createElement('i');
+        i.className = 'ai ai-' + (kind === 'tool' ? 'tool' : 'object');
+        i.setAttribute('data-ai', meaning);
+        if (label) {
+            i.setAttribute('role', 'img');
+            i.setAttribute('aria-label', label);
+        } else {
+            i.setAttribute('aria-hidden', 'true');
+        }
+        var line = document.createElementNS(ns, 'svg');
+        line.setAttribute('class', 'ai-line');
+        line.setAttribute('focusable', 'false');
+        var use = document.createElementNS(ns, 'use');
+        use.setAttribute('href', set.url + '#ti-' + pair[0]);
+        line.appendChild(use);
+        i.appendChild(line);
+        var solid = document.createElement('span');
+        solid.className = 'ai-solid fa-solid fa-' + pair[1];
+        solid.setAttribute('aria-hidden', 'true');
+        i.appendChild(solid);
+        if (ICON_STATES.indexOf(state) !== -1) {
+            i.setAttribute('data-state', state);
+            var badge = document.createElementNS(ns, 'svg');
+            badge.setAttribute('class', 'ai-badge');
+            badge.setAttribute('focusable', 'false');
+            var b = document.createElementNS(ns, 'use');
+            b.setAttribute('href', '#s-' + state);
+            badge.appendChild(b);
+            i.appendChild(badge);
+        }
+        return i;
+    }
+
+    /*
+     * Table cells the CSS cannot recognise on its own: percent values get a thin bar (table style
+     * "bars") and IP / MAC addresses get the monospace font (t07). Runs only in themes that use
+     * them, on load and when tables change (bootgrid redraws its rows), at most every 250 ms.
+     */
+    var PCT = /^(\d{1,3}(?:[.,]\d+)?)\s?%$/;
+    var ADDR = /^(?:\d{1,3}(?:\.\d{1,3}){3}(?:\/\d{1,2})?|[0-9a-f]{2}(?::[0-9a-f]{2}){5}|[0-9a-f]{0,4}(?::[0-9a-f]{0,4}){2,7}(?:\/\d{1,3})?)$/i;
+    var cellTimer = null;
+    var cellObserver = null;
+
+    function wantsCells() {
+        return root.getAttribute('data-table') === 'bars' || root.getAttribute('data-theme') === 't07';
+    }
+
+    function markCells() {
+        cellTimer = null;
+        if (!wantsCells() || !document.body) {
+            return;
+        }
+        var cells = document.querySelectorAll('table.table > tbody > tr > td:not([data-ah-cell]), table.aw-table > tbody > tr > td:not([data-ah-cell])');
+        for (var i = 0; i < cells.length && i < 20000; i++) {
+            var td = cells[i];
+            td.setAttribute('data-ah-cell', '1');
+            if (td.children.length > 2) {
+                continue;
+            }
+            var text = (td.textContent || '').trim();
+            if (text.length > 45) {
+                continue;
+            }
+            var m = PCT.exec(text);
+            if (m) {
+                var v = parseFloat(m[1].replace(',', '.'));
+                if (v >= 0 && v <= 100) {
+                    var bar = document.createElement('span');
+                    bar.className = 'ah-cellbar';
+                    bar.setAttribute('aria-hidden', 'true');
+                    bar.setAttribute('data-step', v >= 90 ? 'crit' : (v >= 75 ? 'warn' : 'ok'));
+                    var fill = document.createElement('span');
+                    fill.style.setProperty('--pct', v + '%');
+                    bar.appendChild(fill);
+                    td.appendChild(bar);
+                }
+            } else if (ADDR.test(text) && /[.:]/.test(text)) {
+                td.classList.add('ah-addr');
+            }
+        }
+    }
+
+    function queueCells() {
+        if (cellTimer === null) {
+            cellTimer = setTimeout(markCells, 250);
+        }
+    }
+
+    function watchCells() {
+        if (!wantsCells()) {
+            if (cellObserver) {
+                cellObserver.disconnect();
+                cellObserver = null;
+            }
+            return;
+        }
+        queueCells();
+        if (!cellObserver && window.MutationObserver && document.body) {
+            cellObserver = new MutationObserver(function (list) {
+                for (var i = 0; i < list.length; i++) {
+                    if (list[i].addedNodes.length) {
+                        queueCells();
+                        return;
+                    }
+                }
+            });
+            cellObserver.observe(document.body, {childList: true, subtree: true});
+        }
+    }
+
+    document.addEventListener('ahuva:themechange', watchCells);
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', watchCells);
+    } else {
+        watchCells();
+    }
+
     window.AhuvaTheme = {
+        icon: icon,
         apply: apply,
         current: current,
         refresh: refreshDerivedColours,

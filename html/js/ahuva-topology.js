@@ -86,6 +86,77 @@
         return TYPE_SLOTS[type] ? themeColour('--c' + TYPE_SLOTS[type]) : p.grey;
     }
 
+    /*
+     * Node icons follow the theme's icon style (themes.json "icons"): line icons come from the
+     * local Tabler sprite (html/images/ahuva/icons.svg), solid icons from the local Font Awesome
+     * font. Line icons are turned into small images once per colour and kept.
+     */
+    const iconSet = window.ahuvaIconSet || {icons: {}, types: {}, url: ''};
+    const lineSymbols = {};
+    const lineImages = {};
+    let spriteLoad = null;
+
+    function iconStyle() {
+        return document.documentElement.getAttribute('data-icons') || 'line';
+    }
+
+    function lineIconName(type) {
+        const key = String(type || '').toLowerCase();
+        const meaning = iconSet.icons[key] ? key : (iconSet.types[key] || 'device');
+        return (iconSet.icons[meaning] || iconSet.icons.device || ['device-desktop-analytics'])[0];
+    }
+
+    function loadSprite() {
+        if (spriteLoad || !iconSet.url || !window.fetch || !window.DOMParser) {
+            return spriteLoad || Promise.resolve();
+        }
+        spriteLoad = fetch(iconSet.url, {credentials: 'same-origin'}).then((r) => r.ok ? r.text() : '').then(function (text) {
+            const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+            doc.querySelectorAll('symbol[id^="ti-"]').forEach(function (sym) {
+                lineSymbols[sym.id.slice(3)] = new XMLSerializer().serializeToString(sym).replace(/^<symbol[^>]*>|<\/symbol>$/g, '');
+            });
+        }).catch(() => null);
+        return spriteLoad;
+    }
+
+    function safeColour(colour) {
+        return /^[#a-z0-9(),.\s%-]+$/i.test(colour || '') ? colour : 'currentColor';
+    }
+
+    function lineImage(name, colour, duotone) {
+        const inner = lineSymbols[name];
+        if (!inner) {
+            return null;
+        }
+        const stroke = parseFloat(themeColour('--icon-stroke')) || 1.5;
+        const key = name + '|' + colour + '|' + stroke + '|' + (duotone ? 1 : 0);
+        if (!lineImages[key]) {
+            const c = safeColour(colour);
+            const svgText = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="64" height="64" fill="' + (duotone ? c : 'none') + '" fill-opacity="' + (duotone ? 0.12 : 1)
+                + '" stroke="' + c + '" stroke-width="' + stroke + '" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
+            const img = new Image();
+            img.onload = function () {
+                if (network) {
+                    network.redraw();
+                }
+            };
+            img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgText);
+            lineImages[key] = img;
+        }
+        const img = lineImages[key];
+        return img.complete && img.naturalWidth ? img : null;
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+    }
+
     function statusColor(n, p) {
         if (n.issue_level === 'critical') {
             return p.down;
@@ -130,22 +201,69 @@
                         ctx.fillStyle = alpha(p.accent, 0.22);
                         ctx.fill();
                     }
-                    ctx.beginPath();
-                    ctx.arc(x, y, r, 0, 2 * Math.PI);
-                    ctx.fillStyle = p.nodeBg;
-                    ctx.fill();
-                    ctx.lineWidth = args.state.hover ? 3.5 : 2.5;
-                    ctx.strokeStyle = statusColor(n, p);
-                    if (n.status === 'stale' || n.indirect) {
-                        ctx.setLineDash([3, 3]);
+                    const style = iconStyle();
+                    const stateColour = statusColor(n, p);
+                    const solidGlyph = function (colour, scale) {
+                        ctx.fillStyle = colour;
+                        ctx.font = '900 ' + Math.round(r * scale) + 'px "Font Awesome 6 Free"';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        ctx.fillText(n.glyph || '\uf059', x, y + 1);
+                    };
+                    if (style === 'tile') {
+                        // white solid icon on a square tile in the state colour
+                        roundRect(ctx, x - r, y - r, r * 2, r * 2, Math.max(3, r * 0.22));
+                        ctx.fillStyle = stateColour;
+                        ctx.fill();
+                        if (args.state.hover || n.status === 'stale' || n.indirect) {
+                            ctx.lineWidth = 2;
+                            ctx.strokeStyle = p.label;
+                            if (n.status === 'stale' || n.indirect) {
+                                ctx.setLineDash([3, 3]);
+                            }
+                            ctx.stroke();
+                            ctx.setLineDash([]);
+                        }
+                        solidGlyph('#ffffff', 0.95);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(x, y, r, 0, 2 * Math.PI);
+                        ctx.fillStyle = p.nodeBg;
+                        ctx.fill();
+                        ctx.lineWidth = args.state.hover ? 3.5 : 2.5;
+                        ctx.strokeStyle = stateColour;
+                        if (n.status === 'stale' || n.indirect) {
+                            ctx.setLineDash([3, 3]);
+                        }
+                        ctx.stroke();
+                        ctx.setLineDash([]);
+                        const colour = typeColour(n.type, p);
+                        const img = style.indexOf('solid') === 0 ? null : lineImage(lineIconName(n.type), colour, style === 'line-duotone');
+                        if (img) {
+                            const size = r * 1.15;
+                            if (style === 'line-glow' && document.documentElement.getAttribute('data-mode') !== 'light') {
+                                ctx.shadowColor = colour;
+                                ctx.shadowBlur = 6;
+                            }
+                            ctx.drawImage(img, x - size / 2, y - size / 2, size, size);
+                            ctx.shadowBlur = 0;
+                        } else {
+                            solidGlyph(colour, 0.9);
+                        }
+                        if (style === 'solid-badge') {
+                            // state symbol at the bottom right, ringed in the card colour
+                            const bx = x + r * 0.7;
+                            const by = y + r * 0.7;
+                            ctx.beginPath();
+                            ctx.arc(bx, by, 6.5, 0, 2 * Math.PI);
+                            ctx.fillStyle = p.nodeBg;
+                            ctx.fill();
+                            ctx.beginPath();
+                            ctx.arc(bx, by, 5, 0, 2 * Math.PI);
+                            ctx.fillStyle = stateColour;
+                            ctx.fill();
+                        }
                     }
-                    ctx.stroke();
-                    ctx.setLineDash([]);
-                    ctx.fillStyle = typeColour(n.type, p);
-                    ctx.font = '900 ' + Math.round(r * 0.9) + 'px "Font Awesome 6 Free"';
-                    ctx.textAlign = 'center';
-                    ctx.textBaseline = 'middle';
-                    ctx.fillText(n.glyph || '\uf059', x, y + 1);
                     if (n.issues) {
                         const bx = x + r * 0.72;
                         const by = y - r * 0.72;
@@ -153,7 +271,7 @@
                         ctx.arc(bx, by, 8, 0, 2 * Math.PI);
                         ctx.fillStyle = n.issue_level === 'critical' ? p.down : (n.issue_level === 'warning' ? p.warn : p.info);
                         ctx.fill();
-                        ctx.fillStyle = '#fff';
+                        ctx.fillStyle = '#ffffff';
                         ctx.font = 'bold 10px system-ui, sans-serif';
                         ctx.fillText(n.issues > 9 ? '9+' : String(n.issues), bx, by + 0.5);
                     }
@@ -757,11 +875,11 @@
         }
     }
     document.addEventListener('ahuva:themechange', recolour);
-    new MutationObserver(recolour).observe(document.documentElement, {attributes: true, attributeFilter: ['class', 'data-mode', 'data-theme']});
+    new MutationObserver(recolour).observe(document.documentElement, {attributes: true, attributeFilter: ['class', 'data-mode', 'data-theme', 'data-icons']});
 
     // the icon font must be ready before the canvas draws glyphs
     const fontReady = document.fonts && document.fonts.load ? document.fonts.load('900 16px "Font Awesome 6 Free"', '\uf6ff') : Promise.resolve();
-    fontReady.catch(() => null).then(function () {
+    Promise.all([fontReady.catch(() => null), loadSprite()]).then(function () {
         createNetwork();
         load(true);
         schedule();

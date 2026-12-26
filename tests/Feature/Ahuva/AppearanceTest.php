@@ -233,4 +233,25 @@ final class AppearanceTest extends DBTestCase
             ->assertSee('class="ahuva-bottombar"', false)
             ->assertSee(route('devices'), false);
     }
+
+    public function testIconsFollowTheThemesIconStyle(): void
+    {
+        $user = $this->user();
+        $this->actingAs($user)->postJson('/ahuva/appearance', ['theme' => 't10'])->assertOk();
+        Cache::driver('array')->flush();
+
+        $response = $this->actingAs($user->fresh())->get('/ahuva/appearance')->assertOk();
+        $response->assertSee('data-icons="tile"', false)
+            ->assertSee('data-number="plain"', false)
+            ->assertSee('data-table="bars"', false)
+            ->assertSee('css/ahuva-icons.css', false)
+            ->assertSee('window.ahuvaIconSet', false)
+            // menu icons: one component draws a line and a solid icon, CSS picks one
+            ->assertSee('data-ai="devices"', false)
+            ->assertSee('images/ahuva/icons.svg#ti-server', false)
+            ->assertSee('fa-solid fa-server', false)
+            // preview cards show each theme's own icon style
+            ->assertSee('data-icons="ring"', false)
+            ->assertSee('data-icons="solid-badge"', false);
+    }
 }

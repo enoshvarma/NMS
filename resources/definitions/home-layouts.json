@@ -78,10 +78,10 @@
         {"w": "W26", "span": 1, "set": "panel", "title": "front_panel"},
         {"w": "W20", "span": 1, "set": "alerts", "opt": {"compact": true}, "title": "alert_console"},
         {"group": true, "span": 5, "columns": 4, "items": [
-            {"w": "W02", "span": 1, "set": "summary", "opt": {"path": "devices.down", "state": "down", "plain": true}, "title": "connectivity"},
-            {"w": "W02", "span": 1, "set": null, "opt": {"plain": true, "missing": "config_backup"}, "title": "config_status"},
-            {"w": "W02", "span": 1, "set": "summary", "opt": {"path": "alerts.total", "state": "warn", "plain": true}, "title": "policy_status"},
-            {"w": "W02", "span": 1, "set": null, "opt": {"plain": true, "missing": "licences"}, "title": "licence_status"}
+            {"w": "W02", "span": 1, "set": "summary", "opt": {"path": "devices.down", "state": "down"}, "title": "connectivity"},
+            {"w": "W02", "span": 1, "set": null, "opt": {"missing": "config_backup"}, "title": "config_status"},
+            {"w": "W02", "span": 1, "set": "summary", "opt": {"path": "alerts.total", "state": "warn"}, "title": "policy_status"},
+            {"w": "W02", "span": 1, "set": null, "opt": {"missing": "licences"}, "title": "licence_status"}
         ]}
     ]},
     "t09": [

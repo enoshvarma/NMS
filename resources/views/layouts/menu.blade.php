@@ -16,8 +16,7 @@
 {{-- Overview --}}
                 <li class="dropdown">
                     <a href="{{ route('overview') }}" class="dropdown-toggle" data-hover="dropdown"
-                       data-toggle="dropdown"><i class="fa fa-home fa-fw fa-lg fa-nav-icons"
-                                                 aria-hidden="true"></i> <span
+                       data-toggle="dropdown"><x-ahuva.icon name="home" kind="tool" class="fa-nav-icons" /> <span
                             class="tw:md:hidden tw:2xl:inline-block">{{ __('Overview') }}</span></a>
                     <ul class="dropdown-menu multi-level" role="menu">
                         <li><a href="{{ route('ahuva.home') }}"><i class="fa fa-house fa-fw fa-lg" aria-hidden="true"></i> {{ __('ahuva.menu.home') }}</a></li>
@@ -122,8 +121,7 @@
             @if(! $no_devices_added || Gate::allows('create', \App\Models\Device::class))
                 <li class="dropdown">
                     <a href="{{ route('devices') }}" class="dropdown-toggle" data-hover="dropdown"
-                       data-toggle="dropdown"><i class="fa fa-server fa-fw fa-lg fa-nav-icons"
-                                                 aria-hidden="true"></i> <span>{{ __('Devices') }}</span></a>
+                       data-toggle="dropdown"><x-ahuva.icon name="devices" kind="tool" class="fa-nav-icons" /> <span>{{ __('Devices') }}</span></a>
                     <ul class="dropdown-menu">
                     @if($no_devices_added)
                     <li><a href="#"><i class="fa fa-server fa-fw fa-lg" aria-hidden="true"></i> {{ __('No Devices') }}</a>
@@ -211,8 +209,7 @@
 {{-- Maps --}}
                 <li class="dropdown">
                     <a href="{{ route('services.index') }}" class="dropdown-toggle" data-hover="dropdown"
-                       data-toggle="dropdown"><i class="fa fa-map fa-fw fa-lg fa-nav-icons"
-                                                 aria-hidden="true"></i> <span
+                       data-toggle="dropdown"><x-ahuva.icon name="map" kind="tool" class="fa-nav-icons" /> <span
                             class="tw:md:hidden tw:lg:inline-block">{{ __('Maps') }}</span></a>
                     <ul class="dropdown-menu">
                         <li><a href="{{ route('ahuva.topology') }}"><i class="fa fa-diagram-project fa-fw fa-lg"
@@ -313,8 +310,7 @@
 {{-- Ports --}}
             @if($show_ports_menu)
                 <li class="dropdown">
-                    <a href="{{ route('ports') }}" class="dropdown-toggle" data-hover="dropdown" data-toggle="dropdown"><i
-                            class="fa fa-link fa-fw fa-lg fa-nav-icons" aria-hidden="true"></i> <span
+                    <a href="{{ route('ports') }}" class="dropdown-toggle" data-hover="dropdown" data-toggle="dropdown"><x-ahuva.icon name="ports" kind="tool" class="fa-nav-icons" /> <span
                             class="tw:md:hidden tw:lg:inline-block">{{ __('Ports') }}</span></a>
                     <ul class="dropdown-menu">
                         @can('viewAny', \App\Models\Port::class)
@@ -446,8 +442,7 @@
                 @if($show_health_menu)
                 <li class="dropdown">
                     <a href="{{ route('sensor.index') }}" class="dropdown-toggle" data-hover="dropdown"
-                       data-toggle="dropdown"><i class="fa fa-heartbeat fa-fw fa-lg fa-nav-icons"
-                                                 aria-hidden="true"></i> <span class="tw:md:hidden tw:lg:inline-block">{{ __('Health') }}</span></a>
+                       data-toggle="dropdown"><x-ahuva.icon name="health" kind="tool" class="fa-nav-icons" /> <span class="tw:md:hidden tw:lg:inline-block">{{ __('Health') }}</span></a>
                     <ul class="dropdown-menu">
                         @can('viewAny', \App\Models\Sensor::class)
                         <li><a href="{{ route('sensor.index', ['metric' => 'all', 'status' => 'alert']) }}"><i class="fas fa-bell fa-fw fa-lg"
@@ -489,8 +484,7 @@
                 @if($wireless_menu->isNotEmpty())
                     <li class="dropdown">
                         <a href="{{ route('wireless.index') }}" class="dropdown-toggle" data-hover="dropdown"
-                           data-toggle="dropdown"><i class="fa fa-wifi fa-fw fa-lg fa-nav-icons"
-                                                     aria-hidden="true"></i> <span
+                           data-toggle="dropdown"><x-ahuva.icon name="wifi" kind="tool" class="fa-nav-icons" /> <span
                                 class="tw:md:hidden tw:2xl:inline-block">{{ __('wireless.title') }}</span></a>
                         <ul class="dropdown-menu">
                         @foreach($wireless_menu as $wireless_menu_entry)
@@ -505,8 +499,7 @@
             @can('viewAny', \App\Models\Service::class)
             <li class="dropdown">
                 <a href="{{ route('services.index') }}" class="dropdown-toggle" data-hover="dropdown"
-                   data-toggle="dropdown"><i class="fa fa-cogs fa-fw fa-lg fa-nav-icons"
-                                             aria-hidden="true"></i> <span
+                   data-toggle="dropdown"><x-ahuva.icon name="services" kind="tool" class="fa-nav-icons" /> <span
                         class="tw:md:hidden tw:2xl:inline-block">{{ __('Services') }}</span></a>
                 <ul class="dropdown-menu">
                     <li><a href="{{ route('services.index') }}"><i class="fa fa-cogs fa-fw fa-lg" aria-hidden="true"></i> {{ __('All Services') }}</a>
@@ -546,8 +539,7 @@
                 @if(Gate::allows('viewAny', \App\Models\Application::class) && $app_menu->isNotEmpty())
                     <li class="dropdown">
                         <a href="{{ route('apps.index') }}" class="dropdown-toggle" data-hover="dropdown"
-                           data-toggle="dropdown"><i class="fa fa-tasks fa-fw fa-lg fa-nav-icons"
-                                                     aria-hidden="true"></i> <span
+                           data-toggle="dropdown"><x-ahuva.icon name="apps" kind="tool" class="fa-nav-icons" /> <span
                                 class="tw:md:hidden tw:2xl:inline-block">{{ __('Apps') }}</span></a>
                         <ul class="dropdown-menu">
                             <li><a href="{{ route('apps.index') }}"><i class="fa fa-object-group fa-fw fa-lg"
@@ -574,8 +566,7 @@
                 @if($routing_menu)
                     <li class="dropdown">
                         <a href="{{ route('routing.index') }}" class="dropdown-toggle" data-hover="dropdown"
-                           data-toggle="dropdown"><i class="fa fa-random fa-fw fa-lg fa-nav-icons"
-                                                     aria-hidden="true"></i> <span
+                           data-toggle="dropdown"><x-ahuva.icon name="routing" kind="tool" class="fa-nav-icons" /> <span
                                 class="tw:md:hidden tw:2xl:inline-block">{{ __('Routing') }}</span></a>
                         <ul class="dropdown-menu">
                         @foreach($routing_menu as $routing_menu_group)
@@ -702,7 +693,7 @@
             <ul class="nav navbar-nav navbar-right">
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle tw:whitespace-nowrap" data-hover="dropdown" data-toggle="dropdown">
-                        <i class="fa fa-user fa-fw fa-lg fa-nav-icons" aria-hidden="true"></i>
+                        <x-ahuva.icon name="user" kind="tool" class="fa-nav-icons" />
                         <span class="badge badge-navbar-user count-notif {{ $notification_count ? 'badge-danger' : 'badge-default' }}">{{ $notification_count ?: '' }}</span>
                         <span class="tw:md:hidden tw:2xl:inline-block"><small>{{ Auth::user()->username }}</small></span>
                         <span class="visible-xs-inline-block">{{ __('User') }}</span>
@@ -729,7 +720,7 @@
                 </li>
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-hover="dropdown" data-toggle="dropdown"
-                       style="margin-left:5px"><i class="fa fa-cog fa-fw fa-lg fa-nav-icons" aria-hidden="true"></i>
+                       style="margin-left:5px"><x-ahuva.icon name="settings" kind="tool" class="fa-nav-icons" />
                         <span class="visible-xs-inline-block">{{ __('settings.title') }}</span></a>
                     <ul class="dropdown-menu">
                         @canany(['settings.view', 'settings.update'])

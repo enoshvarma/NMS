@@ -168,6 +168,11 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program.  If not, see <a target="_blank" href="https://www.gnu.org/licenses/">https://www.gnu.org/licenses/</a>.</pre>
 
+        <h3>{{ __('Icons') }}</h3>
+        <p>{{ __('Line icons: Tabler Icons, MIT License, copyright Paweł Kuna (html/images/ahuva/LICENSE-tabler-icons.txt).') }}<br>
+        {{ __('Solid icons: Font Awesome Free by Fonticons, Inc., icons under CC BY 4.0, font under SIL OFL 1.1.') }}<br>
+        {{ __('Both are served by this server; nothing is loaded from the internet.') }}</p>
+
         </div>
     </div>
 </div>

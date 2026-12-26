@@ -92,6 +92,8 @@ final class ThemesTest extends TestCase
             'resources/views/ahuva/partials/theme-head.blade.php',
             'resources/views/ahuva/partials/state-sprite.blade.php',
             'resources/views/components/ahuva/state.blade.php',
+            'resources/views/components/ahuva/icon.blade.php',
+            'html/css/ahuva-icons.css',
             'html/js/ahuva-topology.js',
             'resources/views/ahuva/topology.blade.php',
         ];

@@ -19,7 +19,7 @@
 @endsection
 
 @push('styles')
-    <link href="{{ asset('css/ahuva-widgets.css?ver=1') }}" rel="stylesheet">
+    <link href="{{ asset('css/ahuva-widgets.css?ver=2') }}" rel="stylesheet">
 @endpush
 
 @push('scripts')
@@ -54,5 +54,5 @@
     <script>
         window.ahuvaHome = {{ Js::from($homeConfig) }};
     </script>
-    <script src="{{ asset('js/ahuva-widgets.js?ver=1') }}"></script>
+    <script src="{{ asset('js/ahuva-widgets.js?ver=2') }}"></script>
 @endpush
