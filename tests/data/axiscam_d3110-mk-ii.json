@@ -14,7 +14,7 @@
                     "os": "axiscam",
                     "type": "surveillance",
                     "serial": "e8:27:25:0:0:0",
-                    "icon": "axis.svg"
+                    "icon": "camera.svg"
                 }
             ]
         },

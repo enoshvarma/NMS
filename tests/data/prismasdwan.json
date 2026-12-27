@@ -14,7 +14,7 @@
                     "os": "prismasdwan",
                     "type": "network",
                     "serial": null,
-                    "icon": "panos.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

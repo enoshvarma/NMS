@@ -14,7 +14,7 @@
                     "os": "tachyon",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "tachyon.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

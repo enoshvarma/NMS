@@ -14,7 +14,7 @@
                     "os": "ciscowlc",
                     "type": "wireless",
                     "serial": "PSZ00000000",
-                    "icon": "cisco.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

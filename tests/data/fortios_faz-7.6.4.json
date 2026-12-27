@@ -14,7 +14,7 @@
                     "os": "fortios",
                     "type": "firewall",
                     "serial": "FAZ-VMTM2201XXXX",
-                    "icon": "fortinet.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

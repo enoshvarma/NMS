@@ -14,7 +14,7 @@
                     "os": "jetdirect",
                     "type": "printer",
                     "serial": null,
-                    "icon": "hp.svg"
+                    "icon": "printer.svg"
                 }
             ]
         },

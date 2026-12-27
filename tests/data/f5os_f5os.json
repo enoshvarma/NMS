@@ -14,7 +14,7 @@
                     "os": "f5os",
                     "type": "network",
                     "serial": null,
-                    "icon": "f5.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

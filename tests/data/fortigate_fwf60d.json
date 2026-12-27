@@ -14,7 +14,7 @@
                     "os": "fortigate",
                     "type": "firewall",
                     "serial": "<private>",
-                    "icon": "fortinet.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

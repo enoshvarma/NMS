@@ -31,7 +31,7 @@
                     "os": "juniper-mss",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "junos.png"
+                    "icon": "access-point.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "netagent2",
                     "type": "power",
                     "serial": null,
-                    "icon": "netagent2.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

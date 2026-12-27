@@ -14,7 +14,7 @@
                     "os": "ciscosb",
                     "type": "network",
                     "serial": "FOC2533L5YZ",
-                    "icon": "cisco.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

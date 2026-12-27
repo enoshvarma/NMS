@@ -14,7 +14,7 @@
                     "os": "unifi-usp",
                     "type": "power",
                     "serial": null,
-                    "icon": "ubiquiti.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

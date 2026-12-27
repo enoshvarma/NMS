@@ -14,7 +14,7 @@
                     "os": "arris-dsr4410md",
                     "type": "network",
                     "serial": "<private>",
-                    "icon": "arris.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

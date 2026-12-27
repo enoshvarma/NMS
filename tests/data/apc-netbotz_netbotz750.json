@@ -14,7 +14,7 @@
                     "os": "apc-netbotz",
                     "type": "environment",
                     "serial": "QA1234123456",
-                    "icon": "apc.svg"
+                    "icon": "temperature.svg"
                 }
             ]
         },

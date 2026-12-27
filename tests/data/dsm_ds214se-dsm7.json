@@ -14,7 +14,7 @@
                     "os": "dsm",
                     "type": "storage",
                     "serial": "<private>",
-                    "icon": "synology.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

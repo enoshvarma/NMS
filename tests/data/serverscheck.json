@@ -14,7 +14,7 @@
                     "os": "serverscheck",
                     "type": "environment",
                     "serial": null,
-                    "icon": "serverscheck.svg"
+                    "icon": "temperature.svg"
                 }
             ]
         },

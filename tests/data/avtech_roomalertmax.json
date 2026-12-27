@@ -14,7 +14,7 @@
                     "os": "avtech",
                     "type": "environment",
                     "serial": null,
-                    "icon": "avtech.svg"
+                    "icon": "temperature.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "dcn-software",
                     "type": "network",
                     "serial": "SW084910M831000140",
-                    "icon": "dcn.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

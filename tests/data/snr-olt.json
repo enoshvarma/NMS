@@ -14,7 +14,7 @@
                     "os": "snr-olt",
                     "type": "network",
                     "serial": "SN0000000000000000001",
-                    "icon": "snr.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "ciena-sds",
                     "type": "network",
                     "serial": "M9123456",
-                    "icon": "ciena.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

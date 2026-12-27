@@ -14,7 +14,7 @@
                     "os": "fs-nmu",
                     "type": "network",
                     "serial": "3021090010941131",
-                    "icon": "fs.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -598,7 +598,7 @@
                     "os": "junos",
                     "type": "network",
                     "serial": "G0290",
-                    "icon": "junos.png"
+                    "icon": "router.svg"
                 }
             ]
         },

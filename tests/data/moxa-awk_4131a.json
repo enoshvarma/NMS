@@ -14,7 +14,7 @@
                     "os": "moxa-awk",
                     "type": "wireless",
                     "serial": "XXXXXXXXXXXX",
-                    "icon": "moxa.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

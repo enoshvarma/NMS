@@ -14,7 +14,7 @@
                     "os": "pcoweb-rittalchiller",
                     "type": "environment",
                     "serial": null,
-                    "icon": "rittal.svg"
+                    "icon": "temperature.svg"
                 }
             ]
         },

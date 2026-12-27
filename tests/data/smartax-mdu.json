@@ -14,7 +14,7 @@
                     "os": "smartax-mdu",
                     "type": "network",
                     "serial": null,
-                    "icon": "huawei.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

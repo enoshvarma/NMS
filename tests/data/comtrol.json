@@ -14,7 +14,7 @@
                     "os": "comtrol",
                     "type": "network",
                     "serial": null,
-                    "icon": "comtrol.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

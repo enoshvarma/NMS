@@ -14,7 +14,7 @@
                     "os": "hyperion",
                     "type": "network",
                     "serial": "System MAC: 78-62-99-01-a4-3f",
-                    "icon": "bitstream.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

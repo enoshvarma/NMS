@@ -14,7 +14,7 @@
                     "os": "hpe-ilo",
                     "type": "management",
                     "serial": "2MZZZZZZZZZZ",
-                    "icon": "hpe.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

@@ -376,7 +376,7 @@
                     "os": "airos-af",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "ubiquiti.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

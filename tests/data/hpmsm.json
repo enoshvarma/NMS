@@ -31,7 +31,7 @@
                     "os": "hpmsm",
                     "type": "wireless",
                     "serial": "FFFFFFFFFF",
-                    "icon": "hp.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

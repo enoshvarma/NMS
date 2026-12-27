@@ -14,7 +14,7 @@
                     "os": "parks-switch",
                     "type": "network",
                     "serial": null,
-                    "icon": "parks.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

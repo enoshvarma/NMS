@@ -14,7 +14,7 @@
                     "os": "nexans",
                     "type": "network",
                     "serial": null,
-                    "icon": "nexans.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

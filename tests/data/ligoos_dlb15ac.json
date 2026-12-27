@@ -14,7 +14,7 @@
                     "os": "ligoos",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "ligowave.png"
+                    "icon": "access-point.svg"
                 }
             ]
         },

@@ -295,6 +295,8 @@ Each theme also brings its own icon style, number tiles and table style, everywh
 
 **Charts** take each theme's own chart colours. Each theme's colours stay apart for colour-blind users up to a set number of lines (2 for Status Wall, 5 to 8 for the others). When a chart has more lines than that, the extra lines are also dashed, and on wide charts every line is named at its end. More than eight lines are grouped: the first seven, then *Other*.
 
+**Device icons.** A device is shown with an icon of what it is (switch, router, firewall, access point, server, camera, UPS and so on), in the device list, on the device page, in search and on the maps. No manufacturer logos are used. The icon follows the device type: if one is wrong, change the type in the device's settings.
+
 The icons come from two open icon sets, Tabler Icons (MIT License) and Font Awesome Free (CC BY 4.0), both served by your Ahuva NMS server; see **About**.
 
 ## 10. Home page

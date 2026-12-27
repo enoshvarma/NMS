@@ -14,7 +14,7 @@
                     "os": "cdata",
                     "type": "network",
                     "serial": "AF2101-1901000029",
-                    "icon": "cdata.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

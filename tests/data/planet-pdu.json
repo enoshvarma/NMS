@@ -14,7 +14,7 @@
                     "os": "planet-pdu",
                     "type": "power",
                     "serial": null,
-                    "icon": "planet.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "epson-scanner",
                     "type": "printer",
                     "serial": "EP335FDCENSN08",
-                    "icon": "epson.svg"
+                    "icon": "printer.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "drac",
                     "type": "management",
                     "serial": "1234ABC",
-                    "icon": "dell.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

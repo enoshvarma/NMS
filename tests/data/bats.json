@@ -14,7 +14,7 @@
                     "os": "bats",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "bats.png"
+                    "icon": "access-point.svg"
                 }
             ]
         },

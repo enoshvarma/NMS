@@ -14,7 +14,7 @@
                     "os": "rubrik",
                     "type": "storage",
                     "serial": null,
-                    "icon": "rubrik.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

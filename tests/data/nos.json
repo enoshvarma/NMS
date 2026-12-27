@@ -31,7 +31,7 @@
                     "os": "nos",
                     "type": "network",
                     "serial": null,
-                    "icon": "brocade.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

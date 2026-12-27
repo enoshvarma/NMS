@@ -14,7 +14,7 @@
                     "os": "tbs-kylone",
                     "type": "network",
                     "serial": null,
-                    "icon": "tbs.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "windows",
                     "type": "server",
                     "serial": null,
-                    "icon": "windows.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "sixnet",
                     "type": "network",
                     "serial": null,
-                    "icon": "sixnet.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

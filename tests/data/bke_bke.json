@@ -14,7 +14,7 @@
                     "os": "bke",
                     "type": "power",
                     "serial": null,
-                    "icon": "bke.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

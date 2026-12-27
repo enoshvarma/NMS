@@ -14,7 +14,7 @@
                     "os": "asa",
                     "type": "firewall",
                     "serial": "FGL1641413L",
-                    "icon": "cisco.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

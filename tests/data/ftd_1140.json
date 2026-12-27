@@ -14,7 +14,7 @@
                     "os": "ftd",
                     "type": "firewall",
                     "serial": null,
-                    "icon": "cisco.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

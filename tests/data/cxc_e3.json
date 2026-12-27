@@ -14,7 +14,7 @@
                     "os": "cxc",
                     "type": "power",
                     "serial": "123456789",
-                    "icon": "alpha.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

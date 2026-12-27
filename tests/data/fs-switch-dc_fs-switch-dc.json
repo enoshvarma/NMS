@@ -14,7 +14,7 @@
                     "os": "fs-switch-dc",
                     "type": "network",
                     "serial": "G1RL71S000193",
-                    "icon": "fs.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

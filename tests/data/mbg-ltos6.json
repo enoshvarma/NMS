@@ -14,7 +14,7 @@
                     "os": "mbg-ltos6",
                     "type": "timing",
                     "serial": "<private>",
-                    "icon": "meinberg.svg"
+                    "icon": "device.svg"
                 }
             ]
         },

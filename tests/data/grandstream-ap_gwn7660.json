@@ -14,7 +14,7 @@
                     "os": "grandstream-ap",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "grandstream.png"
+                    "icon": "access-point.svg"
                 }
             ]
         },

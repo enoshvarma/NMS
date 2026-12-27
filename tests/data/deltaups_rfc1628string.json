@@ -575,7 +575,7 @@
                     "os": "deltaups",
                     "type": "power",
                     "serial": null,
-                    "icon": "delta.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

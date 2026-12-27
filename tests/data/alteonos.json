@@ -31,7 +31,7 @@
                     "os": "alteonos",
                     "type": "loadbalancer",
                     "serial": null,
-                    "icon": "radware.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

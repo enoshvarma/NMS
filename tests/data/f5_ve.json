@@ -14,7 +14,7 @@
                     "os": "f5",
                     "type": "loadbalancer",
                     "serial": "c0ed2a63-117c-6741-11d9da218714",
-                    "icon": "f5.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

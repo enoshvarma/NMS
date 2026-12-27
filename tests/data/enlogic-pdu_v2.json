@@ -14,7 +14,7 @@
                     "os": "enlogic-pdu",
                     "type": "power",
                     "serial": "<private>",
-                    "icon": "enlogic.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

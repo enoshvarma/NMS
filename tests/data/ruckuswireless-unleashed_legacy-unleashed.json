@@ -14,7 +14,7 @@
                     "os": "ruckuswireless-unleashed",
                     "type": "wireless",
                     "serial": "000000000000",
-                    "icon": "ruckus.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

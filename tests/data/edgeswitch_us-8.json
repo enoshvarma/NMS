@@ -14,7 +14,7 @@
                     "os": "edgeswitch",
                     "type": "network",
                     "serial": "System MAC: fc-ec-da-bf-69-55",
-                    "icon": "ubiquiti.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

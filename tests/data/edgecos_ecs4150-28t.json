@@ -14,7 +14,7 @@
                     "os": "edgecos",
                     "type": "network",
                     "serial": "EC0000000003",
-                    "icon": "edge-core.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

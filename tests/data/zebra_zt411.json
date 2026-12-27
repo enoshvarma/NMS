@@ -14,7 +14,7 @@
                     "os": "zebra",
                     "type": "printer",
                     "serial": "99J000000000",
-                    "icon": "zebra.svg"
+                    "icon": "printer.svg"
                 }
             ]
         },

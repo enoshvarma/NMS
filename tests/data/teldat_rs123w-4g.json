@@ -5962,7 +5962,7 @@
                     "os": "teldat",
                     "type": "network",
                     "serial": "RNPFDK019380272",
-                    "icon": "teldat.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "sentry3",
                     "type": "power",
                     "serial": "ADLH0001862",
-                    "icon": "servertech.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

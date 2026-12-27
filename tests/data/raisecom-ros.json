@@ -14,7 +14,7 @@
                     "os": "raisecom-ros",
                     "type": "network",
                     "serial": "103002031910S20907S0003G",
-                    "icon": "raisecom.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

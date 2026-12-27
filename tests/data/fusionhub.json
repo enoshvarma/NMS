@@ -14,7 +14,7 @@
                     "os": "fusionhub",
                     "type": "network",
                     "serial": "1113-8637-D091",
-                    "icon": "peplink.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

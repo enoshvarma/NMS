@@ -14,7 +14,7 @@
                     "os": "infinera-pon",
                     "type": "network",
                     "serial": null,
-                    "icon": "infinera.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

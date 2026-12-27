@@ -14,7 +14,7 @@
                     "os": "ibm-i",
                     "type": "server",
                     "serial": null,
-                    "icon": "ibmos.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

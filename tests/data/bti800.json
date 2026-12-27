@@ -14,7 +14,7 @@
                     "os": "bti800",
                     "type": "network",
                     "serial": "HF17240001",
-                    "icon": "bti.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

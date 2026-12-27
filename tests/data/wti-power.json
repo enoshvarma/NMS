@@ -14,7 +14,7 @@
                     "os": "wti-power",
                     "type": "power",
                     "serial": null,
-                    "icon": "wti.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

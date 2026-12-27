@@ -14,7 +14,7 @@
                     "os": "mlos-nsp",
                     "type": "security",
                     "serial": "A1234567891",
-                    "icon": "trellix.svg"
+                    "icon": "security.svg"
                 }
             ]
         },

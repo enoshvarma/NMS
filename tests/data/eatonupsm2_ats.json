@@ -14,7 +14,7 @@
                     "os": "eatonupsm2",
                     "type": "power",
                     "serial": "GA00000000",
-                    "icon": "eaton.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

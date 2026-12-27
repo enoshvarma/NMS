@@ -31,7 +31,7 @@
                     "os": "pbn",
                     "type": "network",
                     "serial": "A00000000",
-                    "icon": "pbn.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

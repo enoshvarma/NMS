@@ -14,7 +14,7 @@
                     "os": "nokia-isam",
                     "type": "network",
                     "serial": "<private>",
-                    "icon": "nokia.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

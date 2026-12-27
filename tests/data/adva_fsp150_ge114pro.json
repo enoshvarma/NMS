@@ -14,7 +14,7 @@
                     "os": "adva_fsp150",
                     "type": "network",
                     "serial": null,
-                    "icon": "adva.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

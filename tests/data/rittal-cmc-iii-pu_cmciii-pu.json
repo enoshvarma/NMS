@@ -14,7 +14,7 @@
                     "os": "rittal-cmc-iii-pu",
                     "type": "environment",
                     "serial": "<private>",
-                    "icon": "rittal.svg"
+                    "icon": "temperature.svg"
                 }
             ]
         },

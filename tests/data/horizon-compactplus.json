@@ -14,7 +14,7 @@
                     "os": "horizon-compactplus",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "dragonwave.png"
+                    "icon": "access-point.svg"
                 }
             ]
         },

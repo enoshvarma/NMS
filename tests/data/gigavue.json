@@ -14,7 +14,7 @@
                     "os": "gigavue",
                     "type": "network",
                     "serial": "21327",
-                    "icon": "gigamon.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

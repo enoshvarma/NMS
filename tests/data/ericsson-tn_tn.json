@@ -14,7 +14,7 @@
                     "os": "ericsson-tn",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "ericsson.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

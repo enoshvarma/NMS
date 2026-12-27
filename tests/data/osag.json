@@ -14,7 +14,7 @@
                     "os": "osag",
                     "type": "firewall",
                     "serial": null,
-                    "icon": "osag.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

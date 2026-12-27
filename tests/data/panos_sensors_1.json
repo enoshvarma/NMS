@@ -14,7 +14,7 @@
                     "os": "panos",
                     "type": "firewall",
                     "serial": null,
-                    "icon": "panos.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

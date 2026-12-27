@@ -14,7 +14,7 @@
                     "os": "opengear",
                     "type": "management",
                     "serial": "12345678954321",
-                    "icon": "opengear.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

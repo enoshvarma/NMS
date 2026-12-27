@@ -14,7 +14,7 @@
                     "os": "netapp",
                     "type": "storage",
                     "serial": null,
-                    "icon": "netapp.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

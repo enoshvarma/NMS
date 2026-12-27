@@ -14,7 +14,7 @@
                     "os": "ocnos",
                     "type": "network",
                     "serial": "SERIALNO",
-                    "icon": "ipinfusion.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

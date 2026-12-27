@@ -14,7 +14,7 @@
                     "os": "ibmtl",
                     "type": "storage",
                     "serial": "<FRAME SERIAL NUMBER>",
-                    "icon": "ibmos.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

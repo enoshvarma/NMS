@@ -63,7 +63,7 @@ class DeviceController extends SelectController
         // list devices the user does not have access to
         if ($request->input('access') == 'inverted' && $user_id && $request->user()->can('viewAll', Device::class)) {
             return Device::query()
-                ->select(['device_id', 'hostname', 'sysName', 'display', 'icon'])
+                ->select(['device_id', 'hostname', 'sysName', 'display', 'type', 'os'])
                 ->whereNotIn('device_id', function ($query) use ($user_id): void {
                     $query->select('device_id')
                         ->from('devices_perms')
@@ -74,7 +74,7 @@ class DeviceController extends SelectController
 
         return Device::hasAccess($request->user())
             ->when($request->input('exclude'), fn ($query, $exclude) => $query->where('device_id', '!=', $exclude))
-            ->select(['device_id', 'hostname', 'sysName', 'display', 'icon'])
+            ->select(['device_id', 'hostname', 'sysName', 'display', 'type', 'os'])
             ->orderBy('hostname');
     }
 

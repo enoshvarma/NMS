@@ -1312,7 +1312,7 @@
                     "os": "fusion",
                     "type": "network",
                     "serial": "XX00000001",
-                    "icon": "ignitenet.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

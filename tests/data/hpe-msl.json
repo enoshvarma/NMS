@@ -14,7 +14,7 @@
                     "os": "hpe-msl",
                     "type": "storage",
                     "serial": null,
-                    "icon": "hpe.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

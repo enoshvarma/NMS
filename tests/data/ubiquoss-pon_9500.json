@@ -14,7 +14,7 @@
                     "os": "ubiquoss-pon",
                     "type": "network",
                     "serial": "U34M16450002",
-                    "icon": "generic.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

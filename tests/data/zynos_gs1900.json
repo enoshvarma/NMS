@@ -31,7 +31,7 @@
                     "os": "zynos",
                     "type": "network",
                     "serial": null,
-                    "icon": "zyxel.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

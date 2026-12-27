@@ -14,7 +14,7 @@
                     "os": "junos",
                     "type": "network",
                     "serial": "F8223",
-                    "icon": "junos.png"
+                    "icon": "router.svg"
                 }
             ]
         },

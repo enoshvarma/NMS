@@ -14,7 +14,7 @@
                     "os": "toshiba-tec",
                     "type": "printer",
                     "serial": "0000S000000",
-                    "icon": "toshiba.svg"
+                    "icon": "printer.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "arubaos-cx",
                     "type": "network",
                     "serial": "SG05XXXXXX",
-                    "icon": "aruba.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

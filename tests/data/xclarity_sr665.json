@@ -14,7 +14,7 @@
                     "os": "xclarity",
                     "type": "management",
                     "serial": "<private>",
-                    "icon": "lenovo.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

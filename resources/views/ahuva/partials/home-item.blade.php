@@ -3,13 +3,17 @@
     // share of the page width, for the 6-column tablet layout
     $frac = $parentFrac * min($span, $parentCols) / $parentCols;
     $span6 = max(2, min(6, (int) round($frac * 6)));
+    // small number cards side by side: the longest word in their titles decides how narrow a card may get
+    $tileWord = empty($item['columns']) ? 0 : collect($item['items'])
+        ->flatMap(fn ($child) => preg_split('/\s+/u', __('ahuva.home.titles.' . ($child['title'] ?? ''))))
+        ->max(fn ($word) => mb_strlen($word));
 @endphp
 @if(! empty($item['group']))
     <div class="ah-group{{ ! empty($item['title']) ? ' ah-card' : '' }}" style="--span: {{ $span }}; --s6: {{ $span6 }}; --cols: {{ (int) ($item['columns'] ?? $span) }}" data-group="{{ $id }}" @if(! empty($item['tabs'])) data-tabs="1" @endif>
         @if(! empty($item['title']))
             <header class="ah-card-head"><h2 class="aw-title">{{ __('ahuva.home.titles.' . $item['title']) }}</h2></header>
         @endif
-        <div class="ah-grid" style="--cols: {{ (int) ($item['columns'] ?? $span) }}">
+        <div class="ah-grid{{ $tileWord ? ' ah-tiles' : '' }}" style="--cols: {{ (int) ($item['columns'] ?? $span) }}@if($tileWord); --tile-word: {{ $tileWord }}@endif">
             @foreach($item['items'] as $j => $child)
                 @include('ahuva.partials.home-item', ['item' => $child, 'id' => $id . '-' . $j, 'parentCols' => (int) ($item['columns'] ?? $span), 'parentFrac' => $frac])
             @endforeach

@@ -14,7 +14,7 @@
                     "os": "supermicro-bmc",
                     "type": "management",
                     "serial": "S01234567890123",
-                    "icon": "supermicro.png"
+                    "icon": "server.svg"
                 }
             ]
         },

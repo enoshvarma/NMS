@@ -14,7 +14,7 @@
                     "os": "netscaler",
                     "type": "loadbalancer",
                     "serial": "7FK7FCV4FH",
-                    "icon": "citrix.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

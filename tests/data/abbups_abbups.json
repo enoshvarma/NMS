@@ -14,7 +14,7 @@
                     "os": "abbups",
                     "type": "power",
                     "serial": null,
-                    "icon": "abb.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

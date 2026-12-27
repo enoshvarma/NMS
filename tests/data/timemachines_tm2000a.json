@@ -14,7 +14,7 @@
                     "os": "timemachines",
                     "type": "timing",
                     "serial": null,
-                    "icon": "timemachines.png"
+                    "icon": "device.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "hyperion",
                     "type": "network",
                     "serial": null,
-                    "icon": "bitstream.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "adva-alm",
                     "type": "network",
                     "serial": "AA00000000000",
-                    "icon": "adtran.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

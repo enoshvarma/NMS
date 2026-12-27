@@ -12466,7 +12466,7 @@
                     "os": "procurve",
                     "type": "network",
                     "serial": null,
-                    "icon": "hpe.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

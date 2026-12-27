@@ -14,7 +14,7 @@
                     "os": "ucos",
                     "type": "voice",
                     "serial": null,
-                    "icon": "cisco.svg"
+                    "icon": "ip-phone.svg"
                 }
             ]
         },

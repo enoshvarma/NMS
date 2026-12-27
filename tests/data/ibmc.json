@@ -14,7 +14,7 @@
                     "os": "ibmc",
                     "type": "management",
                     "serial": "SerialNumber",
-                    "icon": "huawei.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "packetpower-eg",
                     "type": "network",
                     "serial": null,
-                    "icon": "packetpower.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

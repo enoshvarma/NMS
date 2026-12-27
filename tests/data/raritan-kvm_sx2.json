@@ -14,7 +14,7 @@
                     "os": "raritan-kvm",
                     "type": "management",
                     "serial": "SN000000000000",
-                    "icon": "raritan.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

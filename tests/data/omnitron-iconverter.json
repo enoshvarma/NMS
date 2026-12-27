@@ -14,7 +14,7 @@
                     "os": "omnitron-iconverter",
                     "type": "network",
                     "serial": "00000000",
-                    "icon": "omnitron.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

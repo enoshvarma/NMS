@@ -1940,7 +1940,7 @@
                     "os": "cimc",
                     "type": "management",
                     "serial": "FCH2126720R",
-                    "icon": "cisco.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

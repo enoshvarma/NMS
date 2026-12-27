@@ -14,7 +14,7 @@
                     "os": "eaton-mgeups",
                     "type": "power",
                     "serial": null,
-                    "icon": "eaton.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

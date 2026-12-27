@@ -81,7 +81,7 @@
                     "os": "f5",
                     "type": "loadbalancer",
                     "serial": null,
-                    "icon": "f5.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

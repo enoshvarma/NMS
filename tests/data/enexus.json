@@ -14,7 +14,7 @@
                     "os": "enexus",
                     "type": "power",
                     "serial": "<private>",
-                    "icon": "eltek.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

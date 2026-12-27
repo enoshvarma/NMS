@@ -14,7 +14,7 @@
                     "os": "gam",
                     "type": "network",
                     "serial": "01234567",
-                    "icon": "positron-access.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

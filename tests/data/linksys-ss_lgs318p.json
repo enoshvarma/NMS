@@ -14,7 +14,7 @@
                     "os": "linksys-ss",
                     "type": "network",
                     "serial": "14A10C95808734",
-                    "icon": "linksys.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

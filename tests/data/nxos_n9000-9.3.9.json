@@ -14,7 +14,7 @@
                     "os": "nxos",
                     "type": "network",
                     "serial": null,
-                    "icon": "cisco.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

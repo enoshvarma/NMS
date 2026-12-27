@@ -14,7 +14,7 @@
                     "os": "apc-inrow",
                     "type": "environment",
                     "serial": null,
-                    "icon": "apc.svg"
+                    "icon": "temperature.svg"
                 }
             ]
         },

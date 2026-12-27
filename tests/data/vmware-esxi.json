@@ -14,7 +14,7 @@
                     "os": "vmware-esxi",
                     "type": "server",
                     "serial": "CZ162913BZ",
-                    "icon": "vmware.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

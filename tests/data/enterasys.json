@@ -31,7 +31,7 @@
                     "os": "enterasys",
                     "type": "network",
                     "serial": null,
-                    "icon": "enterasys.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

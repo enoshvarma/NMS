@@ -14,7 +14,7 @@
                     "os": "bluecatnetworks",
                     "type": "network",
                     "serial": "Unknown",
-                    "icon": "bcn.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

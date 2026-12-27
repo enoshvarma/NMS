@@ -14,7 +14,7 @@
                     "os": "loop-telecom",
                     "type": "network",
                     "serial": "190",
-                    "icon": "loop-telecom.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

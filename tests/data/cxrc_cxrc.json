@@ -14,7 +14,7 @@
                     "os": "cxrc",
                     "type": "power",
                     "serial": null,
-                    "icon": "alpha.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

@@ -31,7 +31,7 @@
                     "os": "dnos",
                     "type": "network",
                     "serial": null,
-                    "icon": "dell.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

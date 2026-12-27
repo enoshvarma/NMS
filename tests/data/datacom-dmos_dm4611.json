@@ -1624,7 +1624,7 @@
                     "os": "datacom-dmos",
                     "type": "network",
                     "serial": null,
-                    "icon": "datacom.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

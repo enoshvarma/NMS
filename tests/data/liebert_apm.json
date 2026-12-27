@@ -737,7 +737,7 @@
                     "os": "liebert",
                     "type": "power",
                     "serial": null,
-                    "icon": "vertiv.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

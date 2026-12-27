@@ -14,7 +14,7 @@
                     "os": "hwg-poseidon",
                     "type": "environment",
                     "serial": null,
-                    "icon": "hwg-poseidon.png"
+                    "icon": "temperature.svg"
                 }
             ]
         },

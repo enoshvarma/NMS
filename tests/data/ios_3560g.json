@@ -312,7 +312,7 @@
                     "os": "ios",
                     "type": "network",
                     "serial": "FOC1426Y2AY",
-                    "icon": "cisco.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "ibmtl",
                     "type": "storage",
                     "serial": "TLSERIAL1",
-                    "icon": "ibmos.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

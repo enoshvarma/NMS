@@ -14,7 +14,7 @@
                     "os": "fibrolan-falcon",
                     "type": "network",
                     "serial": null,
-                    "icon": "fibrolan.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

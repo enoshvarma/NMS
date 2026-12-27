@@ -14,7 +14,7 @@
                     "os": "openwrt",
                     "type": "network",
                     "serial": null,
-                    "icon": "openwrt.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

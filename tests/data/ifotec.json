@@ -14,7 +14,7 @@
                     "os": "ifotec",
                     "type": "network",
                     "serial": null,
-                    "icon": "ifotec.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

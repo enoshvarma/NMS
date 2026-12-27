@@ -14,7 +14,7 @@
                     "os": "recoveryos",
                     "type": "server",
                     "serial": null,
-                    "icon": "unitrends.png"
+                    "icon": "server.svg"
                 }
             ]
         },

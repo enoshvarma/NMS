@@ -14,7 +14,7 @@
                     "os": "snr-erd",
                     "type": "network",
                     "serial": null,
-                    "icon": "snr.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

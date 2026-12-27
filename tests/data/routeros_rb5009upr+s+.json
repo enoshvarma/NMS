@@ -14,7 +14,7 @@
                     "os": "routeros",
                     "type": "network",
                     "serial": "HK30AGNZ88H",
-                    "icon": "mikrotik.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

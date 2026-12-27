@@ -14,7 +14,7 @@
                     "os": "datadomain",
                     "type": "storage",
                     "serial": null,
-                    "icon": "emc.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

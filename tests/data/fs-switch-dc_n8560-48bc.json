@@ -14,7 +14,7 @@
                     "os": "fs-switch-dc",
                     "type": "network",
                     "serial": null,
-                    "icon": "fs.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

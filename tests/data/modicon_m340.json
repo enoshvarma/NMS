@@ -14,7 +14,7 @@
                     "os": "modicon",
                     "type": "iot",
                     "serial": null,
-                    "icon": "schneider.svg"
+                    "icon": "building.svg"
                 }
             ]
         },

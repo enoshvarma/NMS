@@ -14,7 +14,7 @@
                     "os": "ciscosb",
                     "type": "network",
                     "serial": "FOC2506LLVF",
-                    "icon": "cisco.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

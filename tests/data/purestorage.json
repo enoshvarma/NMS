@@ -14,7 +14,7 @@
                     "os": "purestorage",
                     "type": "storage",
                     "serial": null,
-                    "icon": "purestorage.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

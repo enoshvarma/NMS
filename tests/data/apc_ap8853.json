@@ -332,7 +332,7 @@
                     "os": "apc",
                     "type": "power",
                     "serial": null,
-                    "icon": "apc.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

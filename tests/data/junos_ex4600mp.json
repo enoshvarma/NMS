@@ -14,7 +14,7 @@
                     "os": "junos",
                     "type": "network",
                     "serial": "XR0123456789",
-                    "icon": "junos.png"
+                    "icon": "router.svg"
                 }
             ]
         },

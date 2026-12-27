@@ -14,7 +14,7 @@
                     "os": "ionodes",
                     "type": "surveillance",
                     "serial": null,
-                    "icon": "ionodes.png"
+                    "icon": "camera.svg"
                 }
             ]
         },

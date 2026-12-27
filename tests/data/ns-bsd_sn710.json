@@ -14,7 +14,7 @@
                     "os": "ns-bsd",
                     "type": "firewall",
                     "serial": "SN710A2XXXXXXXX",
-                    "icon": "stormshield.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

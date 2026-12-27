@@ -14,7 +14,7 @@
                     "os": "fortiap",
                     "type": "wireless",
                     "serial": "FP831FTF00000000",
-                    "icon": "fortinet.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

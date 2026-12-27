@@ -14,7 +14,7 @@
                     "os": "wiseway",
                     "type": "power",
                     "serial": null,
-                    "icon": "wiseway.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

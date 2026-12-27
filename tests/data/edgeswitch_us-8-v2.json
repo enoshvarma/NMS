@@ -14,7 +14,7 @@
                     "os": "edgeswitch",
                     "type": "network",
                     "serial": "f09fc2c7acf2",
-                    "icon": "ubiquiti.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

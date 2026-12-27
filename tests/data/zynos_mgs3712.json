@@ -14,7 +14,7 @@
                     "os": "zynos",
                     "type": "network",
                     "serial": "S100Z16017355",
-                    "icon": "zyxel.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

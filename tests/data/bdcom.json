@@ -14,7 +14,7 @@
                     "os": "bdcom",
                     "type": "network",
                     "serial": "00321000156",
-                    "icon": "bdcom.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

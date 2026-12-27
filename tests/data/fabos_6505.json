@@ -14,7 +14,7 @@
                     "os": "fabos",
                     "type": "network",
                     "serial": "CCD0000X000",
-                    "icon": "brocade.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

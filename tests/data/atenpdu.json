@@ -14,7 +14,7 @@
                     "os": "atenpdu",
                     "type": "power",
                     "serial": null,
-                    "icon": "aten.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

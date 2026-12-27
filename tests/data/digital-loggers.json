@@ -14,7 +14,7 @@
                     "os": "digital-loggers",
                     "type": "power",
                     "serial": null,
-                    "icon": "digital-loggers.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "hpe-mapdu",
                     "type": "power",
                     "serial": "3C87241397",
-                    "icon": "hpe.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

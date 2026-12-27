@@ -14,7 +14,7 @@
                     "os": "zywall",
                     "type": "firewall",
                     "serial": null,
-                    "icon": "zyxel.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

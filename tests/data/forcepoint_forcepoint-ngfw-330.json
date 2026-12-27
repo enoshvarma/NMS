@@ -14,7 +14,7 @@
                     "os": "forcepoint",
                     "type": "firewall",
                     "serial": "aaaaaaaaaa-bbbbbbbbbb",
-                    "icon": "forcepoint.png"
+                    "icon": "firewall.svg"
                 }
             ]
         },

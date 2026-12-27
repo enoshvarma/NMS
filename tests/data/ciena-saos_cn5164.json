@@ -14,7 +14,7 @@
                     "os": "ciena-saos",
                     "type": "network",
                     "serial": null,
-                    "icon": "ciena.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

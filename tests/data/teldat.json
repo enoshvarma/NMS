@@ -14,7 +14,7 @@
                     "os": "teldat",
                     "type": "network",
                     "serial": "819/01144",
-                    "icon": "teldat.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

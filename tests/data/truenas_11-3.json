@@ -14,7 +14,7 @@
                     "os": "truenas",
                     "type": "storage",
                     "serial": null,
-                    "icon": "truenas.png"
+                    "icon": "storage.svg"
                 }
             ]
         },

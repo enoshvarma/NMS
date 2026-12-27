@@ -14,7 +14,7 @@
                     "os": "mts-com",
                     "type": "power",
                     "serial": null,
-                    "icon": "majorpower.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

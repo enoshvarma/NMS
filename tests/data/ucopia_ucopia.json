@@ -14,7 +14,7 @@
                     "os": "ucopia",
                     "type": "network",
                     "serial": null,
-                    "icon": "ucopia.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "supervyse-openbmc",
                     "type": "management",
                     "serial": null,
-                    "icon": "supervyse-openbmc.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "altalabs-ap",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "altalabs.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

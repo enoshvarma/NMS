@@ -14,7 +14,7 @@
                     "os": "freshtomato",
                     "type": "network",
                     "serial": null,
-                    "icon": "tomato.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

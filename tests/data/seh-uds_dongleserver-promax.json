@@ -14,7 +14,7 @@
                     "os": "seh-uds",
                     "type": "management",
                     "serial": "00000000000000",
-                    "icon": "seh.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

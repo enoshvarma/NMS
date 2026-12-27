@@ -14,7 +14,7 @@
                     "os": "jetstream",
                     "type": "network",
                     "serial": "222C014000151",
-                    "icon": "tplink.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

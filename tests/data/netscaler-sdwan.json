@@ -14,7 +14,7 @@
                     "os": "netscaler-sdwan",
                     "type": "network",
                     "serial": "FXPA6CSPG9",
-                    "icon": "citrix.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

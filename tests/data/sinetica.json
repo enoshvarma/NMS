@@ -14,7 +14,7 @@
                     "os": "sinetica",
                     "type": "power",
                     "serial": null,
-                    "icon": "mitsubishi.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

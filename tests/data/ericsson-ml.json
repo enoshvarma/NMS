@@ -14,7 +14,7 @@
                     "os": "ericsson-ml",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "ericsson.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

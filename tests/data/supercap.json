@@ -14,7 +14,7 @@
                     "os": "supercap",
                     "type": "power",
                     "serial": null,
-                    "icon": "supercap.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

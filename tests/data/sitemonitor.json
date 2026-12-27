@@ -14,7 +14,7 @@
                     "os": "sitemonitor",
                     "type": "environment",
                     "serial": null,
-                    "icon": "packetflux.png"
+                    "icon": "temperature.svg"
                 }
             ]
         },

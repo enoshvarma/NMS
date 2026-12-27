@@ -14,7 +14,7 @@
                     "os": "bison",
                     "type": "network",
                     "serial": null,
-                    "icon": "bison.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "zyxelusg",
                     "type": "firewall",
                     "serial": "S222L03100069",
-                    "icon": "zyxel.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

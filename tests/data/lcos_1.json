@@ -14,7 +14,7 @@
                     "os": "lcos",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "lancom.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

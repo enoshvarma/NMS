@@ -14,7 +14,7 @@
                     "os": "fs-switch",
                     "type": "network",
                     "serial": "CG1903190122N0085",
-                    "icon": "fs.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

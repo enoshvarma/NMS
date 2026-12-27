@@ -14,7 +14,7 @@
                     "os": "procera",
                     "type": "network",
                     "serial": "000ABCD0123",
-                    "icon": "procera.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

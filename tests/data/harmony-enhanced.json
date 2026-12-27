@@ -14,7 +14,7 @@
                     "os": "harmony-enhanced",
                     "type": "wireless",
                     "serial": "<private>",
-                    "icon": "dragonwave.png"
+                    "icon": "access-point.svg"
                 }
             ]
         },

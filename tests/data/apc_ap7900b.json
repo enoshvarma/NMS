@@ -14,7 +14,7 @@
                     "os": "apc",
                     "type": "power",
                     "serial": "ZA1732000177",
-                    "icon": "apc.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

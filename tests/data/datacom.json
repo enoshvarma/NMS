@@ -31,7 +31,7 @@
                     "os": "datacom",
                     "type": "network",
                     "serial": "5082094",
-                    "icon": "datacom.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

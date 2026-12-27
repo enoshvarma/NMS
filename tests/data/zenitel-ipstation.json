@@ -14,7 +14,7 @@
                     "os": "zenitel-ipstation",
                     "type": "voice",
                     "serial": null,
-                    "icon": "zenitel.svg"
+                    "icon": "ip-phone.svg"
                 }
             ]
         },

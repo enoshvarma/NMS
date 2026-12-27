@@ -14,7 +14,7 @@
                     "os": "ftd",
                     "type": "firewall",
                     "serial": "DCH2804W700",
-                    "icon": "cisco.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

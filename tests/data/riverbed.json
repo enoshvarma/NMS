@@ -31,7 +31,7 @@
                     "os": "riverbed",
                     "type": "network",
                     "serial": null,
-                    "icon": "riverbed.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

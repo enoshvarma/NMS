@@ -14,7 +14,7 @@
                     "os": "iosxr",
                     "type": "network",
                     "serial": null,
-                    "icon": "cisco.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

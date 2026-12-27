@@ -14,7 +14,7 @@
                     "os": "fortiauthenticator",
                     "type": "firewall",
                     "serial": "FAC-VM0A12345678",
-                    "icon": "fortinet.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

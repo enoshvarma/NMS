@@ -14,7 +14,7 @@
                     "os": "apc",
                     "type": "power",
                     "serial": "FFFFFFFFFFFF",
-                    "icon": "apc.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "boschcpp",
                     "type": "surveillance",
                     "serial": "044810367312100045",
-                    "icon": "bosch.svg"
+                    "icon": "camera.svg"
                 }
             ]
         },

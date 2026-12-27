@@ -14,7 +14,7 @@
                     "os": "sensatronics-ittm",
                     "type": "environment",
                     "serial": null,
-                    "icon": "sensatronics.png"
+                    "icon": "temperature.svg"
                 }
             ]
         },

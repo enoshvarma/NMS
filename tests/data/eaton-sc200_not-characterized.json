@@ -14,7 +14,7 @@
                     "os": "eaton-sc200",
                     "type": "power",
                     "serial": "System:900000001 Product:900000002",
-                    "icon": "eaton.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

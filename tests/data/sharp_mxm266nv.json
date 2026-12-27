@@ -14,7 +14,7 @@
                     "os": "sharp",
                     "type": "printer",
                     "serial": "0505571100",
-                    "icon": "sharp.png"
+                    "icon": "printer.svg"
                 }
             ]
         },

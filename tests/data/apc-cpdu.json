@@ -14,7 +14,7 @@
                     "os": "apc-cpdu",
                     "type": "power",
                     "serial": "5A1234Y56789",
-                    "icon": "apc.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "moxa-etherdevice",
                     "type": "network",
                     "serial": "TAGJD1042301",
-                    "icon": "moxa.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -4314,7 +4314,7 @@
                     "os": "iqnos",
                     "type": "optical",
                     "serial": null,
-                    "icon": "infinera.png"
+                    "icon": "fibre.svg"
                 }
             ]
         },

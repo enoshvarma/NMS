@@ -14,7 +14,7 @@
                     "os": "vutlan",
                     "type": "environment",
                     "serial": null,
-                    "icon": "vutlan.png"
+                    "icon": "temperature.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "ict-swi",
                     "type": "power",
                     "serial": null,
-                    "icon": "ict.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "panduit",
                     "type": "power",
                     "serial": "CN187D6053",
-                    "icon": "panduit.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

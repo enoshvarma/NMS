@@ -14,7 +14,7 @@
                     "os": "fortiswitch",
                     "type": "network",
                     "serial": "S424EITF23002071",
-                    "icon": "fortinet.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

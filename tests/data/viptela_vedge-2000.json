@@ -14,7 +14,7 @@
                     "os": "viptela",
                     "type": "network",
                     "serial": "26OE130224003KM",
-                    "icon": "cisco.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

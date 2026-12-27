@@ -41,25 +41,10 @@ sysObjectID: $full_sysObjectID
 
         if (! Str::contains($continue, 'y', ignoreCase: true)) {
             $descr = get_user_input('Enter the description for this OS, i.e Cisco IOS:');
-            $icon = get_user_input('Enter the logo to use, this can be the name of an existing one (i.e: cisco) or the url to retrieve one:');
-
-            if (filter_var($icon, FILTER_VALIDATE_URL)) {
-                $icon_data = file_get_contents($icon);
-                file_put_contents(LibrenmsConfig::get('temp_dir') . "/{$options['o']}", $icon_data);
-                $file_info = mime_content_type(LibrenmsConfig::get('temp_dir') . "/{$options['o']}");
-                if ($file_info === 'image/png') {
-                    $ext = '.png';
-                } elseif ($file_info === 'image/svg+xml') {
-                    $ext = '.svg';
-                }
-                rename(LibrenmsConfig::get('temp_dir') . "/{$options['o']}", LibrenmsConfig::get('install_dir') . "/html/images/os/$vendor$ext");
-                $icon = $vendor;
-            }
 
             $disco = "os: {$options['o']}
 text: '$descr'
 type: $type
-icon: $icon
 group: $vendor
 over:
     - { graph: device_bits, text: 'Device Traffic' }

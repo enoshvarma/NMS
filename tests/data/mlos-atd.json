@@ -14,7 +14,7 @@
                     "os": "mlos-atd",
                     "type": "security",
                     "serial": null,
-                    "icon": "trellix.svg"
+                    "icon": "security.svg"
                 }
             ]
         },

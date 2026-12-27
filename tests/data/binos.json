@@ -31,7 +31,7 @@
                     "os": "binos",
                     "type": "network",
                     "serial": null,
-                    "icon": "telco-systems.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

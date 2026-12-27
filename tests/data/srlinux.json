@@ -14,7 +14,7 @@
                     "os": "srlinux",
                     "type": "network",
                     "serial": "SERIAL",
-                    "icon": "nokia.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

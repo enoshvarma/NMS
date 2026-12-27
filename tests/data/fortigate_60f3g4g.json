@@ -14,7 +14,7 @@
                     "os": "fortigate",
                     "type": "firewall",
                     "serial": "FR60Fxxxxxxxxxxx",
-                    "icon": "fortinet.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

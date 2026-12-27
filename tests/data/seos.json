@@ -31,7 +31,7 @@
                     "os": "seos",
                     "type": "network",
                     "serial": null,
-                    "icon": "ericsson.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

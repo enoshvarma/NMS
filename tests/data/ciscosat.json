@@ -14,7 +14,7 @@
                     "os": "ciscosat",
                     "type": "network",
                     "serial": "<private>",
-                    "icon": "cisco.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

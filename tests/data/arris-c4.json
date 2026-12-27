@@ -14,7 +14,7 @@
                     "os": "arris-c4",
                     "type": "network",
                     "serial": null,
-                    "icon": "arris.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

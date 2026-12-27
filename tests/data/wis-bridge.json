@@ -14,7 +14,7 @@
                     "os": "wis-bridge",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "wis.png"
+                    "icon": "access-point.svg"
                 }
             ]
         },

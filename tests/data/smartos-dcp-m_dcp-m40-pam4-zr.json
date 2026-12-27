@@ -14,7 +14,7 @@
                     "os": "smartos-dcp-m",
                     "type": "optical",
                     "serial": "S2145DCPM2252",
-                    "icon": "smartoptics.png"
+                    "icon": "fibre.svg"
                 }
             ]
         },

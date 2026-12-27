@@ -14,7 +14,7 @@
                     "os": "pcoweb",
                     "type": "environment",
                     "serial": null,
-                    "icon": "carel.png"
+                    "icon": "temperature.svg"
                 }
             ]
         },

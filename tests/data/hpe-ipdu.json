@@ -14,7 +14,7 @@
                     "os": "hpe-ipdu",
                     "type": "power",
                     "serial": null,
-                    "icon": "hpe.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "linux",
                     "type": "server",
                     "serial": null,
-                    "icon": "raspbian.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

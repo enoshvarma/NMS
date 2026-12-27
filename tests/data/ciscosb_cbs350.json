@@ -14,7 +14,7 @@
                     "os": "ciscosb",
                     "type": "network",
                     "serial": "FOC2433L650",
-                    "icon": "cisco.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

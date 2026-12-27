@@ -14,7 +14,7 @@
                     "os": "zywall",
                     "type": "firewall",
                     "serial": "S152L18350215",
-                    "icon": "zyxel.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

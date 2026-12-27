@@ -14,7 +14,7 @@
                     "os": "drac",
                     "type": "management",
                     "serial": "8WM8ST3",
-                    "icon": "dell.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

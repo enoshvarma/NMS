@@ -14,7 +14,7 @@
                     "os": "fortivoice",
                     "type": "firewall",
                     "serial": "FO500FT919000082",
-                    "icon": "fortinet.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

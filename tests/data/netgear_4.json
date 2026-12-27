@@ -14,7 +14,7 @@
                     "os": "netgear",
                     "type": "network",
                     "serial": "AB123456790",
-                    "icon": "netgear.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

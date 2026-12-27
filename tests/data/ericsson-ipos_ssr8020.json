@@ -14,7 +14,7 @@
                     "os": "ericsson-ipos",
                     "type": "network",
                     "serial": "DH80092734",
-                    "icon": "ericsson.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

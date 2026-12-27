@@ -14,7 +14,7 @@
                     "os": "junos",
                     "type": "network",
                     "serial": "VM600B272BD3",
-                    "icon": "junos.png"
+                    "icon": "router.svg"
                 }
             ]
         },

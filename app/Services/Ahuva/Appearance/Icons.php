@@ -2,6 +2,7 @@
 
 namespace App\Services\Ahuva\Appearance;
 
+use App\Services\Ahuva\Fingerprint\DeviceType;
 use Illuminate\Support\Facades\Cache;
 
 /**
@@ -24,6 +25,7 @@ class Icons
         'camera' => 'camera', 'nvr' => 'video-recorder', 'collaboration' => 'ip-phone', 'ip phone' => 'ip-phone', 'phone' => 'ip-phone',
         'pbx' => 'ip-pbx', 'mobile' => 'mobile', 'tablet' => 'mobile', 'tv' => 'signage', 'display' => 'signage',
         'iot' => 'building', 'building' => 'building',
+        'management' => 'server', 'optical' => 'fibre', 'voice' => 'ip-phone', 'audiovisual' => 'signage', 'surveillance' => 'camera',
         // end device and topology types (App\Services\Ahuva\Fingerprint\DeviceType)
         'wireless-ap' => 'access-point', 'computer-windows' => 'computer', 'computer-mac' => 'computer', 'computer-linux' => 'computer',
         'media' => 'signage', 'subnet' => 'cloud', 'unknown' => 'device',
@@ -56,6 +58,24 @@ class Icons
         $type = strtolower(trim((string) $type));
 
         return self::TYPES[$type] ?? (self::has($type) ? $type : 'device');
+    }
+
+    /** meaning for a monitored device: its type, and the OS to tell routers and firewalls from switches */
+    public static function forDevice(?string $type, ?string $os = null): string
+    {
+        if (strtolower((string) $type) === 'network') {
+            return self::forType(DeviceType::fromMonitoredDevice($type, $os)->value);
+        }
+
+        return self::forType($type);
+    }
+
+    /** picture of a meaning for places that need an image file (maps, search, lists), below html/ */
+    public static function image(string $meaning): string
+    {
+        $file = "images/ahuva/devices/$meaning.svg";
+
+        return is_file(public_path($file)) ? $file : 'images/ahuva/devices/device.svg';
     }
 
     /** [tabler symbol id, font awesome class] */

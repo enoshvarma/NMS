@@ -14,7 +14,7 @@
                     "os": "cumulus",
                     "type": "network",
                     "serial": null,
-                    "icon": "cumulus.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "iosxr",
                     "type": "network",
                     "serial": "FOC2533NSBJ",
-                    "icon": "cisco.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

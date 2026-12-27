@@ -14,7 +14,7 @@
                     "os": "geist-watchdog",
                     "type": "environment",
                     "serial": null,
-                    "icon": "geist.png"
+                    "icon": "temperature.svg"
                 }
             ]
         },

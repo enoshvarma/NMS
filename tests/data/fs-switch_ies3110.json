@@ -14,7 +14,7 @@
                     "os": "fs-switch",
                     "type": "network",
                     "serial": null,
-                    "icon": "fs.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

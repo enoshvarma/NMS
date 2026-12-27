@@ -14,7 +14,7 @@
                     "os": "ciscowap",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "cisco.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

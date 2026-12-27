@@ -14,7 +14,7 @@
                     "os": "aloha",
                     "type": "loadbalancer",
                     "serial": "0010F33B9A2B",
-                    "icon": "haproxy.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "dahua-nvr",
                     "type": "surveillance",
                     "serial": "2M00D2APAZTL62J",
-                    "icon": "dahua.png"
+                    "icon": "camera.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "rs",
                     "type": "network",
                     "serial": "000000",
-                    "icon": "rs.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

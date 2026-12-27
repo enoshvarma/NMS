@@ -14,7 +14,7 @@
                     "os": "gude-esb",
                     "type": "environment",
                     "serial": null,
-                    "icon": "gude.png"
+                    "icon": "temperature.svg"
                 }
             ]
         },

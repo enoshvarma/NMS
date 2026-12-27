@@ -14,7 +14,7 @@
                     "os": "cetpower",
                     "type": "power",
                     "serial": null,
-                    "icon": "cet.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

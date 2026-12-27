@@ -14,7 +14,7 @@
                     "os": "ihse-draco",
                     "type": "management",
                     "serial": null,
-                    "icon": "ihse-draco.png"
+                    "icon": "server.svg"
                 }
             ]
         },

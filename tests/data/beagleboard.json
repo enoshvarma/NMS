@@ -14,7 +14,7 @@
                     "os": "beagleboard",
                     "type": "server",
                     "serial": null,
-                    "icon": "beagleboard.png"
+                    "icon": "server.svg"
                 }
             ]
         },

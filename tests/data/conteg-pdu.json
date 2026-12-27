@@ -14,7 +14,7 @@
                     "os": "conteg-pdu",
                     "type": "power",
                     "serial": null,
-                    "icon": "conteg.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "comware",
                     "type": "network",
                     "serial": "",
-                    "icon": "hpe.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },
@@ -32,7 +32,7 @@
                     "os": "comware",
                     "type": "network",
                     "serial": null,
-                    "icon": "hpe.svg"
+                    "icon": "switch.svg"
                 }
             ]
         }

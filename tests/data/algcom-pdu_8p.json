@@ -14,7 +14,7 @@
                     "os": "algcom-pdu",
                     "type": "power",
                     "serial": null,
-                    "icon": "algcom.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

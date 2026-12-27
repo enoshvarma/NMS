@@ -14,7 +14,7 @@
                     "os": "phybridge-flex",
                     "type": "network",
                     "serial": null,
-                    "icon": "phybridge.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

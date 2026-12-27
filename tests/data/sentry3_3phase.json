@@ -14,7 +14,7 @@
                     "os": "sentry3",
                     "type": "power",
                     "serial": "KAXV1234567",
-                    "icon": "servertech.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

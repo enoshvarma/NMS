@@ -14,7 +14,7 @@
                     "os": "cyberpower",
                     "type": "power",
                     "serial": "123456789",
-                    "icon": "cyberpower.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

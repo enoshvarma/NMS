@@ -14,7 +14,7 @@
                     "os": "ionos",
                     "type": "network",
                     "serial": null,
-                    "icon": "sagemcom.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

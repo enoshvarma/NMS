@@ -14,7 +14,7 @@
                     "os": "ascom",
                     "type": "network",
                     "serial": null,
-                    "icon": "ascom.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

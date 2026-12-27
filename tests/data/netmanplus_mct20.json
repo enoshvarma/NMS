@@ -14,7 +14,7 @@
                     "os": "netmanplus",
                     "type": "power",
                     "serial": null,
-                    "icon": "riello.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

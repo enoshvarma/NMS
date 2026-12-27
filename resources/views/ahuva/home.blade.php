@@ -20,7 +20,7 @@
 @endsection
 
 @push('styles')
-    <link href="{{ asset('css/ahuva-widgets.css?ver=3') }}" rel="stylesheet">
+    <link href="{{ asset('css/ahuva-widgets.css?ver=4') }}" rel="stylesheet">
 @endpush
 
 @push('scripts')

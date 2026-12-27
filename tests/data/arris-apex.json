@@ -14,7 +14,7 @@
                     "os": "arris-apex",
                     "type": "network",
                     "serial": "<private>",
-                    "icon": "arris.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

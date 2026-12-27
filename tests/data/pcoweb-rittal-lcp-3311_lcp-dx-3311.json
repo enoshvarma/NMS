@@ -14,7 +14,7 @@
                     "os": "pcoweb-rittal-lcp-3311",
                     "type": "environment",
                     "serial": null,
-                    "icon": "rittal.svg"
+                    "icon": "temperature.svg"
                 }
             ]
         },

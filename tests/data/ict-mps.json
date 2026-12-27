@@ -14,7 +14,7 @@
                     "os": "ict-mps",
                     "type": "power",
                     "serial": null,
-                    "icon": "ict.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

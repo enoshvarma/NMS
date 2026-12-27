@@ -46477,7 +46477,7 @@
                     "os": "comware",
                     "type": "network",
                     "serial": "DM20F3000F",
-                    "icon": "hpe.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

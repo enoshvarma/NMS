@@ -14,7 +14,7 @@
                     "os": "opengear-lighthouse",
                     "type": "management",
                     "serial": null,
-                    "icon": "opengear.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

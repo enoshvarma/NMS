@@ -31,7 +31,7 @@
                     "os": "junose",
                     "type": "network",
                     "serial": null,
-                    "icon": "junos.png"
+                    "icon": "router.svg"
                 }
             ]
         },

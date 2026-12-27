@@ -14,7 +14,7 @@
                     "os": "advantech",
                     "type": "network",
                     "serial": null,
-                    "icon": "advantech.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

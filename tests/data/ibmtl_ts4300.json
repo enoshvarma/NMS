@@ -14,7 +14,7 @@
                     "os": "ibmtl",
                     "type": "storage",
                     "serial": "3555L3A7800ABM",
-                    "icon": "ibmos.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

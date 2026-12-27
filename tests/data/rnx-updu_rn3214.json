@@ -14,7 +14,7 @@
                     "os": "rnx-updu",
                     "type": "power",
                     "serial": "100124",
-                    "icon": "riedo.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

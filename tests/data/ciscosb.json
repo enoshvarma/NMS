@@ -31,7 +31,7 @@
                     "os": "ciscosb",
                     "type": "network",
                     "serial": "CCQ22111GBS",
-                    "icon": "cisco.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

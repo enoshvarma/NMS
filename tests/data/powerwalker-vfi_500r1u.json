@@ -14,7 +14,7 @@
                     "os": "powerwalker-vfi",
                     "type": "power",
                     "serial": null,
-                    "icon": "powerwalker.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "grandstream-gxw",
                     "type": "voice",
                     "serial": "96110321324B",
-                    "icon": "grandstream.png"
+                    "icon": "ip-phone.svg"
                 }
             ]
         },

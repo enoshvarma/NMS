@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
+use App\Services\Ahuva\Appearance\Icons;
 use Illuminate\Support\Str;
 use LibreNMS\Cache\DeviceMaintenanceCache;
 use LibreNMS\Enum\DeviceStatus;
@@ -32,7 +33,6 @@ use LibreNMS\Polling\ModuleStatus;
 use LibreNMS\Util\IP;
 use LibreNMS\Util\Rewrite;
 use LibreNMS\Util\Time;
-use LibreNMS\Util\Url;
 
 /**
  * @property-read int|null $ports_count
@@ -356,21 +356,7 @@ class Device extends BaseModel
 
     public function logo(): string
     {
-        $base_name = pathinfo($this->icon, PATHINFO_FILENAME);
-        $options = [
-            "images/logos/$base_name.svg",
-            "images/logos/$base_name.png",
-            "images/os/$base_name.svg",
-            "images/os/$base_name.png",
-        ];
-
-        foreach ($options as $file) {
-            if (is_file(public_path() . "/$file")) {
-                return asset($file);
-            }
-        }
-
-        return asset('images/os/generic.svg');
+        return asset($this->icon);
     }
 
     /**
@@ -525,11 +511,18 @@ class Device extends BaseModel
         }
     }
 
+    /** what the device is (router, switch, firewall, ...), the name of its icon */
+    public function iconMeaning(): string
+    {
+        return Icons::forDevice($this->attributes['type'] ?? null, $this->attributes['os'] ?? null);
+    }
+
     // ---- Accessors/Mutators ----
 
     public function getIconAttribute($icon): string
     {
-        return Str::start(Url::findOsImage($this->os, $this->features, $icon), 'images/os/');
+        // drawn by device type; the stored value only holds the file name for the API
+        return Icons::image($this->iconMeaning());
     }
 
     public function getIpAttribute($ip): ?string

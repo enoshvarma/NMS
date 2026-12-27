@@ -14,7 +14,7 @@
                     "os": "trendnet",
                     "type": "network",
                     "serial": null,
-                    "icon": "trendnet.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

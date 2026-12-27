@@ -14,7 +14,7 @@
                     "os": "teracom",
                     "type": "environment",
                     "serial": null,
-                    "icon": "teracom.png"
+                    "icon": "temperature.svg"
                 }
             ]
         },

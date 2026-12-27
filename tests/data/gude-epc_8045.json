@@ -14,7 +14,7 @@
                     "os": "gude-epc",
                     "type": "power",
                     "serial": null,
-                    "icon": "gude.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

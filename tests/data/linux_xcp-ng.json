@@ -14,7 +14,7 @@
                     "os": "linux",
                     "type": "server",
                     "serial": null,
-                    "icon": "xcp-ng.png"
+                    "icon": "server.svg"
                 }
             ]
         },

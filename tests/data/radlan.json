@@ -10236,7 +10236,7 @@
                     "os": "radlan",
                     "type": "network",
                     "serial": null,
-                    "icon": "alliedtelesis.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

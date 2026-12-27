@@ -14,7 +14,7 @@
                     "os": "exos",
                     "type": "storage",
                     "serial": null,
-                    "icon": "seagate.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

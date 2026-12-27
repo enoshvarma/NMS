@@ -14,7 +14,7 @@
                     "os": "acos",
                     "type": "network",
                     "serial": null,
-                    "icon": "a10.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

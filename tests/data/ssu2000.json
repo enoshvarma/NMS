@@ -14,7 +14,7 @@
                     "os": "ssu2000",
                     "type": "timing",
                     "serial": "R04334",
-                    "icon": "microsemi.png"
+                    "icon": "device.svg"
                 }
             ]
         },

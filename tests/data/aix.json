@@ -14,7 +14,7 @@
                     "os": "aix",
                     "type": "server",
                     "serial": "02061F57P",
-                    "icon": "aix.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

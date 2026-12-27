@@ -14,7 +14,7 @@
                     "os": "nti",
                     "type": "environment",
                     "serial": null,
-                    "icon": "nti.svg"
+                    "icon": "temperature.svg"
                 }
             ]
         },

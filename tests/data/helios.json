@@ -14,7 +14,7 @@
                     "os": "helios",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "ignitenet.png"
+                    "icon": "access-point.svg"
                 }
             ]
         },

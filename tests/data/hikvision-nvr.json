@@ -14,7 +14,7 @@
                     "os": "hikvision-nvr",
                     "type": "surveillance",
                     "serial": "0820160719AARR624053979WCVU",
-                    "icon": "hikvision.png"
+                    "icon": "camera.svg"
                 }
             ]
         },

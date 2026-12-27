@@ -14,7 +14,7 @@
                     "os": "arista_eos",
                     "type": "network",
                     "serial": "serial",
-                    "icon": "arista.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "chatsworth-pdu",
                     "type": "power",
                     "serial": "K50-3D136-005-72A",
-                    "icon": "chatsworth.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

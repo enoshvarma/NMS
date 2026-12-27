@@ -14,7 +14,7 @@
                     "os": "cumulus",
                     "type": "network",
                     "serial": "MTSERIALNUMER01",
-                    "icon": "cumulus.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

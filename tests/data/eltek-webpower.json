@@ -14,7 +14,7 @@
                     "os": "eltek-webpower",
                     "type": "power",
                     "serial": "142308329523",
-                    "icon": "eltek.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

@@ -31,7 +31,7 @@
                     "os": "adtran-aos",
                     "type": "network",
                     "serial": null,
-                    "icon": "adtran.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

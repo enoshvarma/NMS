@@ -14,7 +14,7 @@
                     "os": "dell-ups",
                     "type": "power",
                     "serial": "CN-0H914N-75162-15K-0050-A04",
-                    "icon": "dell.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

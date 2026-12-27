@@ -41,7 +41,7 @@
                     "os": "3com",
                     "type": "network",
                     "serial": null,
-                    "icon": "3com.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

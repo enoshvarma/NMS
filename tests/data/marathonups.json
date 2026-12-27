@@ -14,7 +14,7 @@
                     "os": "marathonups",
                     "type": "power",
                     "serial": null,
-                    "icon": "marathonups.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

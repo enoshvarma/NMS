@@ -14,7 +14,7 @@
                     "os": "stoneos",
                     "type": "network",
                     "serial": "<private>",
-                    "icon": "hillstone.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "edgeos-ep",
                     "type": "power",
                     "serial": null,
-                    "icon": "ubiquiti.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

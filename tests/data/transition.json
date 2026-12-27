@@ -14,7 +14,7 @@
                     "os": "transition",
                     "type": "network",
                     "serial": null,
-                    "icon": "transition.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

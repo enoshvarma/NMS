@@ -14,7 +14,7 @@
                     "os": "arubaos-cx",
                     "type": "network",
                     "serial": "SG19KMX0MQ",
-                    "icon": "aruba.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

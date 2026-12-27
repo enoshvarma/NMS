@@ -49,6 +49,12 @@
     .ahuva-home .ah-group > .ah-grid { grid-template-columns: repeat(var(--s6, 6), minmax(0, 1fr)); }
     .ahuva-home .ah-group > .ah-grid > * { grid-column: span var(--s6, 6); }
 }
+/* small number cards: as many as set side by side, fewer when a word of a title would not fit */
+.ahuva-home .ah-group > .ah-tiles {
+    --tile-min: calc(var(--tile-word, 8) * var(--size-title, 20px) * var(--type-scale, 1) * 0.6 + 28px);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--tile-min), (100% - (var(--cols) - 1) * var(--aw-gap)) / var(--cols))), 1fr));
+}
+.ahuva-home .ah-group > .ah-tiles > * { grid-column: auto; }
 @media (max-width: 767px) {
     .ahuva-home .ah-grid { grid-template-columns: minmax(0, 1fr) !important; }
     .ahuva-home .ah-grid > * { grid-column: 1 / -1 !important; }
@@ -73,7 +79,7 @@
     .aw-stale { padding: 1px 4px; border-style: solid; }
     .aw-stale-text { display: none; }
     /* narrow cards: the whole title on its own line(s), tools under it */
-    .aw .aw-title { flex-basis: 100%; white-space: normal; overflow-wrap: break-word; }
+    .aw .aw-title { flex-basis: 100%; }
 }
 .aw-tall { min-height: 560px; }
 .aw-head {
@@ -93,9 +99,7 @@
     font-weight: var(--head-weight, 600);
     line-height: 1.3;
     color: var(--text);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: break-word;
 }
 .aw-stale {
     display: inline-flex;

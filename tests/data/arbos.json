@@ -2671,7 +2671,7 @@
                     "os": "arbos",
                     "type": "network",
                     "serial": null,
-                    "icon": "arbor.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

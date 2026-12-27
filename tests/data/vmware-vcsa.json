@@ -14,7 +14,7 @@
                     "os": "vmware-vcsa",
                     "type": "server",
                     "serial": null,
-                    "icon": "vmware.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

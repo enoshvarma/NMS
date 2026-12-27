@@ -31,7 +31,7 @@
                     "os": "cyberoam-utm",
                     "type": "firewall",
                     "serial": "C01001GF24TPDE1",
-                    "icon": "sophos.png"
+                    "icon": "firewall.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "ecosdn",
                     "type": "network",
                     "serial": "AN00000001",
-                    "icon": "rdp.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

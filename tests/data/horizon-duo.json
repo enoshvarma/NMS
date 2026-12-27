@@ -14,7 +14,7 @@
                     "os": "horizon-duo",
                     "type": "wireless",
                     "serial": "DW0123456789",
-                    "icon": "dragonwave.png"
+                    "icon": "access-point.svg"
                 }
             ]
         },

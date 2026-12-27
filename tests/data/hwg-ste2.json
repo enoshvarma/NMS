@@ -14,7 +14,7 @@
                     "os": "hwg-ste2",
                     "type": "environment",
                     "serial": null,
-                    "icon": "hwg.svg"
+                    "icon": "temperature.svg"
                 }
             ]
         },

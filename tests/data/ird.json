@@ -620,7 +620,7 @@
                     "os": "ird",
                     "type": "network",
                     "serial": null,
-                    "icon": "pbi.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

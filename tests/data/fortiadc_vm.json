@@ -14,7 +14,7 @@
                     "os": "fortiadc",
                     "type": "loadbalancer",
                     "serial": "FADV040000000000",
-                    "icon": "fortinet.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "arubaos",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "aruba.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

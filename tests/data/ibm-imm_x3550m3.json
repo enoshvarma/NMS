@@ -14,7 +14,7 @@
                     "os": "ibm-imm",
                     "type": "management",
                     "serial": "KD41DKL",
-                    "icon": "ibmos.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

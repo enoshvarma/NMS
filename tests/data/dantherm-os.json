@@ -14,7 +14,7 @@
                     "os": "dantherm-os",
                     "type": "environment",
                     "serial": "2046094045",
-                    "icon": "dantherm.png"
+                    "icon": "temperature.svg"
                 }
             ]
         },

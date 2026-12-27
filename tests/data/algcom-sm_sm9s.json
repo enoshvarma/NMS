@@ -14,7 +14,7 @@
                     "os": "algcom-sm",
                     "type": "environment",
                     "serial": null,
-                    "icon": "algcom.png"
+                    "icon": "temperature.svg"
                 }
             ]
         },

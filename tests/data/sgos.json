@@ -41,7 +41,7 @@
                     "os": "sgos",
                     "type": "network",
                     "serial": null,
-                    "icon": "bluecoat.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "voltronic-ats",
                     "type": "power",
                     "serial": null,
-                    "icon": "voltronic-ats.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

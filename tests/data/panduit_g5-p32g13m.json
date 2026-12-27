@@ -14,7 +14,7 @@
                     "os": "panduit",
                     "type": "power",
                     "serial": null,
-                    "icon": "panduit.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

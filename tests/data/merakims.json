@@ -14,7 +14,7 @@
                     "os": "merakims",
                     "type": "network",
                     "serial": "9999999999",
-                    "icon": "meraki.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

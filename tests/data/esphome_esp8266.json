@@ -14,7 +14,7 @@
                     "os": "esphome",
                     "type": "iot",
                     "serial": null,
-                    "icon": "esphome.svg"
+                    "icon": "building.svg"
                 }
             ]
         },

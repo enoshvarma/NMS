@@ -79,7 +79,7 @@ class DeviceResource extends JsonResource
             'purpose' => $this->purpose,
             'type' => $this->type,
             'serial' => $this->serial,
-            'icon' => $this->getRawOriginal('icon') ?? $this->attributes['icon'] ?? null,
+            'icon' => basename((string) $this->icon),
             'poller_group' => $this->poller_group,
             'override_sysLocation' => (int) $this->override_sysLocation,
             'notes' => $this->notes,

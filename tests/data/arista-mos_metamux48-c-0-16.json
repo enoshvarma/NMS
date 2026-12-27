@@ -14,7 +14,7 @@
                     "os": "arista-mos",
                     "type": "network",
                     "serial": null,
-                    "icon": "arista.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

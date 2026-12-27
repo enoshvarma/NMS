@@ -14,7 +14,7 @@
                     "os": "xirrus_aos",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "xirrus.png"
+                    "icon": "access-point.svg"
                 }
             ]
         },

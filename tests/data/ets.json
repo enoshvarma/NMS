@@ -14,7 +14,7 @@
                     "os": "ets",
                     "type": "power",
                     "serial": null,
-                    "icon": "gude.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

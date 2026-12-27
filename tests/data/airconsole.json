@@ -14,7 +14,7 @@
                     "os": "airconsole",
                     "type": "management",
                     "serial": null,
-                    "icon": "airconsole.png"
+                    "icon": "server.svg"
                 }
             ]
         },

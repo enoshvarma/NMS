@@ -14,7 +14,7 @@
                     "os": "socomec-ups",
                     "type": "power",
                     "serial": "2D22451188",
-                    "icon": "socomecpdu.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

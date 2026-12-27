@@ -31,7 +31,7 @@
                     "os": "sonicwall",
                     "type": "firewall",
                     "serial": null,
-                    "icon": "sonicwall.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

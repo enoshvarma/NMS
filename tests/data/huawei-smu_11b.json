@@ -14,7 +14,7 @@
                     "os": "huawei-smu",
                     "type": "power",
                     "serial": null,
-                    "icon": "huawei.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

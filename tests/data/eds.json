@@ -14,7 +14,7 @@
                     "os": "eds",
                     "type": "environment",
                     "serial": null,
-                    "icon": "eds.png"
+                    "icon": "temperature.svg"
                 }
             ]
         },

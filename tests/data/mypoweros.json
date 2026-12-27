@@ -14,7 +14,7 @@
                     "os": "mypoweros",
                     "type": "network",
                     "serial": null,
-                    "icon": "maipu.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

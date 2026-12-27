@@ -14,7 +14,7 @@
                     "os": "pandacom",
                     "type": "network",
                     "serial": "NA1835-0647",
-                    "icon": "pandacom.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

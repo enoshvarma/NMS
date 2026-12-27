@@ -14,7 +14,7 @@
                     "os": "wti-console",
                     "type": "management",
                     "serial": "01882810230169",
-                    "icon": "wti.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

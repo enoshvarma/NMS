@@ -14,7 +14,7 @@
                     "os": "draytek",
                     "type": "network",
                     "serial": null,
-                    "icon": "draytek.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

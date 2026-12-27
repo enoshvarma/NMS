@@ -14,7 +14,7 @@
                     "os": "mcafeewebgateway",
                     "type": "firewall",
                     "serial": null,
-                    "icon": "mcafeewebgateway.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

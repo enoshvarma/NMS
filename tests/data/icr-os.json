@@ -14,7 +14,7 @@
                     "os": "icr-os",
                     "type": "network",
                     "serial": "1234567",
-                    "icon": "advantech.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

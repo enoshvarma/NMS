@@ -14,7 +14,7 @@
                     "os": "aos-emu2",
                     "type": "environment",
                     "serial": "ZA0604022112",
-                    "icon": "apc.svg"
+                    "icon": "temperature.svg"
                 }
             ]
         },

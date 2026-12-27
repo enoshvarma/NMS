@@ -14,7 +14,7 @@
                     "os": "onefs",
                     "type": "storage",
                     "serial": "XXXXXX",
-                    "icon": "emc.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

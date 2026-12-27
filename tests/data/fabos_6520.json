@@ -14,7 +14,7 @@
                     "os": "fabos",
                     "type": "network",
                     "serial": "CHQ1951J021",
-                    "icon": "brocade.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

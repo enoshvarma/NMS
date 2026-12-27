@@ -14,7 +14,7 @@
                     "os": "ironware",
                     "type": "network",
                     "serial": "CKM1234L567",
-                    "icon": "brocade.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

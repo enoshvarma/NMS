@@ -14,7 +14,7 @@
                     "os": "equallogic",
                     "type": "storage",
                     "serial": null,
-                    "icon": "dell.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

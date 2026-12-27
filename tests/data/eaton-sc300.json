@@ -14,7 +14,7 @@
                     "os": "eaton-sc300",
                     "type": "power",
                     "serial": "System:328999 Product:245970999",
-                    "icon": "eaton.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

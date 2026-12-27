@@ -14,7 +14,7 @@
                     "os": "epson",
                     "type": "printer",
                     "serial": "X0000000000",
-                    "icon": "epson.svg"
+                    "icon": "printer.svg"
                 }
             ]
         },

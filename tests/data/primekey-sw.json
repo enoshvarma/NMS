@@ -14,7 +14,7 @@
                     "os": "primekey-sw",
                     "type": "security",
                     "serial": null,
-                    "icon": "primekey.svg"
+                    "icon": "security.svg"
                 }
             ]
         },

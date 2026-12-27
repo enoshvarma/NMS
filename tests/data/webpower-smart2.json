@@ -14,7 +14,7 @@
                     "os": "webpower-smart2",
                     "type": "power",
                     "serial": "11200071820065",
-                    "icon": "generic.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "fs-bdcom",
                     "type": "network",
                     "serial": "CG2409192992N00005",
-                    "icon": "fs.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "e3meter",
                     "type": "power",
                     "serial": null,
-                    "icon": "riedo.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

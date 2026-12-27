@@ -14,7 +14,7 @@
                     "os": "coreos",
                     "type": "server",
                     "serial": null,
-                    "icon": "coreos.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

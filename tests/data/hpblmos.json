@@ -31,7 +31,7 @@
                     "os": "hpblmos",
                     "type": "management",
                     "serial": null,
-                    "icon": "hpe.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

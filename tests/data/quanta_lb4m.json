@@ -14,7 +14,7 @@
                     "os": "quanta",
                     "type": "network",
                     "serial": "<private>",
-                    "icon": "quanta.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

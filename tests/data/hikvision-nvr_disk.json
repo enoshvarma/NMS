@@ -14,7 +14,7 @@
                     "os": "hikvision-nvr",
                     "type": "surveillance",
                     "serial": "HIK-TEST-SERIAL",
-                    "icon": "hikvision.png"
+                    "icon": "camera.svg"
                 }
             ]
         },

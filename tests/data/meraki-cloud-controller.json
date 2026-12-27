@@ -14,7 +14,7 @@
                     "os": "meraki-cloud-controller",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "meraki.png"
+                    "icon": "access-point.svg"
                 }
             ]
         },

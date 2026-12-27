@@ -14,7 +14,7 @@
                     "os": "ericsson-6600",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "ericsson.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

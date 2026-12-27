@@ -14,7 +14,7 @@
                     "os": "fortiextender",
                     "type": "network",
                     "serial": "FX201ETQ22003767",
-                    "icon": "fortinet.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "edgeos",
                     "type": "network",
                     "serial": null,
-                    "icon": "edgeos.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

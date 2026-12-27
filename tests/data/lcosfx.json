@@ -14,7 +14,7 @@
                     "os": "lcosfx",
                     "type": "firewall",
                     "serial": null,
-                    "icon": "rsnc.png"
+                    "icon": "firewall.svg"
                 }
             ]
         },

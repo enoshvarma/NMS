@@ -14,7 +14,7 @@
                     "os": "arris-d5",
                     "type": "network",
                     "serial": "T24900F30043",
-                    "icon": "arris.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "canonprinter",
                     "type": "printer",
                     "serial": null,
-                    "icon": "canon.svg"
+                    "icon": "printer.svg"
                 }
             ]
         },

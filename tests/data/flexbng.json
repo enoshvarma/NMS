@@ -14,7 +14,7 @@
                     "os": "flexbng",
                     "type": "network",
                     "serial": null,
-                    "icon": "netelastic.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

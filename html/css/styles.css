@@ -1879,9 +1879,13 @@ label {
     height: 32px;
 }
 
-.device-table-icon img {
-  width: 32px;
-  max-height: 32px;
+.device-table-icon .ai {
+  --ai-size: 24px;
+}
+
+html[data-icons="tile"] .device-table-icon .ai,
+html[data-icons="ring"] .device-table-icon .ai {
+  --ai-size: 18px;
 }
 
 .device-icon img {
@@ -1893,14 +1897,27 @@ label {
 
 .device-icon {
   display: inline-block;
+  isolation: isolate; /* keeps the image above the tile's own background */
   height: 32px;
   width: 40px;
 }
 
 .device-icon-header {
-  height: 52px;
-  max-width: 250px;
-  margin-right: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  margin: 8px 15px 8px 4px;
+}
+
+.device-icon-header .ai {
+  --ai-size: 44px;
+}
+
+html[data-icons="tile"] .device-icon-header .ai,
+html[data-icons="ring"] .device-icon-header .ai {
+  --ai-size: 32px;
 }
 
 .alert-status {

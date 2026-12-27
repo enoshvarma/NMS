@@ -14,7 +14,7 @@
                     "os": "velocloud",
                     "type": "network",
                     "serial": null,
-                    "icon": "velocloud.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

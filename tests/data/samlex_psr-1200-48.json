@@ -14,7 +14,7 @@
                     "os": "samlex",
                     "type": "power",
                     "serial": null,
-                    "icon": "samlex.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

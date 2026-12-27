@@ -14,7 +14,7 @@
                     "os": "hpe-msa",
                     "type": "storage",
                     "serial": "DRSAKZR-123456789",
-                    "icon": "hpe.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

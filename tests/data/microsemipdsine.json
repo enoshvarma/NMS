@@ -14,7 +14,7 @@
                     "os": "microsemipdsine",
                     "type": "network",
                     "serial": "000076",
-                    "icon": "microsemi.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

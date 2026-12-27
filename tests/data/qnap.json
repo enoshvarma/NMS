@@ -14,7 +14,7 @@
                     "os": "qnap",
                     "type": "storage",
                     "serial": "Q157I12451",
-                    "icon": "qnap.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

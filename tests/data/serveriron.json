@@ -31,7 +31,7 @@
                     "os": "serveriron",
                     "type": "loadbalancer",
                     "serial": null,
-                    "icon": "brocade.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

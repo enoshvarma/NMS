@@ -14,7 +14,7 @@
                     "os": "venturi",
                     "type": "server",
                     "serial": "1000",
-                    "icon": "venturi.png"
+                    "icon": "server.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "slxos",
                     "type": "network",
                     "serial": "<private>",
-                    "icon": "extreme.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

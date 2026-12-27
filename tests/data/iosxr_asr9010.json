@@ -14,7 +14,7 @@
                     "os": "iosxr",
                     "type": "network",
                     "serial": "FOX1820GVER",
-                    "icon": "cisco.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

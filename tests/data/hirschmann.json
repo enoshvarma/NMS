@@ -31,7 +31,7 @@
                     "os": "hirschmann",
                     "type": "network",
                     "serial": "9999999999999F9999",
-                    "icon": "hirschmann.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

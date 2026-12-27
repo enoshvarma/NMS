@@ -14,7 +14,7 @@
                     "os": "planet-mc",
                     "type": "network",
                     "serial": null,
-                    "icon": "planet.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

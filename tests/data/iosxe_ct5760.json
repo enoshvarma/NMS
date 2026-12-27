@@ -14,7 +14,7 @@
                     "os": "iosxe",
                     "type": "network",
                     "serial": "SN123456789",
-                    "icon": "cisco.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

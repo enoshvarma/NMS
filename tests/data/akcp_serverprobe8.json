@@ -14,7 +14,7 @@
                     "os": "akcp",
                     "type": "environment",
                     "serial": null,
-                    "icon": "akcp.png"
+                    "icon": "temperature.svg"
                 }
             ]
         },

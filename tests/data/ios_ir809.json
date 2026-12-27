@@ -1392,7 +1392,7 @@
                     "os": "ios",
                     "type": "network",
                     "serial": "FCW224900DK",
-                    "icon": "cisco.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

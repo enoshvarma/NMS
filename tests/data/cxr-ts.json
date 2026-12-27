@@ -14,7 +14,7 @@
                     "os": "cxr-ts",
                     "type": "network",
                     "serial": null,
-                    "icon": "cxr-networks.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

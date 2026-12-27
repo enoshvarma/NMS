@@ -14,7 +14,7 @@
                     "os": "rittal-cmc",
                     "type": "environment",
                     "serial": "07627",
-                    "icon": "rittal.svg"
+                    "icon": "temperature.svg"
                 }
             ]
         },

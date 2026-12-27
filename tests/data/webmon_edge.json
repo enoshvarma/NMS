@@ -14,7 +14,7 @@
                     "os": "webmon",
                     "type": "environment",
                     "serial": null,
-                    "icon": "dantel.png"
+                    "icon": "temperature.svg"
                 }
             ]
         },

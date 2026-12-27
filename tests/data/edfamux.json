@@ -14,7 +14,7 @@
                     "os": "edfamux",
                     "type": "optical",
                     "serial": null,
-                    "icon": "solidoptics.png"
+                    "icon": "fibre.svg"
                 }
             ]
         },

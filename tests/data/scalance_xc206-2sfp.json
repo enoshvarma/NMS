@@ -14,7 +14,7 @@
                     "os": "scalance",
                     "type": "network",
                     "serial": "VPM8190273",
-                    "icon": "siemens.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

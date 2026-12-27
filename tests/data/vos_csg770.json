@@ -14,7 +14,7 @@
                     "os": "vos",
                     "type": "firewall",
                     "serial": "JPN00000001",
-                    "icon": "vos.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

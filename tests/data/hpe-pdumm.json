@@ -14,7 +14,7 @@
                     "os": "hpe-pdumm",
                     "type": "power",
                     "serial": null,
-                    "icon": "hpe.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

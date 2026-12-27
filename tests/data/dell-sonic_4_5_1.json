@@ -14,7 +14,7 @@
                     "os": "dell-sonic",
                     "type": "network",
                     "serial": "TH000000000000000000",
-                    "icon": "dell.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

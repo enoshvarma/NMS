@@ -14,7 +14,7 @@
                     "os": "engenius-switch",
                     "type": "network",
                     "serial": null,
-                    "icon": "engenius.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

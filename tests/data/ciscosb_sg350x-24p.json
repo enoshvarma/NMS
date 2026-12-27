@@ -14,7 +14,7 @@
                     "os": "ciscosb",
                     "type": "network",
                     "serial": "DNI232304PG",
-                    "icon": "cisco.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

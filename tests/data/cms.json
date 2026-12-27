@@ -14,7 +14,7 @@
                     "os": "cms",
                     "type": "security",
                     "serial": null,
-                    "icon": "corero.png"
+                    "icon": "security.svg"
                 }
             ]
         },

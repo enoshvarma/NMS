@@ -14,7 +14,7 @@
                     "os": "horizon-quantum",
                     "type": "wireless",
                     "serial": "A2002DED0259",
-                    "icon": "dragonwave.png"
+                    "icon": "access-point.svg"
                 }
             ]
         },

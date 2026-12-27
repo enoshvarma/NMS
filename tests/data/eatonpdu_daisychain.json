@@ -14,7 +14,7 @@
                     "os": "eatonpdu",
                     "type": "power",
                     "serial": "H000000000",
-                    "icon": "eaton.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

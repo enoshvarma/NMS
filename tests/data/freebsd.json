@@ -14,7 +14,7 @@
                     "os": "freebsd",
                     "type": "server",
                     "serial": null,
-                    "icon": "freebsd.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

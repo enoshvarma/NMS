@@ -14,7 +14,7 @@
                     "os": "iosxe",
                     "type": "network",
                     "serial": "FVH2849L0CA",
-                    "icon": "cisco.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

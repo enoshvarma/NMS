@@ -14,7 +14,7 @@
                     "os": "comware",
                     "type": "network",
                     "serial": "CN50A1Z4BN",
-                    "icon": "hpe.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

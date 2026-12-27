@@ -14,7 +14,7 @@
                     "os": "trippliteconsole",
                     "type": "management",
                     "serial": null,
-                    "icon": "tripplite.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

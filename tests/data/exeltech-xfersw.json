@@ -14,7 +14,7 @@
                     "os": "exeltech-xfersw",
                     "type": "power",
                     "serial": null,
-                    "icon": "exeltech.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

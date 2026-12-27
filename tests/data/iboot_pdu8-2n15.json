@@ -14,7 +14,7 @@
                     "os": "iboot",
                     "type": "power",
                     "serial": null,
-                    "icon": "generic.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "nutanix-aos",
                     "type": "server",
                     "serial": null,
-                    "icon": "nutanix.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

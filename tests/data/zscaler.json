@@ -14,7 +14,7 @@
                     "os": "zscaler",
                     "type": "security",
                     "serial": null,
-                    "icon": "zscaler.svg"
+                    "icon": "security.svg"
                 }
             ]
         },

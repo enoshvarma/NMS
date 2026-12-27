@@ -14,7 +14,7 @@
                     "os": "skyhighwebprotect",
                     "type": "firewall",
                     "serial": null,
-                    "icon": "skyhigh.png"
+                    "icon": "firewall.svg"
                 }
             ]
         },

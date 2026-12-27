@@ -281,7 +281,7 @@
                     "os": "netonix",
                     "type": "network",
                     "serial": null,
-                    "icon": "netonix.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

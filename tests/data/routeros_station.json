@@ -14,7 +14,7 @@
                     "os": "routeros",
                     "type": "network",
                     "serial": null,
-                    "icon": "mikrotik.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

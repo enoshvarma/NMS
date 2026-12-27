@@ -14,7 +14,7 @@
                     "os": "thomson-cm",
                     "type": "network",
                     "serial": null,
-                    "icon": "thomson-cm.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

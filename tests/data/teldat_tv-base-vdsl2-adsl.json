@@ -3478,7 +3478,7 @@
                     "os": "teldat",
                     "type": "network",
                     "serial": "792/09606",
-                    "icon": "teldat.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

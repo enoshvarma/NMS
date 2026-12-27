@@ -14,7 +14,7 @@
                     "os": "sm-os",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "siae.png"
+                    "icon": "access-point.svg"
                 }
             ]
         },

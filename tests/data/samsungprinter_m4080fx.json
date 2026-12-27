@@ -14,7 +14,7 @@
                     "os": "samsungprinter",
                     "type": "printer",
                     "serial": null,
-                    "icon": "samsungprinter.svg"
+                    "icon": "printer.svg"
                 }
             ]
         },

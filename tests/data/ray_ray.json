@@ -14,7 +14,7 @@
                     "os": "ray",
                     "type": "wireless",
                     "serial": "10234028",
-                    "icon": "ray.png"
+                    "icon": "access-point.svg"
                 }
             ]
         },

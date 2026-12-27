@@ -14,7 +14,7 @@
                     "os": "apc-epdu",
                     "type": "power",
                     "serial": "506255602541",
-                    "icon": "apc.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

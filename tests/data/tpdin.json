@@ -14,7 +14,7 @@
                     "os": "tpdin",
                     "type": "power",
                     "serial": null,
-                    "icon": "tyconsystems.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

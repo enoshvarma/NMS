@@ -14,7 +14,7 @@
                     "os": "picos",
                     "type": "network",
                     "serial": "581254X1919216",
-                    "icon": "picos.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

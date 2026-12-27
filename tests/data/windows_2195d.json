@@ -14,7 +14,7 @@
                     "os": "windows",
                     "type": "server",
                     "serial": "AB123456CD",
-                    "icon": "windows.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "dd-wrt",
                     "type": "network",
                     "serial": null,
-                    "icon": "dd-wrt.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

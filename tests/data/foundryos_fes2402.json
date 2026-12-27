@@ -14,7 +14,7 @@
                     "os": "foundryos",
                     "type": "network",
                     "serial": "FW00000002",
-                    "icon": "foundry.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

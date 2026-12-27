@@ -14,7 +14,7 @@
                     "os": "bdt-multistak",
                     "type": "storage",
                     "serial": "DE12345678",
-                    "icon": "bdt.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

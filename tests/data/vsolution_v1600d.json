@@ -14,7 +14,7 @@
                     "os": "vsolution",
                     "type": "network",
                     "serial": null,
-                    "icon": "vsolution.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

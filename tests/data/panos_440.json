@@ -14,7 +14,7 @@
                     "os": "panos",
                     "type": "firewall",
                     "serial": "1234567890",
-                    "icon": "panos.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "eltex-mes23xx",
                     "type": "network",
                     "serial": null,
-                    "icon": "eltex.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

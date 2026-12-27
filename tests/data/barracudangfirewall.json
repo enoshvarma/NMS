@@ -14,7 +14,7 @@
                     "os": "barracudangfirewall",
                     "type": "firewall",
                     "serial": null,
-                    "icon": "barracuda.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

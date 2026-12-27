@@ -14,7 +14,7 @@
                     "os": "dell-powervault",
                     "type": "storage",
                     "serial": null,
-                    "icon": "dell.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "tplink",
                     "type": "network",
                     "serial": null,
-                    "icon": "tplink.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

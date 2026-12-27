@@ -14,7 +14,7 @@
                     "os": "loadbalancer",
                     "type": "loadbalancer",
                     "serial": null,
-                    "icon": "loadbalancer.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

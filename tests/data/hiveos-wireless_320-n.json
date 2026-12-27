@@ -14,7 +14,7 @@
                     "os": "hiveos-wireless",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "aerohive.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

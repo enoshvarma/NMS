@@ -14,7 +14,7 @@
                     "os": "raritan-pdu",
                     "type": "power",
                     "serial": "<private>",
-                    "icon": "raritan.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

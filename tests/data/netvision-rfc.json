@@ -14,7 +14,7 @@
                     "os": "netvision-rfc",
                     "type": "power",
                     "serial": "PD04405001",
-                    "icon": "netvision.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

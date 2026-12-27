@@ -14,7 +14,7 @@
                     "os": "feos",
                     "type": "security",
                     "serial": "<private>",
-                    "icon": "trellix.svg"
+                    "icon": "security.svg"
                 }
             ]
         },

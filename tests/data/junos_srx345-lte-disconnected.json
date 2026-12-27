@@ -14,7 +14,7 @@
                     "os": "junos",
                     "type": "network",
                     "serial": "DS1201OL6013",
-                    "icon": "junos.png"
+                    "icon": "router.svg"
                 }
             ]
         },

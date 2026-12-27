@@ -14,7 +14,7 @@
                     "os": "poweralert",
                     "type": "power",
                     "serial": "upsserialnum",
-                    "icon": "tripplite.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

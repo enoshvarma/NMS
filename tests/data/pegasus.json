@@ -14,7 +14,7 @@
                     "os": "pegasus",
                     "type": "network",
                     "serial": null,
-                    "icon": "pegasus.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

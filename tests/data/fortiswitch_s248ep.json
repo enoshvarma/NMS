@@ -14,7 +14,7 @@
                     "os": "fortiswitch",
                     "type": "network",
                     "serial": "S248EPTF22001218",
-                    "icon": "fortinet.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

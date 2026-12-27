@@ -14,7 +14,7 @@
                     "os": "vrp",
                     "type": "network",
                     "serial": "12345678",
-                    "icon": "huawei.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

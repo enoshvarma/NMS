@@ -14,7 +14,7 @@
                     "os": "himoinsa-gensets",
                     "type": "power",
                     "serial": null,
-                    "icon": "himoinsa.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

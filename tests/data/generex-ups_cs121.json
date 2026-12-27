@@ -14,7 +14,7 @@
                     "os": "generex-ups",
                     "type": "power",
                     "serial": null,
-                    "icon": "generex-ups.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

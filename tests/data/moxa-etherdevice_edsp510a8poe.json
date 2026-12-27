@@ -413,7 +413,7 @@
                     "os": "moxa-etherdevice",
                     "type": "network",
                     "serial": null,
-                    "icon": "moxa.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "ios",
                     "type": "network",
                     "serial": "CAT0912N0CU",
-                    "icon": "cisco.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

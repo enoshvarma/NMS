@@ -424,7 +424,7 @@
                     "os": "vivotek",
                     "type": "surveillance",
                     "serial": null,
-                    "icon": "vivotek.svg"
+                    "icon": "camera.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "hikvision-cam",
                     "type": "surveillance",
                     "serial": null,
-                    "icon": "hikvision.png"
+                    "icon": "camera.svg"
                 }
             ]
         },

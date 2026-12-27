@@ -37,7 +37,6 @@ use LibreNMS\Interfaces\Data\DataStorageInterface;
 use LibreNMS\Interfaces\Module;
 use LibreNMS\Interfaces\Polling\OSPolling;
 use LibreNMS\Traits\RequiresPollingMethod;
-use LibreNMS\Util\Url;
 use SnmpQuery;
 
 class Os implements Module
@@ -151,7 +150,7 @@ class Os implements Module
     {
         $device = $os->getDevice();
 
-        $device->icon = basename(Url::findOsImage($device->os, $device->features, null, 'images/os/'));
+        $device->icon = basename($device->icon);
 
         Log::info(trans('device.attributes.location') . ': ' . $device->location?->display());
         foreach (['hardware', 'version', 'features', 'serial'] as $attribute) {

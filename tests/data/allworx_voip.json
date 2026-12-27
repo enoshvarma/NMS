@@ -14,7 +14,7 @@
                     "os": "allworx_voip",
                     "type": "voice",
                     "serial": "<private>",
-                    "icon": "allworx.svg"
+                    "icon": "ip-phone.svg"
                 }
             ]
         },

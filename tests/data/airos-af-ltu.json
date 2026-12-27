@@ -14,7 +14,7 @@
                     "os": "airos-af-ltu",
                     "type": "wireless",
                     "serial": null,
-                    "icon": "ubiquiti.svg"
+                    "icon": "access-point.svg"
                 }
             ]
         },

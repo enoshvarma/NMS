@@ -14,7 +14,7 @@
                     "os": "ddnos",
                     "type": "storage",
                     "serial": null,
-                    "icon": "ddn.png"
+                    "icon": "storage.svg"
                 }
             ]
         },

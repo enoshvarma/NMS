@@ -14,7 +14,7 @@
                     "os": "bdt-flexstor",
                     "type": "storage",
                     "serial": "MX44100000",
-                    "icon": "bdt.svg"
+                    "icon": "storage.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "socomec",
                     "type": "power",
                     "serial": "YD17190028  A",
-                    "icon": "socomecpdu.png"
+                    "icon": "ups.svg"
                 }
             ]
         },

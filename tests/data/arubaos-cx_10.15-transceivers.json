@@ -6287,7 +6287,7 @@
                     "os": "arubaos-cx",
                     "type": "network",
                     "serial": null,
-                    "icon": "aruba.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

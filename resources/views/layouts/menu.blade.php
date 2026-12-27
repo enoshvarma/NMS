@@ -675,7 +675,7 @@
                                    class="tw:flex tw:items-center tw:gap-2.5 tw:px-4 tw:py-2 tw:no-underline tw:text-gray-800 tw:dark:text-dark-white-100 tw:hover:bg-gray-50 tw:dark:hover:bg-dark-gray-300"
                                    :class="(flat[activeIndex] === item ? 'tw:bg-gray-100 tw:dark:bg-dark-gray-300 ' : '') + (item.status ? 'tw:border-l-5 ' + item.status : '')">
                                     <template x-if="item.image">
-                                        <img :src="item.image" class="tw:h-7 tw:w-7 tw:shrink-0 tw:object-contain tw:dark:bg-gray-50 tw:dark:rounded tw:dark:p-0.5">
+                                        <img :src="item.image" class="tw:h-7 tw:w-7 tw:shrink-0 tw:object-contain">
                                     </template>
                                     <template x-if="!item.image">
                                         <i class="fa fa-fw fa-lg tw:shrink-0 icon-theme" :class="item.icon"></i>

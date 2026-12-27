@@ -14,7 +14,7 @@
                     "os": "asuswrt-merlin",
                     "type": "network",
                     "serial": null,
-                    "icon": "asuswrt-merlin.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

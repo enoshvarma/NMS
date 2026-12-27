@@ -14,7 +14,7 @@
                     "os": "fujitsu-irmc",
                     "type": "management",
                     "serial": "YLNT001234",
-                    "icon": "fujitsu.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

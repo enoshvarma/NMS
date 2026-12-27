@@ -14,7 +14,7 @@
                     "os": "cts",
                     "type": "network",
                     "serial": "<private>",
-                    "icon": "cts.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

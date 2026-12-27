@@ -14,7 +14,7 @@
                     "os": "anyos",
                     "type": "network",
                     "serial": "E4186BAB9C4F",
-                    "icon": "zyxel.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

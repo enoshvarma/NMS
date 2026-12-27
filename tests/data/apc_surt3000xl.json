@@ -14,7 +14,7 @@
                     "os": "apc",
                     "type": "power",
                     "serial": "NS083300xxxx",
-                    "icon": "apc.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

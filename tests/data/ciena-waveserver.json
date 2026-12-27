@@ -14,7 +14,7 @@
                     "os": "ciena-waveserver",
                     "type": "optical",
                     "serial": "AAAAAAAA",
-                    "icon": "ciena.svg"
+                    "icon": "fibre.svg"
                 }
             ]
         },

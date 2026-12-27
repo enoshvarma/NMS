@@ -14,7 +14,7 @@
                     "os": "hpe-ilo",
                     "type": "management",
                     "serial": "CZ270746S1",
-                    "icon": "hpe.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "grandstream-sw",
                     "type": "network",
                     "serial": "<private>",
-                    "icon": "grandstream.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

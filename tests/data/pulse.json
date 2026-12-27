@@ -31,7 +31,7 @@
                     "os": "pulse",
                     "type": "firewall",
                     "serial": null,
-                    "icon": "pulse.png"
+                    "icon": "firewall.svg"
                 }
             ]
         },

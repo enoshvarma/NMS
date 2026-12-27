@@ -14,7 +14,7 @@
                     "os": "opnsense",
                     "type": "firewall",
                     "serial": null,
-                    "icon": "opnsense.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "nios",
                     "type": "network",
                     "serial": "0805201904700392",
-                    "icon": "infoblox.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

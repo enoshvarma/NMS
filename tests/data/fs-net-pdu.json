@@ -14,7 +14,7 @@
                     "os": "fs-net-pdu",
                     "type": "power",
                     "serial": null,
-                    "icon": "fs.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

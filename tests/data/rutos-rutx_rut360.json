@@ -14,7 +14,7 @@
                     "os": "rutos-rutx",
                     "type": "network",
                     "serial": null,
-                    "icon": "teltonika.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

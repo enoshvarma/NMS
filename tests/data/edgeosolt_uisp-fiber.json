@@ -14,7 +14,7 @@
                     "os": "edgeosolt",
                     "type": "network",
                     "serial": "04:18:d6:a2:fe:6a",
-                    "icon": "ubiquiti.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "pfsense",
                     "type": "firewall",
                     "serial": null,
-                    "icon": "pfsense.svg"
+                    "icon": "firewall.svg"
                 }
             ]
         },

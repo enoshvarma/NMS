@@ -14,7 +14,7 @@
                     "os": "dasan-nos",
                     "type": "network",
                     "serial": "MMN10WG38xxxxxx",
-                    "icon": "dasan.png"
+                    "icon": "firewall.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "etherwan",
                     "type": "network",
                     "serial": null,
-                    "icon": "etherwan.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

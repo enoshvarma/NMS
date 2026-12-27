@@ -14,7 +14,7 @@
                     "os": "mx-nos",
                     "type": "network",
                     "serial": "TBBFD1027243",
-                    "icon": "moxa.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

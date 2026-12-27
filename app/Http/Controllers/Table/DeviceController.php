@@ -40,6 +40,7 @@ use Illuminate\Support\Facades\Gate;
 use LibreNMS\Enum\DeviceStatus;
 use LibreNMS\Util\Rewrite;
 use LibreNMS\Util\Time;
+use LibreNMS\Enum\DeviceType;
 use LibreNMS\Util\Url;
 
 /**
@@ -84,7 +85,7 @@ class DeviceController extends TableController
     {
         return [
             'status' => 'status',
-            'icon' => 'icon',
+            'icon' => ['type', 'display'],
             'hostname' => 'hostname',
             'display' => 'display',
             'hardware' => 'hardware',
@@ -168,7 +169,8 @@ class DeviceController extends TableController
             'extra' => $this->getLabel($model),
             'status' => $status,
             'maintenance' => $model->isUnderMaintenance(),
-            'icon' => '<img src="' . asset($model->icon) . '" title="' . pathinfo((string) $model->icon, PATHINFO_FILENAME) . '">',
+            'icon' => $model->iconMeaning(),
+            'type' => htmlspecialchars(DeviceType::labelFor((string) $model->type)),
             'hostname' => Url::modernDeviceLink($model, extra: $this->isDetailed() ? $model->name() : ''),
             'metrics' => $this->getMetrics($model),
             'hardware' => htmlspecialchars(Rewrite::ciscoHardware($model)),

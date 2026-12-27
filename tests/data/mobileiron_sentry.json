@@ -14,7 +14,7 @@
                     "os": "mobileiron",
                     "type": "server",
                     "serial": null,
-                    "icon": "mobileiron.png"
+                    "icon": "server.svg"
                 }
             ]
         },

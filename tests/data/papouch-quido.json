@@ -14,7 +14,7 @@
                     "os": "papouch-quido",
                     "type": "environment",
                     "serial": null,
-                    "icon": "papouch-tme.png"
+                    "icon": "temperature.svg"
                 }
             ]
         },

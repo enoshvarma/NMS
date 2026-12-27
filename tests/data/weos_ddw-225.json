@@ -14,7 +14,7 @@
                     "os": "weos",
                     "type": "network",
                     "serial": "<private>",
-                    "icon": "westermo.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

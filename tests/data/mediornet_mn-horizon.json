@@ -14,7 +14,7 @@
                     "os": "mediornet",
                     "type": "network",
                     "serial": "EXAMPLE000001",
-                    "icon": "riedel.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

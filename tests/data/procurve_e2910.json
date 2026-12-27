@@ -14,7 +14,7 @@
                     "os": "procurve",
                     "type": "network",
                     "serial": "AB123CD45E",
-                    "icon": "hpe.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

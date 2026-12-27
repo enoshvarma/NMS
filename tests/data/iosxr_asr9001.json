@@ -14,7 +14,7 @@
                     "os": "iosxr",
                     "type": "network",
                     "serial": "FOC1939NDNZ",
-                    "icon": "cisco.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

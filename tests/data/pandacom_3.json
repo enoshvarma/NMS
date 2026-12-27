@@ -14,7 +14,7 @@
                     "os": "pandacom",
                     "type": "network",
                     "serial": null,
-                    "icon": "pandacom.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

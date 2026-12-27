@@ -14,7 +14,7 @@
                     "os": "wisi-tangram",
                     "type": "network",
                     "serial": "<private>",
-                    "icon": "wisi.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

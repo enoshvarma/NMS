@@ -14,7 +14,7 @@
                     "os": "cimc",
                     "type": "management",
                     "serial": "WMP2224X0KR",
-                    "icon": "cisco.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "gepulsar",
                     "type": "power",
                     "serial": null,
-                    "icon": "ge.svg"
+                    "icon": "ups.svg"
                 }
             ]
         },

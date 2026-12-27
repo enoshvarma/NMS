@@ -14,7 +14,7 @@
                     "os": "dhcpatriot",
                     "type": "network",
                     "serial": "SERIALNUMBER",
-                    "icon": "dhcpatriot.png"
+                    "icon": "switch.svg"
                 }
             ]
         },

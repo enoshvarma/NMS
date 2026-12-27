@@ -14,7 +14,7 @@
                     "os": "lantronix-slc",
                     "type": "management",
                     "serial": "0080A3A00008",
-                    "icon": "lantronix.svg"
+                    "icon": "server.svg"
                 }
             ]
         },

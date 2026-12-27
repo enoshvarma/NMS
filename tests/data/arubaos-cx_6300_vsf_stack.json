@@ -14,7 +14,7 @@
                     "os": "arubaos-cx",
                     "type": "network",
                     "serial": "SG35L510BP",
-                    "icon": "aruba.svg"
+                    "icon": "switch.svg"
                 }
             ]
         },

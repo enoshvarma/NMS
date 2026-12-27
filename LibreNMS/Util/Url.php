@@ -435,47 +435,6 @@ class Url
     }
 
     /**
-     * @param  string  $os
-     * @param  string|null  $feature
-     * @param  string  $icon
-     * @param  string  $dir  directory to search in (images/os/ or images/logos)
-     * @return string
-     */
-    public static function findOsImage($os, $feature, $icon = null, $dir = 'images/os/')
-    {
-        $possibilities = [$icon];
-
-        if ($os) {
-            if ($os == 'linux' && $feature) {
-                // first, prefer the first word of $feature
-                $distro = Str::before(strtolower(trim($feature)), ' ');
-                $possibilities[] = "$distro.svg";
-                $possibilities[] = "$distro.png";
-
-                // second, prefer the first two words of $feature (i.e. 'Red Hat' becomes 'redhat')
-                if (str_contains($feature, ' ')) {
-                    $distro = Str::replaceFirst(' ', '', strtolower(trim($feature)));
-                    $distro = Str::before($distro, ' ');
-                    $possibilities[] = "$distro.svg";
-                    $possibilities[] = "$distro.png";
-                }
-            }
-            $os_icon = LibrenmsConfig::getOsSetting($os, 'icon', $os);
-            $possibilities[] = "$os_icon.svg";
-            $possibilities[] = "$os_icon.png";
-        }
-
-        foreach ($possibilities as $file) {
-            if (is_file(LibrenmsConfig::get('html_dir') . "/$dir" . $file)) {
-                return $file;
-            }
-        }
-
-        // fallback to the generic icon
-        return 'generic.svg';
-    }
-
-    /**
      * parse a legacy path (one without ? or &)
      *
      * @param  string  $path

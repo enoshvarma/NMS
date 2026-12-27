@@ -14,7 +14,7 @@
                     "os": "vyos",
                     "type": "network",
                     "serial": null,
-                    "icon": "vyos.svg"
+                    "icon": "router.svg"
                 }
             ]
         },

@@ -14,7 +14,7 @@
                     "os": "microsemitime",
                     "type": "timing",
                     "serial": "SCA000000000",
-                    "icon": "microsemi.png"
+                    "icon": "device.svg"
                 }
             ]
         },
