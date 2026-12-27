@@ -166,7 +166,13 @@ Send the log or the health check output to **varmaenosh@gmail.com** for help.
 
 ## Updating a server
 
-Automatic updates are off. To update to the latest Ahuva NMS version, run the install command again:
+Automatic updates are off. First save a copy of the database and the settings file:
+
+```bash
+sudo sh -c 'umask 077; mariadb-dump --single-transaction librenms | gzip > /root/ahuva-before-update.sql.gz; cp /opt/librenms/.env /root/ahuva-before-update.env'
+```
+
+Then update to the latest Ahuva NMS version by running the install command again:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/enoshvarma/NMS/main/install.sh | sudo bash
@@ -174,8 +180,8 @@ curl -fsSL https://raw.githubusercontent.com/enoshvarma/NMS/main/install.sh | su
 
 It downloads the new version and keeps your devices, graphs, history, users and passwords. It updates
 the database and sets up anything the new version adds (coming from version 1.0: HTTPS and the
-syslog and trap receivers). Press Enter at the questions to keep the current values; an existing
-admin user keeps its password. To keep plain HTTP, add `--no-https` (`... | sudo bash -s -- --no-https`).
+syslog and trap receivers). Press Enter at the questions to keep the current values (server
+name, admin user, networks to scan); an existing admin user keeps its password. To keep plain HTTP, add `--no-https` (`... | sudo bash -s -- --no-https`).
 
 On Windows, use the **Repair or update Ahuva NMS** shortcut.
 

@@ -132,7 +132,13 @@ if [ -z "$SELF_DIR" ] || [ -z "$INSTALL_REAL" ] || [ "$SELF_DIR" != "$INSTALL_RE
     if [ -f "$INSTALL_DIR/artisan" ]; then
         echo "Ahuva NMS is already downloaded in $INSTALL_DIR - updating it and continuing."
         git -C "$INSTALL_DIR" -c safe.directory="$INSTALL_DIR" pull --quiet --ff-only >/dev/null 2>&1 \
-            || echo "Note: could not update $INSTALL_DIR. If the installer fails, remove it (rm -rf $INSTALL_DIR) and run the install command again."
+            || {
+                echo "Could not download the new version into $INSTALL_DIR. Nothing was changed."
+                echo "Check the internet connection. If files there were edited by hand, this shows them:"
+                echo "    sudo git -C $INSTALL_DIR status --short"
+                echo "Do not delete $INSTALL_DIR: it holds your graphs and settings. Support: varmaenosh@gmail.com"
+                exit 1
+            }
     else
         if [ -e "$INSTALL_DIR" ] && [ -n "$(ls -A "$INSTALL_DIR" 2>/dev/null)" ]; then
             echo "$INSTALL_DIR already exists and is not an Ahuva NMS folder. Move it away and run the installer again."
@@ -211,8 +217,16 @@ default_tz=$(timedatectl show -p Timezone --value 2>/dev/null || true)
 [ -n "$default_tz" ] || default_tz=$(readlink -f /etc/localtime 2>/dev/null | sed -n 's#.*/zoneinfo/##p' || true)
 [ -z "$default_tz" ] || [ "$default_tz" = "Etc/UTC" ] && default_tz=Asia/Kolkata
 
+# on a server that is already set up, Enter keeps what is there
+saved_host=$(get_env APP_URL | sed -nE 's#^"?https?://([^/:"]+).*#\1#p' || true)
+case "$saved_host" in localhost|127.*) saved_host="" ;; esac
+default_host=${saved_host:-$default_host}
+saved_admin=$(sed -n 's/^Admin user *: //p' "$CRED_FILE" 2>/dev/null | head -n1 || true)
+# the networks saved in the web interface, one line of JSON; empty when never set
+saved_networks=$(mysql -N -B librenms -e "SELECT config_value FROM config WHERE config_name='ahuva.discovery.networks'" 2>/dev/null || true)
+
 ask HOST        "Server IP address or name users will open in the browser" "${AHUVA_HOST:-$default_host}"
-ask ADMIN_USER  "Admin username"                                            "${AHUVA_ADMIN_USER:-admin}"
+ask ADMIN_USER  "Admin username"                                            "${AHUVA_ADMIN_USER:-${saved_admin:-admin}}"
 if [ -n "${AHUVA_ADMIN_PASS:-}" ]; then
     ADMIN_PASS=$AHUVA_ADMIN_PASS
 elif [ "$ASSUME_YES" = 1 ] || [ ! -t 0 ]; then
@@ -278,7 +292,13 @@ valid_networks() { # prints the valid entries, returns 1 if any entry is invalid
     printf '%s' "$out"
     return "$bad"
 }
-net_default="${AHUVA_NETWORKS:-$(detect_networks)}"
+if [ -n "$saved_networks" ]; then
+    networks_now=$(printf '%s' "$saved_networks" | tr -d '[]" \\')
+    networks_now=${networks_now:-none}
+else
+    networks_now=$(detect_networks)
+fi
+net_default="${AHUVA_NETWORKS:-$networks_now}"
 while :; do
     ask NETWORKS "Networks to scan for devices (comma separated, or none)" "${net_default:-none}"
     case "$NETWORKS" in none|NONE|None|"") NETWORKS=""; break ;; esac
